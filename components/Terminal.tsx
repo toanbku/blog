@@ -197,7 +197,8 @@ function projectList() {
             {'\n'}
             <span className='dim'>
               {p.platforms}
-              {p.press.length > 0 && ` · featured in ${p.press.length} outlets`}
+              {p.press.length > 0 &&
+                ` · featured in ${p.press.length} outlet${p.press.length > 1 ? 's' : ''}`}
             </span>
             {p.award && (
               <>

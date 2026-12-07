@@ -92,8 +92,13 @@ export const projects: Project[] = [
       'Liquidity tooling on Solana: tracks LP positions and automates opening, rebalancing and closing them on Meteora.',
     url: 'https://lpagent.io',
     platforms: 'web · Solana',
-    award: '1st place, Superteam Vietnam track at Colosseum hackathon',
-    press: []
+    award: '1st place, Road to Colosseum by Superteam Vietnam',
+    press: [
+      {
+        outlet: 'Doanh Nhân Thị Trường',
+        href: 'https://doanhnhanthitruong.vn/solana-superteam-vietnam-gioi-thieu-16-du-an-voi-tong-giai-thuong-10-000-usd-danh-cho-sau-doi-chien-thang/'
+      }
+    ]
   }
 ]
 
