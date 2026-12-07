@@ -10,6 +10,7 @@ import {
   type ReactNode
 } from 'react'
 import { Kamehameha, Matrix, Nuke, Snake, Video, greetConsole } from '@/components/Fun'
+import { Brick } from '@/components/Brick'
 import { Flap, Game2048, Mines, Stack, TypeTest } from '@/components/Games'
 import { setSound, sfx, soundOn } from '@/lib/sfx'
 import { AVATAR } from '@/lib/avatar'
@@ -408,10 +409,12 @@ const FUN: [string, string][] = [
   ['matrix', 'wake up, guest'],
   ['video', 'two kittens dancing (ascii)'],
   ['games', 'snake, flap, stack, 2048, mines, typing test'],
+  ['brick', 'the 4-button handheld from your childhood'],
   ['sound on|off', '8-bit sound effects']
 ]
 
 const GAMES: [string, string][] = [
+  ['brick', 'the 4-button handheld: race, tank, snake, bricks, ball'],
   ['snake', "eat, grow, don't bite yourself"],
   ['flap', 'you are the cursor. tap through the walls'],
   ['stack', 'falling blocks. clear full rows'],
@@ -500,6 +503,7 @@ const COMMANDS = [
   'snake',
   'flap',
   'stack',
+  'brick',
   'sound',
   '2048',
   'mines',
@@ -593,6 +597,7 @@ const CHIPS = [
   'music',
   'video',
   'games',
+  'brick',
   'kamehameha',
   'press',
   'help',
@@ -603,7 +608,17 @@ export default function Terminal() {
   const [fs] = useState(buildFs)
   const [files] = useState(() => allFiles(fs))
   const [overlay, setOverlay] = useState<
-    'matrix' | 'nuke' | 'video' | 'snake' | 'flap' | 'stack' | '2048' | 'mines' | 'type' | null
+    | 'matrix'
+    | 'nuke'
+    | 'video'
+    | 'snake'
+    | 'flap'
+    | 'stack'
+    | 'brick'
+    | '2048'
+    | 'mines'
+    | 'type'
+    | null
   >(null)
   const [playing, setPlaying] = useState<Track | null>(null)
   const [entries, setEntries] = useState<Entry[]>([])
@@ -728,6 +743,11 @@ export default function Terminal() {
             </>
           )
         }
+        case 'brick':
+        case 'handheld':
+        case '4nut':
+          say(null)
+          return setOverlay('brick')
         case 'snake':
         case 'flap':
         case 'stack':
@@ -1079,6 +1099,7 @@ export default function Terminal() {
       {overlay === 'snake' && <Snake onExit={closeOverlay} />}
       {overlay === 'flap' && <Flap onExit={closeOverlay} />}
       {overlay === 'stack' && <Stack onExit={closeOverlay} />}
+      {overlay === 'brick' && <Brick onExit={closeOverlay} />}
       {overlay === '2048' && <Game2048 onExit={closeOverlay} />}
       {overlay === 'mines' && <Mines onExit={closeOverlay} />}
       {overlay === 'type' && <TypeTest onExit={closeOverlay} />}

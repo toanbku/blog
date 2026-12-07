@@ -90,6 +90,12 @@ const notes = (list: number[], step: number, opts: { type?: Osc; vol?: number } 
   list.forEach((f, i) => tone(f, step * 1.4, { ...opts, at: i * step }))
 
 export const sfx = {
+  shoot: () => tone(900, 0.06, { slide: 240, vol: 0.35 }),
+  hit: () => {
+    noise(0.18, { vol: 0.6, from: 4000, to: 300 })
+    tone(160, 0.12, { type: 'square', slide: 60, vol: 0.3 })
+  },
+  power: () => notes([262, 330, 392, 523, 659, 784], 0.05, { vol: 0.35 }),
   blip: () => tone(330, 0.03, { vol: 0.25 }),
   move: () => tone(196, 0.025, { vol: 0.25, type: 'triangle' }),
   rotate: () => tone(440, 0.05, { vol: 0.3, slide: 700 }),

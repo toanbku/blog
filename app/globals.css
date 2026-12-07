@@ -649,3 +649,210 @@ a {
     display: flex;
   }
 }
+
+/* the 4-button handheld */
+.brick {
+  --px: min(15px, calc((100vh - 380px) / 20), calc((100vw - 130px) / 15));
+  display: grid;
+  place-items: center;
+  padding: 16px 16px 56px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.device {
+  width: calc(var(--px) * 15 + 84px);
+  padding: 22px 20px 26px;
+  background: linear-gradient(160deg, #f6d266, #e2b33a 70%, #c99a2a);
+  border-radius: 18px 18px 18px 64px;
+  box-shadow:
+    inset 0 2px rgba(255, 255, 255, 0.45),
+    inset 0 -4px rgba(0, 0, 0, 0.18),
+    0 18px 50px rgba(0, 0, 0, 0.55);
+  color: #3a2c08;
+}
+
+.bezel {
+  padding: 14px 14px 8px;
+  background: #3b3a36;
+  border-radius: 8px 8px 8px 28px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.lcd {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  background: #9ead86;
+  border-radius: 3px;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.35);
+  color: #1e2416;
+}
+
+.lcd-grid,
+.lcd-mini {
+  display: grid;
+  grid-template-columns: repeat(10, var(--px));
+  grid-auto-rows: var(--px);
+  gap: 1px;
+}
+
+.lcd-mini {
+  --px: calc(min(15px, calc((100vh - 380px) / 20), calc((100vw - 130px) / 15)) * 0.6);
+  grid-template-columns: repeat(4, var(--px));
+  margin: 4px 0;
+}
+
+.lcd i {
+  position: relative;
+  border: 1px solid rgba(30, 36, 22, 0.1);
+}
+
+.lcd i::after {
+  content: '';
+  position: absolute;
+  inset: 22%;
+  background: rgba(30, 36, 22, 0.08);
+}
+
+.lcd i.on {
+  border-color: #1e2416;
+}
+
+.lcd i.on::after {
+  background: #1e2416;
+}
+
+.lcd-side {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: calc(var(--px) * 0.62);
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.lcd-side .lbl {
+  font-size: 0.8em;
+  opacity: 0.7;
+}
+
+.lcd-side .num {
+  font-size: 1.1em;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.lcd-side .flag {
+  margin-top: 2px;
+  font-size: 0.8em;
+  opacity: 0.12;
+}
+
+.lcd-side .flag.on {
+  opacity: 0.9;
+}
+
+.brand {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #d9d4c6;
+}
+
+.brand span {
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  font-style: italic;
+}
+
+.small-keys {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin: 16px 0 10px;
+}
+
+.small-keys label,
+.keys .big {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.small-keys button {
+  width: 34px;
+  height: 14px;
+  border: 0;
+  border-radius: 7px;
+  background: #3b3a36;
+  box-shadow: inset 0 -2px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+
+.keys {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dpad {
+  --k: 46px;
+  display: grid;
+  grid-template-columns: repeat(3, var(--k));
+  grid-template-rows: repeat(3, var(--k));
+}
+
+.dpad button,
+.keys .big button {
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #5a5852, #2e2d29 70%);
+  box-shadow:
+    0 3px rgba(0, 0, 0, 0.45),
+    inset 0 1px rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  touch-action: none;
+}
+
+.dpad button:active,
+.keys .big button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px rgba(0, 0, 0, 0.45);
+}
+
+.k-up {
+  grid-area: 1 / 2;
+}
+
+.k-left {
+  grid-area: 2 / 1;
+}
+
+.k-right {
+  grid-area: 2 / 3;
+}
+
+.k-down {
+  grid-area: 3 / 2;
+}
+
+.keys .big button {
+  width: 72px;
+  height: 72px;
+  background: radial-gradient(circle at 35% 30%, #f6a399, #c9574b 70%);
+}
+
+@media (pointer: coarse) {
+  .brick .kbd {
+    display: none;
+  }
+}
