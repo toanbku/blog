@@ -302,3 +302,258 @@ export function Video({ onExit }: { onExit: () => void }) {
     </div>
   )
 }
+
+/* ------------------------------------------------------------------ */
+/* snake: arrows / wasd / hjkl, swipe on phones, esc quits            */
+/* ------------------------------------------------------------------ */
+
+const SW = 24
+const SH = 16
+const PINK = '#f2a0b2'
+
+type Pt = [number, number]
+type Game = {
+  snake: Pt[]
+  dir: Pt
+  queue: Pt[]
+  food: Pt | null
+  score: number
+  best: number
+  state: 'ready' | 'play' | 'over'
+}
+
+const TURNS: Record<string, Pt> = {
+  ArrowUp: [0, -1],
+  w: [0, -1],
+  k: [0, -1],
+  ArrowDown: [0, 1],
+  s: [0, 1],
+  j: [0, 1],
+  ArrowLeft: [-1, 0],
+  a: [-1, 0],
+  h: [-1, 0],
+  ArrowRight: [1, 0],
+  d: [1, 0],
+  l: [1, 0]
+}
+
+const BODY = ['#e6e1d6', '#c9c3b6', '#aaa499', '#8f897e']
+
+function placeFood(snake: Pt[]): Pt | null {
+  const free: Pt[] = []
+  for (let y = 0; y < SH; y++)
+    for (let x = 0; x < SW; x++)
+      if (!snake.some(([sx, sy]) => sx === x && sy === y)) free.push([x, y])
+  return free.length ? free[Math.floor(Math.random() * free.length)] : null
+}
+
+function newGame(best: number): Game {
+  const snake: Pt[] = [
+    [6, 8],
+    [5, 8],
+    [4, 8]
+  ]
+  return { snake, dir: [1, 0], queue: [], food: placeFood(snake), score: 0, best, state: 'ready' }
+}
+
+function readBest() {
+  try {
+    return Number(localStorage.getItem('snake-best')) || 0
+  } catch {
+    return 0
+  }
+}
+
+export function Snake({ onExit }: { onExit: () => void }) {
+  const [view, setView] = useState<Game | null>(null)
+  const [size, setSize] = useState(14)
+
+  useEffect(() => {
+    let g = newGame(0)
+    const draw = () => setView({ ...g, snake: [...g.snake] })
+    let timer: ReturnType<typeof setTimeout> | undefined
+
+    const step = () => {
+      if (g.state === 'play') {
+        g.dir = g.queue.shift() ?? g.dir
+        const [hx, hy] = g.snake[0]
+        const nx = hx + g.dir[0]
+        const ny = hy + g.dir[1]
+        const ate = !!g.food && nx === g.food[0] && ny === g.food[1]
+        const body = ate ? g.snake : g.snake.slice(0, -1)
+        if (
+          nx < 0 ||
+          ny < 0 ||
+          nx >= SW ||
+          ny >= SH ||
+          body.some(([x, y]) => x === nx && y === ny)
+        ) {
+          g.state = 'over'
+          if (g.score > g.best) {
+            g.best = g.score
+            try {
+              localStorage.setItem('snake-best', String(g.best))
+            } catch {}
+          }
+        } else {
+          g.snake = [[nx, ny], ...body]
+          if (ate) {
+            g.score++
+            g.food = placeFood(g.snake)
+            if (!g.food) g.state = 'over'
+          }
+        }
+        draw()
+      }
+      timer = setTimeout(step, Math.max(55, 130 - g.score * 3))
+    }
+
+    const start = () => {
+      if (g.state === 'over') g = newGame(g.best)
+      g.state = 'play'
+      draw()
+    }
+
+    const turn = (d: Pt) => {
+      if (g.state === 'over') return
+      const last = g.queue[g.queue.length - 1] ?? g.dir
+      if (d[0] === -last[0] && d[1] === -last[1]) return // no reversing into yourself
+      if (d[0] !== last[0] || d[1] !== last[1]) {
+        if (g.queue.length < 3) g.queue.push(d)
+      }
+      if (g.state === 'ready') start()
+    }
+
+    const onKey = (e: KeyboardEvent) => {
+      const key = e.key.length === 1 ? e.key.toLowerCase() : e.key
+      if (key === 'Escape' || key === 'q') {
+        e.preventDefault()
+        return onExit()
+      }
+      if (TURNS[key]) {
+        e.preventDefault()
+        return turn(TURNS[key])
+      }
+      if (key === ' ' || key === 'Enter') {
+        e.preventDefault()
+        if (g.state !== 'play') start()
+      }
+    }
+
+    let from: Pt | null = null
+    const onDown = (e: PointerEvent) => {
+      if ((e.target as Element).closest('button')) return
+      from = [e.clientX, e.clientY]
+    }
+    const onUp = (e: PointerEvent) => {
+      if (!from) return
+      const dx = e.clientX - from[0]
+      const dy = e.clientY - from[1]
+      from = null
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) {
+        if (g.state !== 'play') start()
+        return
+      }
+      turn(Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)])
+    }
+
+    // board is (SW*2 + 2) chars wide; Iosevka cells are ~0.52em
+    const fit = () =>
+      setSize(
+        Math.max(
+          8,
+          Math.min(
+            24,
+            (window.innerWidth - 24) / ((SW * 2 + 2) * 0.52),
+            (window.innerHeight - 120) / (SH + 4)
+          )
+        )
+      )
+
+    // wait a tick, or the Enter that launched us starts the game right away
+    const arm = setTimeout(() => {
+      g = newGame(readBest())
+      fit()
+      draw()
+      window.addEventListener('keydown', onKey)
+      window.addEventListener('pointerdown', onDown)
+      window.addEventListener('pointerup', onUp)
+      timer = setTimeout(step, 130)
+    }, 0)
+    window.addEventListener('resize', fit)
+    return () => {
+      clearTimeout(arm)
+      clearTimeout(timer)
+      window.removeEventListener('resize', fit)
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('pointerdown', onDown)
+      window.removeEventListener('pointerup', onUp)
+    }
+  }, [onExit])
+
+  const g = view
+  if (!g) return <div className='overlay snake' />
+
+  const cells = new Map<string, [string, string]>()
+  g.snake.forEach(([x, y], i) =>
+    cells.set(`${x},${y}`, [
+      '██',
+      i === 0 ? ACCENT : BODY[Math.min(BODY.length - 1, Math.floor((i / g.snake.length) * 4))]
+    ])
+  )
+  if (g.food) cells.set(`${g.food[0]},${g.food[1]}`, ['██', PINK])
+
+  const message =
+    g.state === 'ready'
+      ? 'arrow keys, wasd or hjkl to start · swipe on a phone'
+      : g.state === 'over'
+        ? g.food
+          ? `game over · ${g.score} eaten · space or tap to retry`
+          : 'you filled the board. respect.'
+        : ' '
+
+  return (
+    <div className='overlay snake'>
+      <div>
+        <pre style={{ fontSize: size }}>
+          <span className='dim'>snake </span>
+          <span className='b'>{g.score}</span>
+          <span className='dim'> · best {Math.max(g.best, g.score)}</span>
+          {'\n'}
+          <span className='dim'>{'┌' + '─'.repeat(SW * 2) + '┐'}</span>
+          {'\n'}
+          {Array.from({ length: SH }, (_, y) => (
+            <span key={y}>
+              <span className='dim'>│</span>
+              {Array.from({ length: SW }, (_, x) => {
+                const c = cells.get(`${x},${y}`)
+                return c ? (
+                  <span
+                    key={x}
+                    style={{ color: c[1] }}
+                    className={c[1] === PINK ? 'food' : undefined}
+                  >
+                    {c[0]}
+                  </span>
+                ) : (
+                  '  '
+                )
+              })}
+              <span className='dim'>│</span>
+              {'\n'}
+            </span>
+          ))}
+          <span className='dim'>{'└' + '─'.repeat(SW * 2) + '┘'}</span>
+          {'\n'}
+          <span className={g.state === 'over' ? 'b' : 'dim'}>{message}</span>
+        </pre>
+      </div>
+      <p className='overlay-hint'>
+        esc to quit ·{' '}
+        <button type='button' className='quit' onClick={onExit}>
+          quit
+        </button>
+      </p>
+    </div>
+  )
+}

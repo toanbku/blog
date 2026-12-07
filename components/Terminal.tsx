@@ -9,7 +9,8 @@ import {
   useState,
   type ReactNode
 } from 'react'
-import { Kamehameha, Matrix, Nuke, Video, greetConsole } from '@/components/Fun'
+import { Kamehameha, Matrix, Nuke, Snake, Video, greetConsole } from '@/components/Fun'
+import { Game2048, Mines, TypeTest } from '@/components/Games'
 import { AVATAR } from '@/lib/avatar'
 import {
   type Track,
@@ -404,7 +405,15 @@ const HELP: [string, string][] = [
 const FUN: [string, string][] = [
   ['kamehameha', 'charge… and fire'],
   ['matrix', 'wake up, guest'],
-  ['video', 'two kittens dancing (ascii)']
+  ['video', 'two kittens dancing (ascii)'],
+  ['games', 'snake, 2048, mines, typing test']
+]
+
+const GAMES: [string, string][] = [
+  ['snake', "eat, grow, don't bite yourself"],
+  ['2048', 'slide and merge to 2048'],
+  ['mines', 'minesweeper, 9×9, 10 mines'],
+  ['type', 'how fast can you type a famous quote']
 ]
 
 function helpRows(rows: [string, string][]) {
@@ -482,7 +491,14 @@ const COMMANDS = [
   'traceroute',
   'video',
   'watch',
-  'dance'
+  'dance',
+  'games',
+  'snake',
+  '2048',
+  'mines',
+  'minesweeper',
+  'type',
+  'typing'
 ]
 
 const norm = (s: string) => slug(s).replace(/-/g, '')
@@ -569,6 +585,7 @@ const CHIPS = [
   'travel',
   'music',
   'video',
+  'games',
   'kamehameha',
   'press',
   'help',
@@ -578,7 +595,9 @@ const CHIPS = [
 export default function Terminal() {
   const [fs] = useState(buildFs)
   const [files] = useState(() => allFiles(fs))
-  const [overlay, setOverlay] = useState<'matrix' | 'nuke' | 'video' | null>(null)
+  const [overlay, setOverlay] = useState<
+    'matrix' | 'nuke' | 'video' | 'snake' | '2048' | 'mines' | 'type' | null
+  >(null)
   const [playing, setPlaying] = useState<Track | null>(null)
   const [entries, setEntries] = useState<Entry[]>([])
   const [input, setInput] = useState('')
@@ -681,6 +700,26 @@ export default function Terminal() {
           return say('guest is not in the sudoers file. This incident will be reported.')
         case 'rm':
           return say(args.includes('-rf') ? 'Nice try.' : 'rm: permission denied')
+        case 'games':
+          return say(
+            <>
+              <span className='dim'>~/games</span>
+              {'\n'}
+              {helpRows(GAMES)}
+            </>
+          )
+        case 'snake':
+        case '2048':
+          say(null)
+          return setOverlay(name)
+        case 'mines':
+        case 'minesweeper':
+          say(null)
+          return setOverlay('mines')
+        case 'type':
+        case 'typing':
+          say(null)
+          return setOverlay('type')
         case 'matrix':
         case 'cmatrix':
           say(null)
@@ -1015,6 +1054,10 @@ export default function Terminal() {
       {overlay === 'matrix' && <Matrix onExit={closeOverlay} />}
       {overlay === 'nuke' && <Nuke files={files} onDone={reboot} />}
       {overlay === 'video' && <Video onExit={closeOverlay} />}
+      {overlay === 'snake' && <Snake onExit={closeOverlay} />}
+      {overlay === '2048' && <Game2048 onExit={closeOverlay} />}
+      {overlay === 'mines' && <Mines onExit={closeOverlay} />}
+      {overlay === 'type' && <TypeTest onExit={closeOverlay} />}
     </RunCtx.Provider>
   )
 }
