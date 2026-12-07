@@ -1,5 +1,5 @@
 import { runsToAnsi } from '@/lib/ansi'
-import { FPS, danceFrames } from '@/lib/dance'
+import { FPS, FRAMES, type Frame, danceFrame } from '@/lib/dance'
 import { isCli } from '@/lib/ua'
 
 // `curl -L toanbku.com/dance` streams the ASCII dance straight into your terminal.
@@ -7,14 +7,15 @@ import { isCli } from '@/lib/ua'
 
 export const maxDuration = 60
 
-const LOOPS = 3
+const LOOPS = 2
+
+const toAnsi = (frame: Frame) => frame.map((row) => runsToAnsi(row) + '\x1b[K').join('\n')
 
 export function GET(request: Request) {
   if (!isCli(request.headers.get('user-agent'))) {
     return Response.redirect(new URL('/#dance', request.url), 307)
   }
 
-  const frames = danceFrames().map((f) => f.map((row) => runsToAnsi(row) + '\x1b[K').join('\n'))
   const enc = new TextEncoder()
   let timer: ReturnType<typeof setInterval> | undefined
   let i = 0
@@ -24,13 +25,13 @@ export function GET(request: Request) {
       // hide the cursor, clear the screen
       controller.enqueue(enc.encode('\x1b[?25l\x1b[2J'))
       timer = setInterval(() => {
-        if (i >= frames.length * LOOPS) {
+        if (i >= FRAMES * LOOPS) {
           clearInterval(timer)
           controller.enqueue(enc.encode('\x1b[?25h\n\n  toanbku.com · thanks for watching\n\n'))
           controller.close()
           return
         }
-        controller.enqueue(enc.encode('\x1b[H' + frames[i % frames.length]))
+        controller.enqueue(enc.encode('\x1b[H' + toAnsi(danceFrame(i))))
         i++
       }, 1000 / FPS)
     },

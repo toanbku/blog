@@ -404,7 +404,7 @@ const HELP: [string, string][] = [
 const FUN: [string, string][] = [
   ['kamehameha', 'charge… and fire'],
   ['matrix', 'wake up, guest'],
-  ['video', 'watch me dance (ascii)']
+  ['video', 'two kittens dancing (ascii)']
 ]
 
 function helpRows(rows: [string, string][]) {
@@ -693,7 +693,7 @@ export default function Terminal() {
                 <span className='dim'>~/videos</span>
                 {'\n'}
                 <Cmd run='watch dance'>dance.ascii</Cmd>
-                <span className='dim'> 0:12 · ascii · {'10'}fps · loops</span>
+                <span className='dim'> 0:16 · two kittens · {'15'}fps · loops</span>
                 {'\n\n'}
                 <span className='dim'>in your real terminal: </span>
                 <code className='copy'>curl -L toanbku.com/dance</code>

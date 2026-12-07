@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AVATAR } from '@/lib/avatar'
 import { BORN, projects } from '@/lib/content'
-import { COLS, FPS, ROWS, danceFrames } from '@/lib/dance'
+import { COLS, FPS, ROWS, danceFrame } from '@/lib/dance'
 
 const ACCENT = '#f2c94c'
 
@@ -244,17 +244,16 @@ export function greetConsole() {
 /* ------------------------------------------------------------------ */
 
 export function Video({ onExit }: { onExit: () => void }) {
-  const [frames] = useState(danceFrames)
   const [i, setI] = useState(0)
   const [size, setSize] = useState(12)
 
   useEffect(() => {
-    // Iosevka is narrow: a cell is ~0.5em wide and 1.1em tall
+    // Iosevka is narrow: a cell is ~0.5em wide; rows are 1em so braille dots stay square
     const fit = () =>
       setSize(
         Math.max(
           6,
-          Math.min(22, window.innerWidth / (COLS * 0.52), (window.innerHeight - 60) / (ROWS * 1.12))
+          Math.min(22, window.innerWidth / (COLS * 0.52), (window.innerHeight - 60) / ROWS)
         )
       )
     const tick = setInterval(() => setI((n) => n + 1), 1000 / FPS)
@@ -277,9 +276,9 @@ export function Video({ onExit }: { onExit: () => void }) {
     }
   }, [onExit])
 
-  const frame = frames[i % frames.length]
+  const frame = danceFrame(i)
   return (
-    <div className='overlay video' role='img' aria-label='ASCII avatar dancing'>
+    <div className='overlay video' role='img' aria-label='Two ASCII kittens dancing'>
       <pre style={{ fontSize: size }}>
         {frame.map((row, y) => (
           <span key={y}>
