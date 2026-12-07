@@ -215,7 +215,7 @@ Here's the twist. The new apps aren't getting the money. Apps launched in 2025 o
 
 ### "Just price it at half the token cost"
 
-A reader suggested: developers can clone your app, so sell it for about half of what the AI tokens to build it would cost them. I ran the numbers. Anthropic says Claude Code costs [about $13 per developer per active day](https://code.claude.com/docs/en/costs). One developer [published their bill](https://drewhoover.com/blog/building-a-website-with-claude-code-token-cost/) for eleven days of building a website: $986 at API rates. So the tokens for a clone might cost a few hundred dollars, maybe a couple of thousand.
+This one was my own idea: developers can clone your app, so sell it for about half of what the AI tokens to build it would cost them. I ran the numbers. Anthropic says Claude Code costs [about $13 per developer per active day](https://code.claude.com/docs/en/costs). One developer [published their bill](https://drewhoover.com/blog/building-a-website-with-claude-code-token-cost/) for eleven days of building a website: $986 at API rates. So the tokens for a clone might cost a few hundred dollars, maybe a couple of thousand.
 
 That's a fair ceiling for a simple tool sold to developers, and it keeps falling. But tokens are the cheap part. The weeks of someone's own time cost more, and the app still needs fixing for years after. The token bill is the most anyone should charge for the code, which is my point: charge for something else.
 
