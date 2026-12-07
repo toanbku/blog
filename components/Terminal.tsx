@@ -15,17 +15,7 @@ import { Flap, Game2048, Mines, Stack, TypeTest } from '@/components/Games'
 import { setSound, sfx, soundOn } from '@/lib/sfx'
 import type { ArticleMeta } from '@/lib/articles'
 import { AVATAR } from '@/lib/avatar'
-import {
-  type Track,
-  ARCHIVE_URL,
-  BORN,
-  music,
-  posts,
-  projects,
-  quotes,
-  socials,
-  travel
-} from '@/lib/content'
+import { type Track, BORN, music, projects, quotes, socials, travel } from '@/lib/content'
 
 /* ------------------------------------------------------------------ */
 /* tiny fake filesystem, built from the public content                */
@@ -47,7 +37,6 @@ const slug = (s: string) =>
 const pick = <T,>(xs: readonly T[]) => xs[Math.floor(Math.random() * xs.length)]
 
 const LINKS: Record<string, string> = {
-  archive: ARCHIVE_URL,
   ...Object.fromEntries(socials.map((s) => [s.label.toLowerCase(), s.href])),
   ...Object.fromEntries(projects.map((p) => [slug(p.name), p.url]))
 }
@@ -55,24 +44,6 @@ const LINKS: Record<string, string> = {
 const allPress = projects.flatMap((p) => p.press.map((x) => ({ ...x, project: p.name })))
 
 function buildFs(articles: ArticleMeta[]): Dir {
-  const postDir: Record<string, Node> = {}
-  posts.forEach((p) => {
-    const d = new Date(p.date)
-    const name = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${slug(p.title)}.md`
-    postDir[name] = {
-      kind: 'file',
-      read: () => (
-        <>
-          <span className='b'># {p.title}</span>
-          {'\n'}
-          <span className='dim'>{p.date}</span>
-          {'\n\n'}The full text lives in the Notion archive.{'\n'}
-          <Cmd run='open archive' />
-        </>
-      )
-    }
-  })
-
   return {
     kind: 'dir',
     children: {
@@ -86,7 +57,6 @@ function buildFs(articles: ArticleMeta[]): Dir {
           ])
         )
       },
-      posts: { kind: 'dir', children: postDir },
       projects: {
         kind: 'dir',
         children: Object.fromEntries(
@@ -412,7 +382,7 @@ function whoami() {
   )
 }
 
-function neofetch() {
+function neofetch(articles: ArticleMeta[]) {
   const rows: [string, ReactNode][] = [
     ['host', 'toanbku.com'],
     ['uptime', `since ${BORN}`],
@@ -420,7 +390,7 @@ function neofetch() {
     ...(winner ? ([['won', `1st · ${winner.name}`]] as [string, ReactNode][]) : []),
     ['countries', `${1 + travel.visited.length} (+${travel.next.length} soon)`],
     ['on repeat', `${music.tracks[0].title} · ${music.artist}`],
-    ['posts', `${posts.length}`],
+    ['articles', `${articles.length}`],
     ['shell', 'zsh (fake)'],
     ['font', 'Iosevka Charon Mono']
   ]
@@ -455,7 +425,7 @@ const HELP: [string, string][] = [
   ['cat <file>', 'read a file'],
   ['neofetch', 'system info'],
   ['quote', 'a random famous quote'],
-  ['open <name>', 'github, x, linkedin, archive'],
+  ['open <name>', 'github, x, linkedin'],
   ['clear', 'clear the screen (or Ctrl+L)'],
   ['curl', 'try curl -L toanbku.com in your real terminal']
 ]
@@ -761,7 +731,7 @@ export default function Terminal({ articles }: { articles: ArticleMeta[] }) {
           return say(pressList())
         case 'neofetch':
         case 'fastfetch':
-          return say(neofetch())
+          return say(neofetch(articles))
         case 'quote':
         case 'fortune':
           return say(quote())

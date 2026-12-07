@@ -1,18 +1,41 @@
 # toanbku.com
 
-A blog, technically. Built it five times. Wrote three posts.
+A personal site that is also a terminal. Type `help`, `ls`, `cat README`, or just click around.
 
-Version five is a physics playground of every post I never finished: drag the drafts around, try to hit
-Publish, and find the three posts that actually shipped.
+```bash
+curl -L toanbku.com           # the same site, in your real terminal
+curl -L toanbku.com/dance     # two kittens dancing, in ascii
+```
 
-- Next.js 16 (App Router)
-- three.js via @react-three/fiber + drei
-- Rapier physics via @react-three/rapier
+## What's inside
+
+- **The terminal** (`/`): a fake shell with a tiny filesystem, projects, travel, music, a few games
+  and 8-bit sound.
+- **Articles** (`/articles`): long-form posts written in Markdown under `content/articles/`, each with
+  its own share card and a table of contents.
+
+## Writing an article
+
+Add a file to `content/articles/`:
+
+```md
+---
+title: The title
+date: 2026-12-07
+summary: One or two lines for the list and the share card.
+---
+
+Body in Markdown. Fenced blocks tagged `figure` render as ascii figures with a caption.
+```
+
+It shows up on `/articles`, in the terminal (`articles`, `read <slug>`) and in `curl` right away.
+
+## Run it
 
 ```bash
 npm install
 npm run dev
 ```
 
-Deploys to Vercel on push to `main`. The old posts live on
-[Notion](https://toan-ho.notion.site/Toan-Ho-Blog-76e5a1b0ab35411487a6260d89ff4255).
+Built with Next.js 16 and React 19, no other runtime dependencies. Deploys to Vercel on push to
+`main`.

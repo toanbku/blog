@@ -1,20 +1,9 @@
-// Posts from the old Notion site.
-
 export const BORN = 1998
-
-export const ARCHIVE_URL =
-  'https://toan-ho.notion.site/Toan-Ho-Blog-76e5a1b0ab35411487a6260d89ff4255'
 
 export const socials = [
   { label: 'GitHub', href: 'https://github.com/toanbku' },
   { label: 'X', href: 'https://x.com/toanbku' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/toanhq' }
-]
-
-export const posts = [
-  { title: 'How to use AbortController', date: 'Jan 03 2023' },
-  { title: 'Closure', date: 'Jan 28 2023' },
-  { title: 'New Journey, New …Me', date: 'Apr 30 2024' }
 ]
 
 // `*…*` is set in italics.
