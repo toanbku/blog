@@ -25,9 +25,13 @@ export type ShellCtx = {
   docs: [string, string][]
   read: (path: string) => { node: ReactNode } | { err: string }
   dirAt: (path: string) => (FsNode & { kind: 'dir' }) | undefined
+  resolve: (path: string) => string
 }
 
 export const EXTRA_COMMANDS = [
+  'mkdir',
+  'touch',
+  'rmdir',
   'ping',
   'dig',
   'whois',
@@ -57,6 +61,9 @@ export const EXTRA_COMMANDS = [
 ]
 
 export const EXTRA_DOCS: [string, string][] = [
+  ['mkdir <dir>', 'make a folder. it lives in this tab only'],
+  ['touch <file>', 'make an empty file. echo hi > file writes one'],
+  ['rm <file>', 'delete a file you made. mine are safe'],
   ['ping [host]', 'measure the round trip from your browser to toanbku.com'],
   ['dig toanbku.com', 'look up the TXT records (the fun ones)'],
   ['whois toanbku', 'who owns this'],
@@ -134,7 +141,7 @@ export function runExtra(c: ShellCtx): { out: ReactNode } | undefined {
     case 'man':
       return out(man(args[0], c.docs))
     case 'tree': {
-      const path = args[0] ?? c.cwd
+      const path = c.resolve(args[0] ?? '.')
       const dir = c.dirAt(path)
       if (!dir) return out(`tree: ${args[0]}: not a directory`)
       return out(<Tree dir={dir} base={path === '/' ? '' : path.replace(/\/$/, '')} />)

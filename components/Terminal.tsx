@@ -19,9 +19,27 @@ import { type Track, BORN, music, projects, quotes, socials, travel } from '@/li
 /* tiny fake filesystem, built from the public content                */
 /* ------------------------------------------------------------------ */
 
-type File = { kind: 'file'; read: () => ReactNode }
-type Dir = { kind: 'dir'; children: Record<string, Node> }
+// `mine` marks what the visitor made with mkdir / touch / echo >: theirs to delete, gone on reload
+type File = { kind: 'file'; read: () => ReactNode; mine?: boolean; text?: string }
+type Dir = { kind: 'dir'; children: Record<string, Node>; mine?: boolean }
 type Node = File | Dir
+
+/** Copy-on-write: a new root with `node` at `path` (or removed, when node is null). */
+function put(root: Dir, path: string, node: Node | null): Dir {
+  const parts = path.split('/').filter(Boolean)
+  const rec = (d: Dir, i: number): Dir => {
+    const name = parts[i]
+    const children = { ...d.children }
+    if (i === parts.length - 1) {
+      if (node) children[name] = node
+      else delete children[name]
+    } else children[name] = rec(children[name] as Dir, i + 1)
+    return { ...d, children }
+  }
+  return rec(root, 0)
+}
+
+const userFile = (text: string): File => ({ kind: 'file', mine: true, text, read: () => text })
 
 const slug = (s: string) =>
   s
@@ -633,6 +651,10 @@ const ARG_HINTS: Record<string, string[] | 'files' | 'dirs' | 'cmds'> = {
   ls: 'dirs',
   tree: 'dirs',
   cat: 'files',
+  rm: 'files',
+  touch: 'files',
+  mkdir: 'dirs',
+  rmdir: 'dirs',
   less: 'files',
   more: 'files',
   head: 'files',
@@ -719,8 +741,8 @@ export default function Terminal({
   articles: ArticleMeta[]
   commits: Commit[]
 }) {
-  const [fs] = useState(() => buildFs(articles))
-  const [files] = useState(() => allFiles(fs))
+  const [fs, setFs] = useState(() => buildFs(articles))
+  const toldTabOnly = useRef(false)
   const [overlay, setOverlay] = useState<
     | 'matrix'
     | 'nuke'
@@ -768,6 +790,12 @@ export default function Terminal({
       const [name, ...args] = line.split(/\s+/)
       const arg = args.join(' ')
       const say = (out: ReactNode) => print(out, line, cwd)
+      // the first time someone makes a file, tell them it won't survive a reload
+      const tabOnly = () => {
+        if (toldTabOnly.current) return null
+        toldTabOnly.current = true
+        return <span className='dim'>(saved in this tab only. a reload wipes it)</span>
+      }
 
       // inside the fake vim, only the classic exits work
       if (vim) {
@@ -856,12 +884,108 @@ export default function Terminal({
           return say([...past, line].map((h, i) => `${String(i + 1).padStart(4)}  ${h}`).join('\n'))
         case 'date':
           return say(new Date().toString())
-        case 'echo':
-          return say(arg)
+        case 'echo': {
+          // echo text > file, echo text >> file
+          const m = arg.match(/^(.*?)\s*(>>?)\s*(\S+)$/)
+          if (!m) return say(arg)
+          const text = m[1].replace(/^(["'])(.*)\1$/, '$2')
+          const path = resolve(cwd, m[3])
+          const n = lookup(fs, path)
+          if (n?.kind === 'dir') return say(`zsh: is a directory: ${m[3]}`)
+          if (n && !n.mine) return say(`zsh: permission denied: ${m[3]}`)
+          const parent = lookup(fs, path.replace(/\/[^/]+$/, '') || '/')
+          if (!parent || parent.kind !== 'dir')
+            return say(`zsh: no such file or directory: ${m[3]}`)
+          const before = m[2] === '>>' && n?.kind === 'file' ? (n.text ?? '') : ''
+          setFs(put(fs, path, userFile(before + text + '\n')))
+          return say(tabOnly())
+        }
+        case 'mkdir': {
+          const parents = args.includes('-p')
+          const names = args.filter((a) => !a.startsWith('-'))
+          if (!names.length) return say('usage: mkdir [-p] <directory>')
+          let next = fs
+          const errs: string[] = []
+          for (const a of names) {
+            const path = resolve(cwd, a)
+            if (lookup(next, path)) {
+              if (!parents) errs.push(`mkdir: ${a}: File exists`)
+              continue
+            }
+            const parts = path.split('/').filter(Boolean)
+            for (let i = 1; i <= parts.length; i++) {
+              const sub = '/' + parts.slice(0, i).join('/')
+              const at = lookup(next, sub)
+              if (at?.kind === 'dir') continue
+              if (at || (i < parts.length && !parents)) {
+                errs.push(`mkdir: ${a}: ${at ? 'Not a directory' : 'No such file or directory'}`)
+                break
+              }
+              next = put(next, sub, { kind: 'dir', mine: true, children: {} })
+            }
+          }
+          setFs(next)
+          return say(errs.length ? errs.join('\n') : tabOnly())
+        }
+        case 'touch': {
+          if (!args.length) return say('usage: touch <file>')
+          let next = fs
+          const errs: string[] = []
+          for (const a of args) {
+            const path = resolve(cwd, a)
+            if (lookup(next, path)) continue
+            const parent = lookup(next, path.replace(/\/[^/]+$/, '') || '/')
+            if (!parent || parent.kind !== 'dir') {
+              errs.push(`touch: ${a}: No such file or directory`)
+              continue
+            }
+            next = put(next, path, userFile(''))
+          }
+          setFs(next)
+          return say(errs.length ? errs.join('\n') : tabOnly())
+        }
+        case 'rmdir': {
+          if (!args[0]) return say('usage: rmdir <directory>')
+          const path = resolve(cwd, args[0])
+          const n = lookup(fs, path)
+          if (!n) return say(`rmdir: ${args[0]}: No such file or directory`)
+          if (n.kind !== 'dir') return say(`rmdir: ${args[0]}: Not a directory`)
+          if (!n.mine) return say(`rmdir: ${args[0]}: Permission denied`)
+          if (Object.keys(n.children).length) return say(`rmdir: ${args[0]}: Directory not empty`)
+          setFs(put(fs, path, null))
+          return say(null)
+        }
         case 'sudo':
           return say('guest is not in the sudoers file. This incident will be reported.')
-        case 'rm':
-          return say(args.includes('-rf') ? 'Nice try.' : 'rm: permission denied')
+        case 'rm': {
+          const flags = args.filter((a) => a.startsWith('-')).join('')
+          const recursive = /r/i.test(flags)
+          const force = flags.includes('f')
+          const names = args.filter((a) => !a.startsWith('-'))
+          if (!names.length) return say('usage: rm [-rf] <file>')
+          let next = fs
+          const errs: string[] = []
+          for (const a of names) {
+            const path = resolve(cwd, a)
+            const n = lookup(next, path)
+            if (!n) {
+              if (!force) errs.push(`rm: ${a}: No such file or directory`)
+              continue
+            }
+            if (!n.mine) {
+              errs.push(recursive && force ? 'Nice try.' : `rm: ${a}: Permission denied`)
+              continue
+            }
+            if (n.kind === 'dir' && !recursive) {
+              errs.push(`rm: ${a}: is a directory`)
+              continue
+            }
+            next = put(next, path, null)
+          }
+          setFs(next)
+          if (lookup(next, cwd)?.kind !== 'dir') setCwd('/')
+          return say(errs.length ? [...new Set(errs)].join('\n') : null)
+        }
         case 'articles':
         case 'blog':
           return say(articleList(articles))
@@ -1042,6 +1166,7 @@ export default function Terminal({
               if (n.kind === 'dir') return { err: `${path}: Is a directory` }
               return { node: n.read() }
             },
+            resolve: (path) => resolve(cwd, path),
             dirAt: (path) => {
               const n = lookup(fs, resolve(cwd, path))
               return n?.kind === 'dir' ? n : undefined
@@ -1124,13 +1249,14 @@ export default function Terminal({
   const reboot = useCallback(() => {
     setOverlay(null)
     setEntries([])
+    setFs(buildFs(articles)) // rm -rf / takes the visitor's own files with it
     setCwd('/')
     setNow(null)
     setInput('')
     setCaret(0)
     boot()
     requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }))
-  }, [boot])
+  }, [articles, boot])
 
   // keep the prompt in view
   useEffect(() => {
@@ -1367,7 +1493,7 @@ export default function Terminal({
         </div>
       </main>
       {overlay === 'matrix' && <Matrix onExit={closeOverlay} />}
-      {overlay === 'nuke' && <Nuke files={files} onDone={reboot} />}
+      {overlay === 'nuke' && <Nuke files={allFiles(fs)} onDone={reboot} />}
       {overlay === 'video' && <Video onExit={closeOverlay} />}
       {overlay === 'snake' && <Snake onExit={closeOverlay} />}
       {overlay === 'flap' && <Flap onExit={closeOverlay} />}
