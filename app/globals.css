@@ -1189,3 +1189,219 @@ html {
     display: none;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* reading radio: a floating pill on phones, a sticky panel on wide   */
+/* ------------------------------------------------------------------ */
+
+.radio {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.radio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 1ch;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 45%);
+}
+
+.radio-pill:hover,
+.radio.open .radio-pill {
+  border-color: var(--accent);
+}
+
+.radio-pill .note {
+  color: var(--accent);
+}
+
+.radio-panel {
+  display: none;
+  width: min(300px, calc(100vw - 32px));
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 45%);
+}
+
+.radio.open .radio-panel {
+  display: block;
+}
+
+.radio-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 10px;
+  color: var(--fg);
+}
+
+.radio-stations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+
+.radio-stations button,
+.radio-stop {
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--dim);
+  font: inherit;
+  cursor: pointer;
+}
+
+.radio-stations button:hover,
+.radio-stop:hover {
+  color: var(--fg);
+}
+
+.radio-stations button.on {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.radio-screen {
+  height: 202px; /* the player itself stays 200px tall */
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  background: #141412;
+}
+
+.radio-screen iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.radio-start {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.radio-start:hover .b {
+  text-decoration: underline;
+}
+
+.radio-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1ch;
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.radio-foot a {
+  color: inherit;
+}
+
+.radio-foot a:hover {
+  color: var(--fg);
+}
+
+.radio-stop {
+  flex: none;
+  padding: 1px 8px;
+}
+
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+
+.eq i {
+  width: 3px;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: bottom;
+  animation: eq 0.9s ease-in-out infinite alternate;
+}
+
+.eq i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+
+.eq i:nth-child(3) {
+  animation-delay: -0.6s;
+}
+
+.eq i:nth-child(4) {
+  animation-delay: -0.15s;
+}
+
+@keyframes eq {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq i {
+    animation: none;
+    transform: scaleY(0.6);
+  }
+}
+
+@media (min-width: 1280px) {
+  .radio-wrap {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% + 56px);
+    width: 280px;
+  }
+  .radio {
+    position: sticky;
+    top: 72px;
+    right: auto;
+    bottom: auto;
+    display: block;
+  }
+  .radio-pill {
+    display: none;
+  }
+  .radio-panel {
+    display: block;
+    width: auto;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+}

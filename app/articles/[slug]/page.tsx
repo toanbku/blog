@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Prose } from '@/components/Prose'
+import { Radio } from '@/components/Radio'
 import { Toc } from '@/components/Toc'
 import { getArticle, getArticles } from '@/lib/articles'
 import { toc } from '@/lib/md'
@@ -57,6 +58,9 @@ export default async function ArticlePage({ params }: PageProps<'/articles/[slug
         </p>
         <div className='toc-wrap'>
           <Toc items={toc(a.blocks)} />
+        </div>
+        <div className='radio-wrap'>
+          <Radio />
         </div>
         <Prose blocks={a.blocks} />
       </article>
