@@ -388,23 +388,72 @@ a {
 
 /* kamehameha */
 .beam {
+  --beam-core: #fffdf3;
+  --beam-mid: #ffe9a3;
+  --beam-edge: #f2c94c;
+  --beam-glow: rgb(242 201 76 / 55%);
+  position: relative;
   display: block;
-  overflow: hidden;
-  white-space: nowrap;
-  color: #fff6d8;
-  text-shadow:
-    0 0 4px var(--accent),
-    0 0 12px var(--accent),
-    0 0 28px var(--accent);
-  animation: fire 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  height: 16px;
+  margin: 12px 0 10px 14px;
+  border-radius: 0 8px 8px 0;
+  background: linear-gradient(
+    to bottom,
+    var(--beam-edge),
+    var(--beam-mid) 30%,
+    var(--beam-core) 50%,
+    var(--beam-mid) 70%,
+    var(--beam-edge)
+  );
+  box-shadow:
+    0 0 10px 2px var(--beam-glow),
+    0 0 32px 8px var(--beam-glow);
+  /* negative insets so the glow isn't cut off while the beam grows */
+  animation:
+    fire 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    settle 1.2s 1.4s ease-out both;
+}
+
+/* the energy ball in the hands */
+.beam::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: radial-gradient(circle, var(--beam-core) 30%, var(--beam-mid) 55%, var(--beam-edge));
+  box-shadow: 0 0 18px 6px var(--beam-glow);
 }
 
 @keyframes fire {
   from {
-    clip-path: inset(0 100% 0 0);
+    clip-path: inset(-48px 100% -48px -48px);
   }
   to {
-    clip-path: inset(0 0 0 0);
+    clip-path: inset(-48px -48px -48px -48px);
+  }
+}
+
+/* after the blast, the beam fades to a scorch mark */
+@keyframes settle {
+  to {
+    opacity: 0.35;
+  }
+}
+
+:root[data-theme='light'] .beam {
+  --beam-core: #fff4c2;
+  --beam-mid: #f6cf55;
+  --beam-edge: #c98f00;
+  --beam-glow: rgb(214 152 0 / 45%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beam {
+    animation: none;
   }
 }
 
@@ -1472,13 +1521,6 @@ html {
 /* the ascii avatar and the kamehameha beam are drawn light-on-dark */
 :root[data-theme='light'] .avatar {
   filter: invert(1) hue-rotate(180deg) saturate(1.4);
-}
-
-:root[data-theme='light'] .beam {
-  color: var(--accent);
-  text-shadow:
-    0 0 6px rgb(242 201 76 / 80%),
-    0 0 16px rgb(242 201 76 / 60%);
 }
 
 /* ------------------------------------------------------------------ */

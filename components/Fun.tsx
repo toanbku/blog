@@ -211,9 +211,7 @@ export function Kamehameha() {
       {step >= CHARGE.length && (
         <>
           {'\n'}
-          <span className='beam' aria-hidden>
-            {'≡'.repeat(400)}
-          </span>
+          <span className='beam' aria-hidden />
         </>
       )}
     </>
