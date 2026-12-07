@@ -18,8 +18,6 @@ export function cliText() {
     '',
     '  I believe in DeFi. I think it can make finance better.',
     `  That's what ${accent('LP Agent')} is for.`,
-    '',
-    '  I live by feelings, and for my family and friends.',
     ''
   ]
   if (ship) {

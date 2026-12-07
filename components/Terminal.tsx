@@ -363,8 +363,7 @@ function whoami() {
       <span className='about'>
         <span className='b'>Toan Ho.</span> Born {BORN}.{'\n\n'}I believe in DeFi. I think it can
         make finance better.{'\n'}
-        That&apos;s what <Cmd run='cat projects/lp-agent.md'>LP Agent</Cmd> is for.{'\n\n'}I live by
-        feelings, and for my family and friends.{'\n\n'}
+        That&apos;s what <Cmd run='cat projects/lp-agent.md'>LP Agent</Cmd> is for.{'\n\n'}
         <span className='dim'>The rest is in </span>
         <Cmd run='projects'>~/projects</Cmd>
       </span>
