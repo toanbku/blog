@@ -40,7 +40,7 @@ I read all of this in a group chat, and my first feeling was simple: things aren
 
 This post is me trying to say why.
 
-One thing up front: I mostly buy and build tools for developers, so that's the world this post knows best. After it went up, readers pushed back on a few points: apps for people who don't code, companies that dodge licenses, agents that skip the screen, and whether trust still works when people ask an AI what to use. They were fair, so I looked into each one. They're near the end.
+One thing up front: I mostly buy and build tools for developers, so that's the world this post knows best. The more I thought about it, the more holes I found in my own argument: apps for people who don't code, companies that dodge licenses, agents that skip the screen, and whether trust still works when people ask an AI what to use. I dug into each one. They're near the end.
 
 ## How we used to sell software
 
@@ -201,7 +201,7 @@ So build two doors: one for the agent doing the work, and one for the person che
 
 ## Where I might be wrong
 
-I don't want to pretend this is all solved. Here's what still bugs me, and what readers pushed back on.
+I don't want to pretend this is all solved. Here's what still bugs me.
 
 Free plus a team plan is a bet. VMPal says its costs are about $30,000 a month. That's a lot of $6 devices. If companies don't show up, someone has to pay, and the usual fallback is ads, data, or shutting down. To their credit, the VMPal post says plainly how they plan to pay for it, instead of leaving people to guess. Most free things never say.
 
@@ -209,7 +209,7 @@ It's also harder for the small guy. A team with a known name can go free and liv
 
 ### Apps for people who don't code
 
-Most people can't vibe-code a budget app. True, but they don't have to: someone else already did. [RevenueCat counted](https://www.revenuecat.com/state-of-subscription-apps-2026/) about 2,000 new subscription apps a month in January 2022, and more than 14,700 by January 2026.
+Most people can't vibe-code a budget app. But they don't have to: someone else already did. [RevenueCat counted](https://www.revenuecat.com/state-of-subscription-apps-2026/) about 2,000 new subscription apps a month in January 2022, and more than 14,700 by January 2026.
 
 Here's the twist. The new apps aren't getting the money. Apps launched in 2025 or later make 3% of subscription revenue. Apps from before 2020 still make 69%. And people are still paying: [Sensor Tower says](https://sensortower.com/press/press-release-boosted-by-gen-ai-services-consumers-spent-more-money-in-apps-than-games-for-first-time) they spent $167 billion inside apps in 2025, up 10%. So for these apps the code still sells, as long as it comes with a name people already know. The bigger threat isn't a clone. It's the chat box. In May 2025, Chegg, a homework help app, said its subscribers [fell 31%, to 3.2 million](https://www.thestar.com.my/tech/tech-news/2025/05/12/chegg-to-lay-off-22-of-workforce-as-ai-tools-shake-up-edtech-industry), as students moved to AI tools like ChatGPT.
 
@@ -221,7 +221,7 @@ That's a fair ceiling for a simple tool sold to developers, and it keeps falling
 
 ### Companies that dodge the license
 
-Two fair pushbacks here. Companies can switch to a free fork. And outside the US and Europe, licenses are often not enforced at all.
+Two things nag at me here. Companies can switch to a free fork. And outside the US and Europe, licenses are often not enforced at all.
 
 Some companies do switch. After Terraform changed its license, Fidelity moved to the open source fork OpenTofu, across [over 2,000 applications](https://opentofu.org/blog/fidelity-investment-migration/). But the money didn't vanish. Elastic changed its license in early 2021. It made [$608.5 million that fiscal year](https://www.sec.gov/Archives/edgar/data/1707753/000170775321000018/estc_21q4erex991.htm) and [$1.483 billion](https://www.sec.gov/Archives/edgar/data/1707753/000170775325000015/a25q4erex991.htm) four years later.
 
