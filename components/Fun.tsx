@@ -219,7 +219,7 @@ export function greetConsole() {
   }
   console.log(fmt.join(''), ...styles)
   console.log(
-    '%cHi, fellow dev.%c\nSource: https://github.com/toanbku/blog\nTry `curl toanbku.com` in your real terminal.',
+    '%cHi, fellow dev.%c\nSource: https://github.com/toanbku/blog\nTry `curl -L toanbku.com` in your real terminal.',
     `color:${ACCENT};font-size:14px;font-weight:700`,
     'color:inherit'
   )

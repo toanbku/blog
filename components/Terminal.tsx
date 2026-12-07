@@ -314,7 +314,7 @@ const HELP: [string, string][] = [
   ['quote', 'a random famous quote'],
   ['open <name>', 'github, x, linkedin, archive'],
   ['clear', 'clear the screen (or Ctrl+L)'],
-  ['curl', 'try curl toanbku.com in your real terminal']
+  ['curl', 'try curl -L toanbku.com in your real terminal']
 ]
 
 const FUN: [string, string][] = [
@@ -532,7 +532,7 @@ export default function Terminal() {
           return say(
             <>
               This one is better in your <span className='b'>real</span> terminal:{'\n'}
-              <code className='copy'>curl toanbku.com</code>
+              <code className='copy'>curl -L toanbku.com</code>
             </>
           )
         case 'exit':

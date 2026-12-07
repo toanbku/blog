@@ -1,7 +1,7 @@
 import { AVATAR } from './avatar'
 import { BORN, projects, socials } from './content'
 
-// Plain-text version of the site for `curl toanbku.com`, with 24-bit ANSI colours.
+// Plain-text version of the site for `curl -L toanbku.com`, with 24-bit ANSI colours.
 
 const ESC = '\x1b['
 const reset = `${ESC}0m`
