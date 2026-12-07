@@ -1602,3 +1602,35 @@ html.theme-fade *::after {
     animation: none;
   }
 }
+
+/* curl output: drawn for a dark terminal, so it gets one in both themes */
+.ansi {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border-radius: 6px;
+  background: #0e0e0d;
+  color: #e6e1d6;
+  font-size: 13px;
+  line-height: 1.25;
+  white-space: pre;
+}
+
+/* autocomplete: the dimmed rest of the suggestion after the cursor */
+.ghost {
+  color: var(--dim);
+  opacity: 0.7;
+}
+
+.chips.suggest button {
+  color: var(--accent);
+  border-color: var(--accent);
+  border-style: dashed;
+}
+
+.chips.suggest button b {
+  font-weight: 400;
+  color: var(--fg);
+}

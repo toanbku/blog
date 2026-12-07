@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { Cmd, RunCtx } from '@/components/Cmd'
-import { EXTRA_COMMANDS, EXTRA_DOCS, runExtra } from '@/components/Shell'
+import { Curl, EXTRA_COMMANDS, EXTRA_DOCS, runExtra } from '@/components/Shell'
 import type { Commit } from '@/lib/gitlog'
 import { Kamehameha, Matrix, Nuke, Snake, Video, greetConsole } from '@/components/Fun'
 import { Brick } from '@/components/Brick'
@@ -618,6 +618,77 @@ function listing(dir: Dir) {
   )
 }
 
+/* ------------------------------------------------------------------ */
+/* autocomplete: what could come next for the word being typed        */
+/* ------------------------------------------------------------------ */
+
+const ALL_DOCS = [...HELP, ...FUN, ...GAMES, ...EXTRA_DOCS]
+// commands that are useless without an argument: picking one fills it in instead of running
+const NEEDS_ARG = new Set(ALL_DOCS.filter(([u]) => u.includes('<')).map(([u]) => u.split(' ')[0]))
+
+const ARG_HINTS: Record<string, string[] | 'files' | 'dirs' | 'cmds'> = {
+  cd: 'dirs',
+  ls: 'dirs',
+  tree: 'dirs',
+  cat: 'files',
+  less: 'files',
+  more: 'files',
+  head: 'files',
+  tail: 'files',
+  wc: 'files',
+  vim: 'files',
+  vi: 'files',
+  nano: 'files',
+  man: 'cmds',
+  which: 'cmds',
+  theme: ['light', 'dark'],
+  sound: ['on', 'off'],
+  git: ['log', 'status', 'blame', 'push', 'clone'],
+  open: Object.keys(LINKS),
+  ping: ['toanbku.com', '8.8.8.8'],
+  dig: ['toanbku.com'],
+  whois: ['toanbku'],
+  make: ['coffee'],
+  curl: ['-L toanbku.com', 'toanbku.com', 'toanbku.com/dance'],
+  wget: ['toanbku.com', 'toanbku.com/dance'],
+  watch: ['dance'],
+  uname: ['-a'],
+  df: ['-h'],
+  free: ['-h']
+}
+
+/** Full lines the current input could become, best first. */
+function suggestions(line: string, fs: Dir, cwd: string, articles: ArticleMeta[]): string[] {
+  if (!line.trim() || line !== line.trimStart()) return []
+  const space = line.indexOf(' ')
+  if (space === -1) return COMMANDS.filter((c) => c.startsWith(line) && c !== line)
+
+  const cmd = line.slice(0, space)
+  const rest = line.slice(space + 1)
+  const hint = cmd === 'read' ? articles.map((a) => a.slug) : ARG_HINTS[cmd]
+  if (!hint) return []
+  if (Array.isArray(hint) || hint === 'cmds') {
+    const pool = hint === 'cmds' ? COMMANDS : hint
+    return pool.filter((o) => o.startsWith(rest) && o !== rest).map((o) => `${cmd} ${o}`)
+  }
+  // paths: complete the last word against the fake filesystem
+  const lastSpace = line.lastIndexOf(' ')
+  const word = line.slice(lastSpace + 1)
+  const slash = word.lastIndexOf('/')
+  const prefix = word.slice(0, slash + 1)
+  const dir = lookup(fs, resolve(cwd, prefix || '.'))
+  if (!dir || dir.kind !== 'dir') return []
+  return Object.entries(dir.children)
+    .filter(
+      ([n, node]) =>
+        n.startsWith(word.slice(slash + 1)) && (hint === 'files' || node.kind === 'dir')
+    )
+    .map(
+      ([n, node]) => line.slice(0, lastSpace + 1) + prefix + n + (node.kind === 'dir' ? '/' : '')
+    )
+    .filter((o) => o !== line)
+}
+
 const CHIPS = [
   'whoami',
   'projects',
@@ -911,12 +982,11 @@ export default function Terminal({
           return say(<Kamehameha />)
         case 'curl':
         case 'wget':
-          return say(
-            <>
-              This one is better in your <span className='b'>real</span> terminal:{'\n'}
-              <code className='copy'>curl -L toanbku.com</code>
-            </>
-          )
+          if (args.some((a) => /toanbku\.com\/dance\/?$/.test(a))) {
+            say(null)
+            return setOverlay('video')
+          }
+          return say(<Curl name={name} args={args} />)
         case 'vim':
         case 'vi':
         case 'nvim':
@@ -1116,7 +1186,11 @@ export default function Terminal({
       run(input)
     } else if (e.key === 'Tab') {
       e.preventDefault()
-      complete()
+      if (ghost) accept(input + ghost)
+      else complete()
+    } else if ((e.key === 'ArrowRight' || e.key === 'End') && ghost) {
+      e.preventDefault()
+      accept(input + ghost)
     } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
       e.preventDefault()
       if (!past.length) return
@@ -1153,6 +1227,23 @@ export default function Terminal({
   const under = input[caret] ?? ' '
   const after = input.slice(caret + 1)
 
+  // fish-style: the dimmed rest of the best guess, from history first, then commands and files
+  const options = suggestions(input, fs, cwd, articles)
+  const fromHistory = input.trim()
+    ? [...past].reverse().find((p) => p.startsWith(input) && p !== input)
+    : undefined
+  const best = fromHistory ?? options[0]
+  const ghost = best && caret === input.length && !overlay ? best.slice(input.length) : ''
+
+  function accept(line: string) {
+    setInput(line)
+    setCaret(line.length)
+    requestAnimationFrame(() => {
+      inputRef.current?.focus({ preventScroll: true })
+      inputRef.current?.setSelectionRange(line.length, line.length)
+    })
+  }
+
   return (
     <RunCtx.Provider value={run}>
       <main className='term' onClick={focusInput}>
@@ -1184,8 +1275,17 @@ export default function Terminal({
             <Prompt cwd={cwd} />{' '}
             <span className='typed' aria-hidden>
               {before}
-              <span className='cursor'>{under}</span>
-              {after}
+              {ghost ? (
+                <>
+                  <span className='cursor ghost-cursor'>{ghost[0]}</span>
+                  <span className='ghost'>{ghost.slice(1)}</span>
+                </>
+              ) : (
+                <>
+                  <span className='cursor'>{under}</span>
+                  {after}
+                </>
+              )}
             </span>
             <input
               ref={inputRef}
@@ -1221,20 +1321,40 @@ export default function Terminal({
               </button>
             </div>
           )}
-          <nav className='chips' aria-label='Quick commands'>
-            {CHIPS.map((c) => (
-              <button
-                key={c}
-                type='button'
-                onClick={(e) => {
-                  e.stopPropagation()
-                  run(c)
-                }}
-              >
-                {c}
-              </button>
-            ))}
-          </nav>
+          {options.length > 0 && !overlay ? (
+            <nav className='chips suggest' aria-label='Suggestions'>
+              {options.slice(0, 12).map((o) => (
+                <button
+                  key={o}
+                  type='button'
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    if (o.endsWith('/') || (!o.includes(' ') && NEEDS_ARG.has(o)))
+                      accept(o.endsWith('/') ? o : o + ' ')
+                    else run(o)
+                  }}
+                >
+                  <b>{o.slice(0, input.length)}</b>
+                  {o.slice(input.length)}
+                </button>
+              ))}
+            </nav>
+          ) : (
+            <nav className='chips' aria-label='Quick commands'>
+              {CHIPS.map((c) => (
+                <button
+                  key={c}
+                  type='button'
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    run(c)
+                  }}
+                >
+                  {c}
+                </button>
+              ))}
+            </nav>
+          )}
         </div>
       </main>
       {overlay === 'matrix' && <Matrix onExit={closeOverlay} />}

@@ -767,3 +767,98 @@ export function figlet(text: string) {
     )
     .join('\n\n')
 }
+
+/* ------------------------------------------------------------------ */
+/* curl: the real thing, for this site                                */
+/* ------------------------------------------------------------------ */
+
+const SITE = /^(https?:\/\/)?(www\.)?toanbku\.com(\/.*)?$/
+
+// turns the ANSI colours of the curl version into spans
+function Ansi({ text }: { text: string }) {
+  const out: ReactNode[] = []
+  let color: string | undefined
+  let bold = false
+  text.split(/\x1b\[([\d;]*)m/).forEach((part, i) => {
+    if (i % 2) {
+      const codes = part.split(';').map(Number)
+      if (!part || codes[0] === 0) {
+        color = undefined
+        bold = false
+      } else if (codes[0] === 1) bold = true
+      else if (codes[0] === 38 && codes[1] === 2)
+        color = `rgb(${codes[2]}, ${codes[3]}, ${codes[4]})`
+    } else if (part) {
+      out.push(
+        color || bold ? (
+          <span key={i} style={{ color, fontWeight: bold ? 700 : undefined }}>
+            {part}
+          </span>
+        ) : (
+          part
+        )
+      )
+    }
+  })
+  return <span className='ansi'>{out}</span>
+}
+
+function CurlFetch() {
+  const [text, setText] = useState<string | null>(null)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    let alive = true
+    fetch('/cli')
+      .then((r) => (r.ok ? r.text() : Promise.reject()))
+      .then((t) => alive && setText(t.replace(/^\n+|\n+$/g, '')))
+      .catch(() => alive && setFailed(true))
+    return () => {
+      alive = false
+    }
+  }, [])
+  if (failed) return 'curl: (7) failed to connect to toanbku.com'
+  if (text === null) return <span className='dim'> % Total % Received …</span>
+  return <Ansi text={text} />
+}
+
+export function Curl({ name, args }: { name: string; args: string[] }) {
+  const url = args.find((a) => !a.startsWith('-'))
+  const follow =
+    name === 'wget' ||
+    args.includes('-L') ||
+    args.includes('--location') ||
+    /^https:\/\/www\./.test(url ?? '')
+  if (!url)
+    return (
+      <>
+        {name}: no URL specified · try <Cmd run='curl -L toanbku.com' />
+      </>
+    )
+  const m = url.match(SITE)
+  if (!m)
+    return (
+      <>
+        {name}: your browser won&apos;t let this page fetch {url.replace(/^https?:\/\//, '')}{' '}
+        (CORS), but it can fetch this site:{'\n'}
+        <Cmd run='curl -L toanbku.com' />
+      </>
+    )
+  const path = m[3] ?? '/'
+  if (path !== '/')
+    return (
+      <>
+        {name}: only the home page has a text version · try <Cmd run='curl -L toanbku.com' />
+      </>
+    )
+  if (!follow)
+    return (
+      <>
+        <span className='dim'>
+          HTTP/2 308{'\n'}location: https://www.toanbku.com/{'\n\n'}
+        </span>
+        Redirecting… curl stops here unless you pass -L:{'\n'}
+        <Cmd run='curl -L toanbku.com' />
+      </>
+    )
+  return <CurlFetch />
+}
