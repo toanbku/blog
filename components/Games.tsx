@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { quotes } from '@/lib/content'
+import { setSound, setTempo, sfx, soundOn, startMusic, stopMusic } from '@/lib/sfx'
 
 // Minigames that open full screen from the terminal: 2048, minesweeper, a typing test.
 // Esc (or the quit button) closes any of them.
@@ -86,13 +87,31 @@ function useSwipe(onSwipe: (d: Dir) => void) {
   }, [])
 }
 
+export function SoundToggle({ mKey = true }: { mKey?: boolean }) {
+  const [on, setOn] = useState(soundOn)
+  const toggle = () => {
+    setSound(!on)
+    setOn(!on)
+    if (!on) setTimeout(sfx.blip, 0)
+  }
+  useKeys((e) => {
+    if (mKey && e.key.toLowerCase() === 'm' && !e.metaKey && !e.ctrlKey) toggle()
+  })
+  return (
+    <button type='button' className='quit' onClick={toggle}>
+      sound {on ? 'on' : 'off'}
+    </button>
+  )
+}
+
 function Shell({
   title,
   status,
   hint,
   onExit,
   className,
-  children
+  children,
+  mKey = true
 }: {
   title: string
   status: ReactNode
@@ -100,6 +119,7 @@ function Shell({
   onExit: () => void
   className: string
   children: ReactNode
+  mKey?: boolean
 }) {
   return (
     <div className={`overlay game ${className}`}>
@@ -111,7 +131,7 @@ function Shell({
         {children}
       </div>
       <p className='overlay-hint'>
-        {hint} · esc ·{' '}
+        {hint} · <SoundToggle mKey={mKey} /> · esc ·{' '}
         <button type='button' className='quit' onClick={onExit}>
           quit
         </button>
@@ -231,6 +251,17 @@ export function Game2048({ onExit }: { onExit: () => void }) {
     })
 
   useEffect(() => saveNum('2048-best', g.best), [g.best])
+
+  const prev2048 = useRef(g)
+  useEffect(() => {
+    const p = prev2048.current
+    prev2048.current = g
+    if (p === g || !g.spawns) return
+    if (g.over && !p.over) sfx.over()
+    else if (g.won && !p.won) sfx.win()
+    else if (g.score > p.score) sfx.merge(Math.max(...g.board))
+    else sfx.move()
+  }, [g])
 
   const restart = () => setG((g) => new2048(g.best))
 
@@ -389,6 +420,17 @@ const NUM = [
 export function Mines({ onExit }: { onExit: () => void }) {
   const [m, setM] = useState(newMines)
   const [now, setNow] = useState(0)
+  const prevMines = useRef(m)
+
+  useEffect(() => {
+    const p = prevMines.current
+    prevMines.current = m
+    const count = (xs: boolean[]) => xs.filter(Boolean).length
+    if (m.state === 'lost' && p.state !== 'lost') sfx.boom()
+    else if (m.state === 'won' && p.state !== 'won') sfx.win()
+    else if (count(m.open) > count(p.open)) sfx.dig()
+    else if (count(m.flag) !== count(p.flag)) sfx.flag()
+  }, [m])
   const press = useRef<{ timer: ReturnType<typeof setTimeout>; flagged: boolean } | null>(null)
 
   useEffect(() => {
@@ -567,6 +609,7 @@ export function TypeTest({ onExit }: { onExit: () => void }) {
       hint='type the quote · tab for another'
       onExit={onExit}
       className='typing'
+      mKey={false}
     >
       <div
         className='typing-text'
@@ -606,7 +649,13 @@ export function TypeTest({ onExit }: { onExit: () => void }) {
           const at = Date.now()
           const start = t.start || at
           const end = typed.length === text.length ? at : 0
+          if (typed.length > t.typed.length) {
+            const i = typed.length - 1
+            if (typed[i] === text[i]) sfx.key()
+            else sfx.typo()
+          }
           if (end) {
+            sfx.win()
             const ok = [...typed].filter((c, i) => c === text[i]).length
             const score = Math.round(ok / 5 / ((end - start) / 60000))
             if (score > best) {
@@ -698,9 +747,11 @@ export function Flap({ onExit }: { onExit: () => void }) {
         walls = [newWall(FW + 60), newWall(FW + 60 + SPACING)]
       }
       vy = -430
+      sfx.flap()
     }
 
     const crash = () => {
+      sfx.crash()
       state = 'over'
       crashedAt = performance.now()
       if (score > record) {
@@ -746,6 +797,7 @@ export function Flap({ onExit }: { onExit: () => void }) {
         if (!w.passed && w.x + WALL < PLAYER.x) {
           w.passed = true
           score++
+          sfx.point()
         }
         const inX = PLAYER.x + PLAYER.w > w.x + 2 && PLAYER.x < w.x + WALL - 2
         const inGap = y > w.gapY - 2 && y + PLAYER.h < w.gapY + GAP + 2
@@ -880,6 +932,455 @@ export function Flap({ onExit }: { onExit: () => void }) {
       className='flap'
     >
       <canvas ref={canvas} aria-label='flap: a terminal cursor flying through walls' />
+    </Shell>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* stack: falling blocks. clear full rows                             */
+/* ------------------------------------------------------------------ */
+
+const BW = 10
+const BH = 20
+
+type Kind = 'I' | 'O' | 'T' | 'S' | 'Z' | 'J' | 'L'
+const KINDS: Kind[] = ['I', 'O', 'T', 'S', 'Z', 'J', 'L']
+
+// cells inside a 4×4 (I) or 3×3 box
+const SHAPES: Record<Kind, Pt[]> = {
+  I: [
+    [0, 1],
+    [1, 1],
+    [2, 1],
+    [3, 1]
+  ],
+  O: [
+    [1, 0],
+    [2, 0],
+    [1, 1],
+    [2, 1]
+  ],
+  T: [
+    [1, 0],
+    [0, 1],
+    [1, 1],
+    [2, 1]
+  ],
+  S: [
+    [1, 0],
+    [2, 0],
+    [0, 1],
+    [1, 1]
+  ],
+  Z: [
+    [0, 0],
+    [1, 0],
+    [1, 1],
+    [2, 1]
+  ],
+  J: [
+    [0, 0],
+    [0, 1],
+    [1, 1],
+    [2, 1]
+  ],
+  L: [
+    [2, 0],
+    [0, 1],
+    [1, 1],
+    [2, 1]
+  ]
+}
+
+const BLOCK: Record<Kind, string> = {
+  I: '#78d9ec',
+  O: '#f2c94c',
+  T: '#c58af9',
+  S: '#81c995',
+  Z: '#f28b82',
+  J: '#8ab4f8',
+  L: '#f6ad6b'
+}
+
+const KICKS: Pt[] = [
+  [0, 0],
+  [-1, 0],
+  [1, 0],
+  [0, -1],
+  [-2, 0],
+  [2, 0]
+]
+
+type Pt = [number, number]
+type Piece = { k: Kind; cells: Pt[]; x: number; y: number }
+type StackView = {
+  board: (Kind | null)[][]
+  piece: Piece
+  ghostY: number
+  next: Kind[]
+  hold: Kind | null
+  score: number
+  lines: number
+  level: number
+  state: 'play' | 'pause' | 'over'
+  best: number
+}
+type StackAction = 'left' | 'right' | 'down' | 'rotate' | 'drop' | 'hold'
+
+function shuffle<T>(xs: T[]) {
+  for (let i = xs.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[xs[i], xs[j]] = [xs[j], xs[i]]
+  }
+  return xs
+}
+
+function Mini({ k }: { k: Kind | null }) {
+  const cells = k ? SHAPES[k] : []
+  const top = Math.min(...cells.map(([, y]) => y))
+  return (
+    <div className='mini'>
+      {Array.from({ length: 8 }, (_, i) => {
+        const on = cells.some(([x, y]) => x === i % 4 && y - top === Math.floor(i / 4))
+        return <div key={i} style={on && k ? { background: BLOCK[k] } : undefined} />
+      })}
+    </div>
+  )
+}
+
+export function Stack({ onExit }: { onExit: () => void }) {
+  const [v, setV] = useState<StackView | null>(null)
+  const act = useRef<Partial<Record<StackAction | 'restart', () => void>>>({})
+
+  useEffect(() => {
+    let board: (Kind | null)[][] = []
+    let bag: Kind[] = []
+    let queue: Kind[] = []
+    let piece: Piece = { k: 'T', cells: SHAPES.T, x: 3, y: 0 }
+    let hold: Kind | null = null
+    let canHold = true
+    let score = 0
+    let lines = 0
+    let state: StackView['state'] = 'play'
+    let best = readNum('stack-best')
+    let lastFall = 0
+    let lockAt = 0
+    let lockMoves = 0
+    let raf = 0
+
+    const level = () => Math.floor(lines / 10) + 1
+    const fits = (cells: Pt[], x: number, y: number) =>
+      cells.every(([cx, cy]) => {
+        const ax = cx + x
+        const ay = cy + y
+        return ax >= 0 && ax < BW && ay < BH && (ay < 0 || !board[ay][ax])
+      })
+    const ghostY = () => {
+      let y = piece.y
+      while (fits(piece.cells, piece.x, y + 1)) y++
+      return y
+    }
+    const draw = () =>
+      setV({
+        board: board.map((r) => [...r]),
+        piece: { ...piece },
+        ghostY: ghostY(),
+        next: queue.slice(0, 3),
+        hold,
+        score,
+        lines,
+        level: level(),
+        state,
+        best: Math.max(best, score)
+      })
+
+    const gameOver = () => {
+      state = 'over'
+      stopMusic()
+      sfx.over()
+      if (score > best) {
+        best = score
+        saveNum('stack-best', best)
+      }
+    }
+
+    const refill = () => {
+      while (queue.length < 4) {
+        if (!bag.length) bag = shuffle([...KINDS])
+        queue.push(bag.pop()!)
+      }
+    }
+
+    const spawn = (k?: Kind) => {
+      refill()
+      const kind = k ?? queue.shift()!
+      refill()
+      piece = { k: kind, cells: SHAPES[kind], x: 3, y: kind === 'I' ? -1 : 0 }
+      lockAt = 0
+      lockMoves = 0
+      lastFall = performance.now()
+      if (!fits(piece.cells, piece.x, piece.y)) gameOver()
+    }
+
+    const reset = () => {
+      board = Array.from({ length: BH }, () => Array<Kind | null>(BW).fill(null))
+      bag = []
+      queue = []
+      hold = null
+      canHold = true
+      score = 0
+      lines = 0
+      state = 'play'
+      spawn()
+      draw()
+    }
+
+    // moving or turning on the floor buys a little more time, up to 15 times
+    const nudge = () => {
+      if (lockAt && lockMoves < 15) {
+        lockAt = performance.now()
+        lockMoves++
+      }
+    }
+
+    const lock = () => {
+      for (const [cx, cy] of piece.cells) {
+        const y = cy + piece.y
+        if (y < 0) return gameOver()
+        board[y][cx + piece.x] = piece.k
+      }
+      const full = board.flatMap((r, i) => (r.every(Boolean) ? [i] : []))
+      if (full.length) {
+        board = [
+          ...Array.from({ length: full.length }, () => Array<Kind | null>(BW).fill(null)),
+          ...board.filter((_, i) => !full.includes(i))
+        ]
+        lines += full.length
+        score += [0, 100, 300, 500, 800][full.length] * level()
+        setTempo(144 + level() * 6)
+        sfx.clear(full.length)
+      } else sfx.lock()
+      canHold = true
+      spawn()
+    }
+
+    const playing = () => state === 'play'
+
+    act.current = {
+      restart: () => reset(),
+      left: () => {
+        if (playing() && fits(piece.cells, piece.x - 1, piece.y)) {
+          piece.x--
+          sfx.move()
+          nudge()
+          draw()
+        }
+      },
+      right: () => {
+        if (playing() && fits(piece.cells, piece.x + 1, piece.y)) {
+          piece.x++
+          sfx.move()
+          nudge()
+          draw()
+        }
+      },
+      down: () => {
+        if (playing() && fits(piece.cells, piece.x, piece.y + 1)) {
+          piece.y++
+          score++
+          lastFall = performance.now()
+          draw()
+        }
+      },
+      rotate: () => {
+        if (!playing() || piece.k === 'O') return
+        const n = piece.k === 'I' ? 4 : 3
+        const cells = piece.cells.map(([x, y]) => [n - 1 - y, x] as Pt)
+        for (const [dx, dy] of KICKS) {
+          if (fits(cells, piece.x + dx, piece.y + dy)) {
+            piece = { ...piece, cells, x: piece.x + dx, y: piece.y + dy }
+            sfx.rotate()
+            nudge()
+            return draw()
+          }
+        }
+      },
+      drop: () => {
+        if (!playing()) return
+        const y = ghostY()
+        score += 2 * (y - piece.y)
+        piece.y = y
+        sfx.drop()
+        lock()
+        draw()
+      },
+      hold: () => {
+        if (!playing() || !canHold) return
+        const h = hold
+        hold = piece.k
+        canHold = false
+        spawn(h ?? undefined)
+        sfx.blip()
+        draw()
+      }
+    }
+
+    const frame = (now: number) => {
+      raf = requestAnimationFrame(frame)
+      if (state !== 'play') return
+      if (soundOn()) startMusic()
+      if (fits(piece.cells, piece.x, piece.y + 1)) {
+        lockAt = 0
+        if (now - lastFall > Math.max(70, 800 - (level() - 1) * 75)) {
+          piece.y++
+          lastFall = now
+          draw()
+        }
+      } else {
+        if (!lockAt) lockAt = now
+        if (now - lockAt > 500) {
+          lock()
+          draw()
+        }
+      }
+    }
+
+    const pause = () => {
+      if (state === 'over') return
+      state = state === 'play' ? 'pause' : 'play'
+      if (state === 'pause') stopMusic()
+      lastFall = performance.now()
+      draw()
+    }
+
+    const onKey = (e: KeyboardEvent) => {
+      const key = e.key.length === 1 ? e.key.toLowerCase() : e.key
+      if (key === 'Escape') return onExit()
+      const map: Record<string, () => void> = {
+        ArrowLeft: act.current.left!,
+        a: act.current.left!,
+        h: act.current.left!,
+        ArrowRight: act.current.right!,
+        d: act.current.right!,
+        l: act.current.right!,
+        ArrowDown: act.current.down!,
+        s: act.current.down!,
+        j: act.current.down!,
+        ArrowUp: act.current.rotate!,
+        w: act.current.rotate!,
+        k: act.current.rotate!,
+        x: act.current.rotate!,
+        c: act.current.hold!,
+        Shift: act.current.hold!,
+        p: pause,
+        r: reset
+      }
+      if (key === ' ' || key === 'Enter') {
+        e.preventDefault()
+        return state === 'over' ? reset() : key === ' ' ? act.current.drop!() : undefined
+      }
+      if (map[key]) {
+        e.preventDefault()
+        map[key]()
+      }
+    }
+
+    // wait a tick, or the Enter that launched us does something
+    const arm = setTimeout(() => {
+      setTempo(150)
+      reset()
+      raf = requestAnimationFrame(frame)
+      window.addEventListener('keydown', onKey)
+    }, 0)
+    return () => {
+      clearTimeout(arm)
+      cancelAnimationFrame(raf)
+      stopMusic()
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [onExit])
+
+  const cells: { bg?: string; ghost?: string }[] = Array.from({ length: BW * BH }, () => ({}))
+  if (v) {
+    v.board.forEach((row, y) => row.forEach((k, x) => k && (cells[y * BW + x].bg = BLOCK[k])))
+    if (v.state !== 'over') {
+      for (const [cx, cy] of v.piece.cells) {
+        const gy = cy + v.ghostY
+        if (gy >= 0) cells[gy * BW + cx + v.piece.x].ghost = BLOCK[v.piece.k]
+      }
+    }
+    for (const [cx, cy] of v.piece.cells) {
+      const y = cy + v.piece.y
+      if (y >= 0) cells[y * BW + cx + v.piece.x].bg = BLOCK[v.piece.k]
+    }
+  }
+
+  const press = (a: StackAction) => () => act.current[a]?.()
+
+  return (
+    <Shell
+      title='stack'
+      status={v ? ` level ${v.level}` : ''}
+      hint='← → move · ↑ turn · ↓ soft · space drop · c hold · p pause'
+      onExit={onExit}
+      className='stack'
+    >
+      <div className='stack-wrap'>
+        <div className='well'>
+          {cells.map((c, i) => (
+            <div
+              key={i}
+              className={c.bg ? 'blk' : c.ghost ? 'ghost' : undefined}
+              style={c.bg ? { background: c.bg } : c.ghost ? { borderColor: c.ghost } : undefined}
+            />
+          ))}
+          {v && v.state !== 'play' && (
+            <div className='well-msg'>
+              {v.state === 'pause' ? (
+                'paused · p'
+              ) : (
+                <>
+                  game over
+                  <br />
+                  <button type='button' className='quit' onClick={() => act.current.restart?.()}>
+                    again
+                  </button>
+                </>
+              )}
+            </div>
+          )}
+        </div>
+        <div className='side'>
+          <span className='dim'>next</span>
+          {(v?.next ?? []).map((k, i) => (
+            <Mini key={i} k={k} />
+          ))}
+          <span className='dim'>hold</span>
+          <Mini k={v?.hold ?? null} />
+          <span className='dim'>score</span>
+          <span className='b'>{v?.score ?? 0}</span>
+          <span className='dim'>lines</span>
+          <span>{v?.lines ?? 0}</span>
+          <span className='dim'>best</span>
+          <span>{v?.best ?? 0}</span>
+        </div>
+      </div>
+      <div className='pad'>
+        {(
+          [
+            ['hold', 'hold'],
+            ['left', '◀'],
+            ['rotate', '⟳'],
+            ['right', '▶'],
+            ['down', '▼'],
+            ['drop', '⤓']
+          ] as [StackAction, string][]
+        ).map(([a, label]) => (
+          <button key={a} type='button' aria-label={a} onPointerDown={press(a)}>
+            {label}
+          </button>
+        ))}
+      </div>
     </Shell>
   )
 }

@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react'
 import { AVATAR } from '@/lib/avatar'
 import { BORN, projects } from '@/lib/content'
 import { COLS, FPS, ROWS, danceFrame } from '@/lib/dance'
+import { sfx } from '@/lib/sfx'
+import { SoundToggle } from '@/components/Games'
 
 const ACCENT = '#f2c94c'
 
@@ -113,12 +115,13 @@ export function Nuke({ files, onDone }: { files: string[]; onDone: () => void })
     for (let i = 0; i < 46; i++)
       at(28, () => add({ text: `removed '${paths[i % paths.length]}'`, tone: 'dim' }))
     at(300, () => add({ text: "rm: it's gone. all of it." }))
-    at(500, () =>
+    at(500, () => {
+      sfx.boom()
       add({
         text: 'Kernel panic - not syncing: VFS: unable to mount root fs on unknown-block(0,0)',
         tone: 'panic'
       })
-    )
+    })
     at(1400, () => {
       setDark(true)
       setLines([])
@@ -182,7 +185,9 @@ export function Kamehameha() {
     if (step >= CHARGE.length) return
     const id = setTimeout(() => {
       setStep((s) => s + 1)
+      if (step < CHARGE.length - 1) sfx.charge(step)
       if (step === CHARGE.length - 1) {
+        sfx.blast()
         document
           .querySelector('.term')
           ?.animate(
@@ -389,6 +394,7 @@ export function Snake({ onExit }: { onExit: () => void }) {
           body.some(([x, y]) => x === nx && y === ny)
         ) {
           g.state = 'over'
+          sfx.crash()
           if (g.score > g.best) {
             g.best = g.score
             try {
@@ -398,6 +404,7 @@ export function Snake({ onExit }: { onExit: () => void }) {
         } else {
           g.snake = [[nx, ny], ...body]
           if (ate) {
+            sfx.eat()
             g.score++
             g.food = placeFood(g.snake)
             if (!g.food) g.state = 'over'
@@ -549,7 +556,7 @@ export function Snake({ onExit }: { onExit: () => void }) {
         </pre>
       </div>
       <p className='overlay-hint'>
-        esc to quit ·{' '}
+        <SoundToggle /> · esc to quit ·{' '}
         <button type='button' className='quit' onClick={onExit}>
           quit
         </button>

@@ -10,7 +10,8 @@ import {
   type ReactNode
 } from 'react'
 import { Kamehameha, Matrix, Nuke, Snake, Video, greetConsole } from '@/components/Fun'
-import { Flap, Game2048, Mines, TypeTest } from '@/components/Games'
+import { Flap, Game2048, Mines, Stack, TypeTest } from '@/components/Games'
+import { setSound, sfx, soundOn } from '@/lib/sfx'
 import { AVATAR } from '@/lib/avatar'
 import {
   type Track,
@@ -406,12 +407,14 @@ const FUN: [string, string][] = [
   ['kamehameha', 'charge… and fire'],
   ['matrix', 'wake up, guest'],
   ['video', 'two kittens dancing (ascii)'],
-  ['games', 'snake, flap, 2048, mines, typing test']
+  ['games', 'snake, flap, stack, 2048, mines, typing test'],
+  ['sound on|off', '8-bit sound effects']
 ]
 
 const GAMES: [string, string][] = [
   ['snake', "eat, grow, don't bite yourself"],
   ['flap', 'you are the cursor. tap through the walls'],
+  ['stack', 'falling blocks. clear full rows'],
   ['2048', 'slide and merge to 2048'],
   ['mines', 'minesweeper, 9×9, 10 mines'],
   ['type', 'how fast can you type a famous quote']
@@ -496,6 +499,8 @@ const COMMANDS = [
   'games',
   'snake',
   'flap',
+  'stack',
+  'sound',
   '2048',
   'mines',
   'minesweeper',
@@ -598,7 +603,7 @@ export default function Terminal() {
   const [fs] = useState(buildFs)
   const [files] = useState(() => allFiles(fs))
   const [overlay, setOverlay] = useState<
-    'matrix' | 'nuke' | 'video' | 'snake' | 'flap' | '2048' | 'mines' | 'type' | null
+    'matrix' | 'nuke' | 'video' | 'snake' | 'flap' | 'stack' | '2048' | 'mines' | 'type' | null
   >(null)
   const [playing, setPlaying] = useState<Track | null>(null)
   const [entries, setEntries] = useState<Entry[]>([])
@@ -710,8 +715,22 @@ export default function Terminal() {
               {helpRows(GAMES)}
             </>
           )
+        case 'sound': {
+          if (arg === 'on' || arg === 'off') {
+            setSound(arg === 'on')
+            if (arg === 'on') sfx.win()
+          }
+          return say(
+            <>
+              sound is <span className='b'>{soundOn() ? 'on' : 'off'}</span>
+              <span className='dim'> · </span>
+              <Cmd run={soundOn() ? 'sound off' : 'sound on'} />
+            </>
+          )
+        }
         case 'snake':
         case 'flap':
+        case 'stack':
         case '2048':
           say(null)
           return setOverlay(name)
@@ -1059,6 +1078,7 @@ export default function Terminal() {
       {overlay === 'video' && <Video onExit={closeOverlay} />}
       {overlay === 'snake' && <Snake onExit={closeOverlay} />}
       {overlay === 'flap' && <Flap onExit={closeOverlay} />}
+      {overlay === 'stack' && <Stack onExit={closeOverlay} />}
       {overlay === '2048' && <Game2048 onExit={closeOverlay} />}
       {overlay === 'mines' && <Mines onExit={closeOverlay} />}
       {overlay === 'type' && <TypeTest onExit={closeOverlay} />}
