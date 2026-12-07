@@ -4,7 +4,51 @@
   --dim: #7d786e;
   --accent: #f2c94c;
   --line: #262522;
+  --panel: #141412;
+  --faint: #4f4b44;
+  --shadow: rgb(0 0 0 / 45%);
+  color-scheme: dark;
   --mono: var(--font-mono), ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+/* light theme: picked by the toggle (saved), else by the system setting */
+:root[data-theme='light'] {
+  --bg: #f7f4ec;
+  --fg: #24221d;
+  --dim: #6f695e;
+  --accent: #8f5f00;
+  --line: #e2dccf;
+  --panel: #efeadf;
+  --faint: #b2ab9e;
+  --shadow: rgb(70 55 25 / 16%);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg: #f7f4ec;
+    --fg: #24221d;
+    --dim: #6f695e;
+    --accent: #8f5f00;
+    --line: #e2dccf;
+    --panel: #efeadf;
+    --faint: #b2ab9e;
+    --shadow: rgb(70 55 25 / 16%);
+    color-scheme: light;
+  }
+}
+
+/* full-screen toys (games, matrix, the dance video) are a dark screen in both themes */
+:root[data-theme='light'] .overlay {
+  --bg: #0e0e0d;
+  --fg: #e6e1d6;
+  --dim: #7d786e;
+  --accent: #f2c94c;
+  --line: #262522;
+  --panel: #141412;
+  --faint: #4f4b44;
+  --shadow: rgb(0 0 0 / 45%);
+  color-scheme: dark;
 }
 
 *,
@@ -59,6 +103,11 @@ a {
   border-bottom: 1px solid var(--line);
   background: var(--bg);
   font-size: 13px;
+}
+
+.bar-end {
+  display: flex;
+  gap: 2ch;
 }
 
 .screen {
@@ -279,6 +328,7 @@ a {
   inset: 0;
   z-index: 10;
   background: var(--bg);
+  color: var(--fg);
   overflow: auto;
 }
 
@@ -1003,7 +1053,7 @@ a {
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: 6px;
-  background: #141412;
+  background: var(--panel);
   font: inherit;
   font-size: 13px;
   line-height: 1.2;
@@ -1096,7 +1146,7 @@ html {
 .toc-side .num,
 .toc-fold .num {
   flex: none;
-  color: #4f4b44;
+  color: var(--faint);
 }
 
 .toc-side li.sub a,
@@ -1217,7 +1267,7 @@ html {
   color: var(--fg);
   font: inherit;
   cursor: pointer;
-  box-shadow: 0 6px 24px rgb(0 0 0 / 45%);
+  box-shadow: 0 6px 24px var(--shadow);
 }
 
 .radio-pill:hover,
@@ -1236,7 +1286,7 @@ html {
   border: 1px solid var(--line);
   border-radius: 6px;
   background: var(--bg);
-  box-shadow: 0 6px 24px rgb(0 0 0 / 45%);
+  box-shadow: 0 6px 24px var(--shadow);
 }
 
 .radio.open .radio-panel {
@@ -1284,7 +1334,7 @@ html {
   border: 1px solid var(--line);
   border-radius: 4px;
   overflow: hidden;
-  background: #141412;
+  background: var(--panel);
 }
 
 .radio-screen iframe {
@@ -1404,4 +1454,51 @@ html {
     border: 0;
     box-shadow: none;
   }
+}
+
+/* the ascii avatar and the kamehameha beam are drawn light-on-dark */
+:root[data-theme='light'] .avatar {
+  filter: invert(1) hue-rotate(180deg) saturate(1.4);
+}
+
+:root[data-theme='light'] .beam {
+  color: var(--accent);
+  text-shadow:
+    0 0 6px rgb(242 201 76 / 80%),
+    0 0 16px rgb(242 201 76 / 60%);
+}
+
+/* ------------------------------------------------------------------ */
+/* theme switch: a circle grows out of the toggle (View Transitions), */
+/* or a plain colour fade where that isn't supported                  */
+/* ------------------------------------------------------------------ */
+
+.theme-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--dim);
+  font: inherit;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+}
+
+html.theme-vt::view-transition-old(root),
+html.theme-vt::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.theme-fade,
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition:
+    background-color 350ms ease,
+    color 350ms ease,
+    border-color 350ms ease,
+    fill 350ms ease !important;
 }

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Prose } from '@/components/Prose'
 import { Radio } from '@/components/Radio'
+import { ThemeToggle } from '@/components/ThemeToggle'
 import { Toc } from '@/components/Toc'
 import { getArticle, getArticles } from '@/lib/articles'
 import { toc } from '@/lib/md'
@@ -46,9 +47,12 @@ export default async function ArticlePage({ params }: PageProps<'/articles/[slug
     <main className='page'>
       <nav className='bar'>
         <Link href='/'>~/blog</Link>
-        <Link href='/articles' className='dim'>
-          articles/
-        </Link>
+        <span className='bar-end'>
+          <Link href='/articles' className='dim'>
+            articles/
+          </Link>
+          <ThemeToggle />
+        </span>
       </nav>
       <article id='top' className='article'>
         <p className='dim crumb'>$ cat articles/{a.slug}.md</p>

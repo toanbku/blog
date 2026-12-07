@@ -13,6 +13,8 @@ import { Kamehameha, Matrix, Nuke, Snake, Video, greetConsole } from '@/componen
 import { Brick } from '@/components/Brick'
 import { Flap, Game2048, Mines, Stack, TypeTest } from '@/components/Games'
 import { setSound, sfx, soundOn } from '@/lib/sfx'
+import { getTheme, setTheme } from '@/lib/theme'
+import { ThemeToggle } from '@/components/ThemeToggle'
 import type { ArticleMeta } from '@/lib/articles'
 import { AVATAR } from '@/lib/avatar'
 import { type Track, BORN, music, projects, quotes, socials, travel } from '@/lib/content'
@@ -436,6 +438,7 @@ const FUN: [string, string][] = [
   ['video', 'two kittens dancing (ascii)'],
   ['games', 'snake, flap, stack, 2048, mines, typing test'],
   ['brick', 'the 4-button handheld from your childhood'],
+  ['theme light|dark', 'paper or night'],
   ['sound on|off', '8-bit sound effects']
 ]
 
@@ -533,6 +536,7 @@ const COMMANDS = [
   'stack',
   'brick',
   'sound',
+  'theme',
   '2048',
   'mines',
   'minesweeper',
@@ -776,6 +780,18 @@ export default function Terminal({ articles }: { articles: ArticleMeta[] }) {
               {helpRows(GAMES)}
             </>
           )
+        case 'theme': {
+          const want =
+            arg === 'light' || arg === 'dark' ? arg : getTheme() === 'dark' ? 'light' : 'dark'
+          setTheme(want)
+          return say(
+            <>
+              theme is <span className='b'>{want}</span>
+              <span className='dim'> · </span>
+              <Cmd run={want === 'dark' ? 'theme light' : 'theme dark'} />
+            </>
+          )
+        }
         case 'sound': {
           if (arg === 'on' || arg === 'off') {
             setSound(arg === 'on')
@@ -1066,7 +1082,10 @@ export default function Terminal({ articles }: { articles: ArticleMeta[] }) {
       <main className='term' onClick={focusInput}>
         <header className='bar'>
           <span>guest@toanbku: {prettyCwd(cwd)}</span>
-          <span className='dim'>zsh</span>
+          <span className='bar-end'>
+            <span className='dim'>zsh</span>
+            <ThemeToggle />
+          </span>
         </header>
 
         <div className='screen' aria-live='polite'>

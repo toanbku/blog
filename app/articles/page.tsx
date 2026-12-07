@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { ThemeToggle } from '@/components/ThemeToggle'
 import { getArticles } from '@/lib/articles'
 
 export const metadata: Metadata = {
@@ -17,7 +18,10 @@ export default function Articles() {
     <main className='page'>
       <nav className='bar'>
         <Link href='/'>~/blog</Link>
-        <span className='dim'>articles/</span>
+        <span className='bar-end'>
+          <span className='dim'>articles/</span>
+          <ThemeToggle />
+        </span>
       </nav>
       <p className='dim crumb'>$ ls -t articles/</p>
       <h1 className='page-title'>Articles</h1>
