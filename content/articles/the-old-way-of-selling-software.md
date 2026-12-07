@@ -40,6 +40,8 @@ I read all of this in a group chat, and my first feeling was simple: things aren
 
 This post is me trying to say why.
 
+One thing up front: I mostly buy and build tools for developers, so that's the world this post knows best. After it went up, readers pushed back on a few points: apps for people who don't code, companies that dodge licenses, agents that skip the screen, and whether trust still works when people ask an AI what to use. They were fair, so I looked into each one. They're near the end.
+
 ## How we used to sell software
 
 For most of my life, selling software meant selling copies.
@@ -74,11 +76,9 @@ That year was your moat. Not your patents, not your brand. Just the plain fact t
 
 That time is shrinking fast, and this part isn't a feeling. There's data.
 
-METR, a research group that tests AI models, measures how long a software task an AI agent can finish on its own, counted in how long the same task takes a skilled human. In 2019, GPT-2 could do tasks that take a person a few seconds. In 2023, GPT-4 got to about four minutes. By late 2025, Claude Opus 4.5 was at about five hours. Their 2025 paper found this number "has been doubling approximately every 7 months for the last 6 years." In their November 2026 update, on a set that adds new, harder tasks, it's doubling roughly every 3.6 months.
+METR, a research group that tests AI models, measures how long a task an AI agent can finish on its own, counted in how long the same task takes a skilled human. In their [November 2026 update](https://metr.org/blog/2026-11-20-q4-2026-capability-update/), that length is doubling roughly every 3.6 months. The latest point on their chart is past a full workday.
 
-```figure How long a task (in human time) AI agents can finish alone, half of the time. Each ━ is one doubling. Data: METR. *METR says results above 16 hours aren't reliable on its current tasks.
- 2019  GPT-2                                  3 sec
- 2022  GPT-3.5                 ━━━            36 sec
+```figure How long a task (in human time) AI agents can finish alone, half of the time. Each ━ is one doubling from 3 seconds (GPT-2, 2019). Data: METR. *METR says results above 16 hours aren't reliable on its current tasks.
  2023  GPT-4                   ━━━━━━         4 min
  2024  Claude 3.5 Sonnet (new) ━━━━━━━━━      21 min
  2025  Claude 3.7 Sonnet       ━━━━━━━━━━     1 hour
@@ -87,9 +87,7 @@ METR, a research group that tests AI models, measures how long a software task a
  2026  Claude Mythos Preview   ━━━━━━━━━━━━━━ ~17 hours*
 ```
 
-Running these models got cheap too. Stanford's AI Index 2025 found that using a model as good as GPT-3.5 cost $20 per million tokens in November 2022 and $0.07 in October 2024. That's more than 280 times cheaper in under two years.
-
-And it shows up in real work. In a 2022 experiment by researchers from Microsoft, GitHub and MIT, developers using Copilot built an HTTP server in JavaScript 55.8% faster than developers without it. Look at what the task was: a small, new, well-defined thing, built from scratch. That's exactly what making a new version of someone else's idea looks like.
+And it's not only developers building now. Lovable, a tool that builds apps from a chat, [says its users start one million new projects a week](https://techcrunch.com/2026/06/09/lovable-says-it-has-hit-500m-in-annualized-revenue-with-1-million-new-projects-a-week/). In the first half of 2026, the App Store got [about 560,000 new apps](https://9to5mac.com/2026/07/20/report-app-store-added-nearly-as-many-new-apps-in-h1-2026-as-in-all-of-2025), double the year before, while downloads grew 2%, according to Sensor Tower.
 
 Put together, a solo developer with a couple of AI agents can now get a working version of most apps in weeks. Not a perfect version. But a working one, good enough to post on GitHub and Product Hunt, good enough for a lot of people to say "why would I pay for the other one?"
 
@@ -160,7 +158,7 @@ The value didn't disappear. It moved. Almost every pricing model that still work
 - **The result.** Pay per thing done, not per person who logs in. This is where agents are pushing everything.
 - **The team.** This one doesn't show up on any pricing page, but I think it's the most important.
 
-The clearest sign of this shift landed the same week VMPal went free, from the company that taught a lot of developers to subscribe in the first place. On November 30, 2026, JetBrains [announced that subscription prices go up](https://blog.jetbrains.com/blog/2026/11/30/jetbrains-subscription-prices-will-increase-on-february-1-2027/) on February 1, 2027, for its IDEs, .NET tools and the All Products Pack. Its reason, in its own words: "Our costs keep going up." For a company, [IntelliJ IDEA Ultimate](https://www.jetbrains.com/idea/buy/) goes from $719 to $785 per user per year, and the All Products Pack from $979 to $1,069. Right after, it [announced a voluntary departure program](https://blog.jetbrains.com/blog/2026/12/01/jetbrains-at-26-our-priorities/) and a smaller team, saying AI is changing what customers need from them.
+The clearest sign of this shift landed the same week VMPal went free, from the company that taught a lot of developers to subscribe in the first place. On November 30, 2026, JetBrains [announced that subscription prices go up](https://blog.jetbrains.com/blog/2026/11/30/jetbrains-subscription-prices-will-increase-on-february-1-2027/) on February 1, 2027, for its IDEs, .NET tools and the All Products Pack. Its reason, in its own words: "Our costs keep going up." Right after, it [announced a voluntary departure program](https://blog.jetbrains.com/blog/2026/12/01/jetbrains-at-26-our-priorities/) and a smaller team, saying AI is changing what customers need from them.
 
 Then look at what it's building next. [JetBrains Air](https://www.jetbrains.com/air/) works with other companies' agents, like Claude Agent and Codex. You can bring your own AI subscription or API keys, or buy JetBrains AI credits billed at public API rates. What JetBrains sells is everything around the agents: shared cloud environments where a team's agents run (Air Teams, still in early access), and for companies, one place to decide who can use which models and agents, set spending limits, and see what it all costs (Air Governance, with a free basic plan and a [$20 per seat per month Business plan](https://www.jetbrains.com/help/air/plans-and-pricing.html)). The company that sold the editor is now selling the room the agents work in.
 
@@ -185,13 +183,49 @@ That's not a small thing. A virtual machine app touches everything on my compute
    └────────────────────────────────────────────────────┘
 ```
 
-There's data for this side too, and it surprised me. In 2025, METR ran a randomized trial with 16 experienced open-source developers, working on real issues in large, mature projects they had worked on for years. With AI tools allowed, they took 19% longer. Before starting, they expected to be 24% faster. Afterwards, they still believed they had been 20% faster.
+I should be honest about my bias here. I know this team. Most people don't know any team. They ask an AI. In a [March 2026 G2 survey](https://learn.g2.com/g2-2026-ai-search-insight-report) of software buyers, half said they now start their research with an AI chatbot more often than with Google.
 
-That's one study, on early-2025 tools, and METR is careful not to claim it applies to most developers. They ran it again with newer tools from August 2025, and in February 2026 [said the new data is too unreliable](https://metr.org/blog/2026-02-24-uplift-update/) to give a clear answer: more and more developers don't want to work without AI, so they skip the study or hold back tasks. METR thinks people are probably faster now than in early 2025. So I won't lean on the exact number. But put it next to the Copilot study and the shape is hard to miss. AI is great at the first version of something new. On years-old code that people depend on, it was a much less sure thing, and in that study it even slowed people down. The first version is what a new app has. The years-old code is what a trusted team has.
+But the AI doesn't pick out of thin air. It reads what people wrote: reviews, docs, forum threads, news. [Ahrefs looked at 75,000 brands](https://ahrefs.com/blog/ai-overview-brand-correlation/) and found that how often a brand gets mentioned across the web lined up with showing up in Google's AI Overviews far better than links did. A [study of coding AIs](https://arxiv.org/abs/2503.17181) found they "prioritise familiarity and popularity over suitability." So reputation still matters. It just has a new reader. Years of not breaking things turn into the reviews and posts the AI reads before it answers. A weekend clone doesn't have those yet.
 
 AI made writing code cheap. It didn't make keeping a promise cheap. Showing up every week for years, fixing the boring bugs, keeping a product alive after the launch tweet: that's still slow and still expensive, and that's what people end up paying for, even when the download is free.
 
 So when VMPal went free, I don't read it as them losing. I read it as a team that understood, very early, that their license was the weakest thing they owned, and their name was the strongest.
+
+## When the user is an agent
+
+There's another kind of user now. Some people say the screen doesn't matter anymore, because agents will use apps through MCP instead. MCP is a standard way for an AI to plug into an app, and it's big: by the time it moved to a neutral foundation under the Linux Foundation in December 2025, it was [used by ChatGPT, Gemini, Copilot, Claude and others](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation), with more than 10,000 published servers. Salesforce now sells a version of its platform for agents that, in its words, ["don't go to a browser or click through UIs"](https://www.salesforce.com/news/stories/salesforce-headless-360-announcement/), and it [charges $0.10 per agent action](https://www.salesforce.com/news/press-releases/2025/05/15/agentforce-flexible-pricing-news/).
+
+But I don't think the screen is dead. It's just not the only door anymore. Even MCP [added a way for apps to show a UI](https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/) inside the chat, because with text alone "every interaction requires another prompt." And people still want the last word: in an [Accenture survey of 25,590 people](https://www.accenture.com/us-en/insights/consulting/talk-my-ai-agent), only 9% would let an agent buy things on its own.
+
+So build two doors: one for the agent doing the work, and one for the person checking it.
+
+## Where I might be wrong
+
+I don't want to pretend this is all solved. Here's what still bugs me, and what readers pushed back on.
+
+Free plus a team plan is a bet. VMPal says its costs are about $30,000 a month. That's a lot of $6 devices. If companies don't show up, someone has to pay, and the usual fallback is ads, data, or shutting down. To their credit, the VMPal post says plainly how they plan to pay for it, instead of leaving people to guess. Most free things never say.
+
+It's also harder for the small guy. A team with a known name can go free and live off trust. A solo developer with a great new app and no name yet? The old license model was actually kind to them: make a good thing, sell copies, done. And if AI recommends what's already familiar, starting from zero just got harder. I'm not sure what replaces that for someone new.
+
+### Apps for people who don't code
+
+Most people can't vibe-code a budget app. True, but they don't have to: someone else already did. [RevenueCat counted](https://www.revenuecat.com/state-of-subscription-apps-2026/) about 2,000 new subscription apps a month in January 2022, and more than 14,700 by January 2026.
+
+Here's the twist. The new apps aren't getting the money. Apps launched in 2025 or later make 3% of subscription revenue. Apps from before 2020 still make 69%. And people are still paying: [Sensor Tower says](https://sensortower.com/press/press-release-boosted-by-gen-ai-services-consumers-spent-more-money-in-apps-than-games-for-first-time) they spent $167 billion inside apps in 2025, up 10%. So for these apps the code still sells, as long as it comes with a name people already know. The bigger threat isn't a clone. It's the chat box. In May 2025, Chegg, a homework help app, said its subscribers [fell 31%, to 3.2 million](https://www.thestar.com.my/tech/tech-news/2025/05/12/chegg-to-lay-off-22-of-workforce-as-ai-tools-shake-up-edtech-industry), as students moved to AI tools like ChatGPT.
+
+### "Just price it at half the token cost"
+
+A reader suggested: developers can clone your app, so sell it for about half of what the AI tokens to build it would cost them. I ran the numbers. Anthropic says Claude Code costs [about $13 per developer per active day](https://code.claude.com/docs/en/costs). One developer [published their bill](https://drewhoover.com/blog/building-a-website-with-claude-code-token-cost/) for eleven days of building a website: $986 at API rates. So the tokens for a clone might cost a few hundred dollars, maybe a couple of thousand.
+
+That's a fair ceiling for a simple tool sold to developers, and it keeps falling. But tokens are the cheap part. The weeks of someone's own time cost more, and the app still needs fixing for years after. The token bill is the most anyone should charge for the code, which is my point: charge for something else.
+
+### Companies that dodge the license
+
+Two fair pushbacks here. Companies can switch to a free fork. And outside the US and Europe, licenses are often not enforced at all.
+
+Some companies do switch. After Terraform changed its license, Fidelity moved to the open source fork OpenTofu, across [over 2,000 applications](https://opentofu.org/blog/fidelity-investment-migration/). But the money didn't vanish. Elastic changed its license in early 2021. It made [$608.5 million that fiscal year](https://www.sec.gov/Archives/edgar/data/1707753/000170775321000018/estc_21q4erex991.htm) and [$1.483 billion](https://www.sec.gov/Archives/edgar/data/1707753/000170775325000015/a25q4erex991.htm) four years later.
+
+Enforcement is changing too. In 2026 the US named Vietnam a ["Priority Foreign Country"](https://ustr.gov/about/policy-offices/press-office/press-releases/2026/april/ustr-releases-2026-special-301-report-intellectual-property-protection-and-enforcement) for intellectual property, and Vietnam [opened its first criminal case](https://www.thestar.com.my/aseanplus/aseanplus-news/2026/06/11/vietnam-launches-first-criminal-case-over-pirated-windows-office-software) over pirated Windows and Office. Still, a small app maker won't sue anyone. So the fix isn't a stronger license. It's selling something that can't be cracked. A license key can be copied. A cloud dashboard can't.
 
 ## What I'd do if I were selling software now
 
@@ -200,19 +234,12 @@ I make things too, so I've been thinking about what this means in practice. This
 1. **Assume you'll be copied in weeks.** Not years. Plan the business for the day after the clone shows up, not for the world where it doesn't.
 2. **Give away what spreads.** The part a single person uses, on their own machine, for their own work, should probably be free. That's your marketing now. Every free user is a person who might bring it to work.
 3. **Charge for what's expensive to copy.** Running servers, syncing data, managing a fleet, compliance, support with real humans. Things that cost you money every month are things you can charge for every month without feeling like a scam.
-4. **Charge companies, not people.** People are tired of subscriptions. Companies are used to paying for tools, and they pay for control: admin panels, audit logs, SSO, invoices.
-5. **Build a name.** Ship in public, answer every email, don't break things. Reputation is the one moat a weekend clone can't fork.
-6. **Move fast anyway.** Speed doesn't protect you forever, but being first and being good still buys you a few months. Use them to build the things above.
+4. **Charge companies for a service, not a license.** People are tired of subscriptions. Companies are used to paying for tools, and they pay for control: admin panels, audit logs, SSO, invoices. Make it something that runs on your side. A license key can be cracked. A cloud dashboard can't.
+5. **Build a name, for people and for their AI.** Ship in public, answer every email, don't break things, write good docs. Reputation is the one moat a weekend clone can't fork, and it's what the AI reads before it recommends you.
+6. **Build two doors.** One for the agent, like an API or an MCP server, and one for the person checking its work.
+7. **Move fast anyway.** Speed doesn't protect you forever, but being first and being good still buys you a few months. Use them to build the things above.
 
-## What I'm still not sure about
-
-I don't want to pretend this is all solved. A few things bug me.
-
-Free plus a team plan is a bet. VMPal says its costs are about $30,000 a month. That's a lot of $6 devices. If companies don't show up, someone has to pay, and the usual fallback is ads, data, or shutting down. To their credit, the VMPal post says plainly how they plan to pay for it, instead of leaving people to guess. Most free things never say.
-
-It's also harder for the small guy. A team with a known name can go free and live off trust. A solo developer with a great new app and no name yet? The old license model was actually kind to them: make a good thing, sell copies, done. I'm not sure what replaces that for someone starting from zero.
-
-And maybe software is just going the way of music. Songs used to be things you bought. Now a stream is worth almost nothing, and artists make their money on tours, merch, and fans who care about them as people. Code becomes the song. The team becomes the band. You pay for the band.
+Zoom out, and maybe software is just going the way of music. Songs used to be things you bought. Now a stream is worth almost nothing, and artists make their money on tours, merch, and fans who care about them as people. Code becomes the song. The team becomes the band. You pay for the band.
 
 I'm not sure that's bad. It might even be more honest. For a long time we pretended software was a thing you could own, like a book. It never really was. It was always a group of people, behind a website, promising to keep something working.
 
@@ -224,12 +251,15 @@ The license just made it easy to forget that. Now it's gone, and the people are 
 
 - Adobe on [MacRumors, May 2013](https://www.macrumors.com/2013/05/06/adobe-announces-new-creative-cloud-apps-abandons-creative-suite); JetBrains, [Final update on the JetBrains Toolbox announcement](https://blog.jetbrains.com/blog/2015/09/18/final-update-on-the-jetbrains-toolbox-announcement/), 2015; Sketch, [Versioning, Licensing, and Sketch 4.0](https://www.sketch.com/blog/versioning-licensing-and-sketch-4-0/), 2016.
 - VMPal, [Why VMPal is free](https://vmpal.com/blog/why-vmpal-is-free) and [pricing](https://vmpal.com/pricing), December 2026.
-- METR, [Measuring AI Ability to Complete Long Tasks](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/), March 2025, its [time horizon data](https://metr.org/time-horizons/), and the [Q4 2026 capability update](https://metr.org/blog/2026-11-20-q4-2026-capability-update/).
-- Stanford HAI, [The 2025 AI Index Report](https://hai.stanford.edu/ai-index/2025-ai-index-report).
-- Peng, Kalliamvakou, Cihon, Demirer, [The Impact of AI on Developer Productivity: Evidence from GitHub Copilot](https://arxiv.org/abs/2302.06590), 2023.
-- METR, [Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/), July 2025, and [We are Changing our Developer Productivity Experiment Design](https://metr.org/blog/2026-02-24-uplift-update/), February 2026.
+- METR, [time horizon data](https://metr.org/time-horizons/) and the [Q4 2026 capability update](https://metr.org/blog/2026-11-20-q4-2026-capability-update/).
+- TechCrunch, [Lovable hits $500M in annualized revenue](https://techcrunch.com/2026/06/09/lovable-says-it-has-hit-500m-in-annualized-revenue-with-1-million-new-projects-a-week/), June 2026; 9to5Mac on [Sensor Tower's App Store data](https://9to5mac.com/2026/07/20/report-app-store-added-nearly-as-many-new-apps-in-h1-2026-as-in-all-of-2025), July 2026.
 - Docker, [pricing FAQ](https://www.docker.com/pricing/faq/), and Sacra, [How Docker 2.0 went from $11M to $135M in 2 years](https://sacra.com/research/docker-plg-pivot/) (Sacra's own revenue estimates).
-- JetBrains, [JetBrains at 26: Our Priorities](https://blog.jetbrains.com/blog/2026/12/01/jetbrains-at-26-our-priorities/), [subscription price increase](https://blog.jetbrains.com/blog/2026/11/30/jetbrains-subscription-prices-will-increase-on-february-1-2027/), [IntelliJ IDEA pricing](https://www.jetbrains.com/idea/buy/), [JetBrains Air](https://www.jetbrains.com/air/) and its [plans and pricing](https://www.jetbrains.com/help/air/plans-and-pricing.html).
+- JetBrains, [JetBrains at 26: Our Priorities](https://blog.jetbrains.com/blog/2026/12/01/jetbrains-at-26-our-priorities/), [subscription price increase](https://blog.jetbrains.com/blog/2026/11/30/jetbrains-subscription-prices-will-increase-on-february-1-2027/), [JetBrains Air](https://www.jetbrains.com/air/) and its [plans and pricing](https://www.jetbrains.com/help/air/plans-and-pricing.html).
 - Intercom, [pricing](https://www.intercom.com/pricing) and [Fin AI Agent outcomes](https://www.intercom.com/help/en/articles/8205718-fin-ai-agent-outcomes).
 - Cursor, [Clarifying our pricing](https://cursor.com/blog/june-2025-pricing), and TechCrunch, [Cursor apologizes for unclear pricing changes](https://techcrunch.com/2025/07/07/cursor-apologizes-for-unclear-pricing-changes-that-upset-users/).
 - Obsidian, [pricing](https://obsidian.md/pricing) and [license](https://obsidian.md/license).
+- G2, [2026 AI Search Insight Report](https://learn.g2.com/g2-2026-ai-search-insight-report); Ahrefs, [AI Overview brand visibility factors](https://ahrefs.com/blog/ai-overview-brand-correlation/); [LLMs Love Python: A Study of LLMs' Bias for Programming Languages and Libraries](https://arxiv.org/abs/2503.17181).
+- Linux Foundation, [Agentic AI Foundation](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation); MCP, [MCP Apps](https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/); Salesforce, [Headless 360](https://www.salesforce.com/news/stories/salesforce-headless-360-announcement/) and [Agentforce pricing](https://www.salesforce.com/news/press-releases/2025/05/15/agentforce-flexible-pricing-news/); Accenture, [Talk to my AI agent](https://www.accenture.com/us-en/insights/consulting/talk-my-ai-agent).
+- RevenueCat, [State of Subscription Apps 2026](https://www.revenuecat.com/state-of-subscription-apps-2026/); Sensor Tower, [consumer app spending 2025](https://sensortower.com/press/press-release-boosted-by-gen-ai-services-consumers-spent-more-money-in-apps-than-games-for-first-time); Reuters via The Star, [Chegg layoffs](https://www.thestar.com.my/tech/tech-news/2025/05/12/chegg-to-lay-off-22-of-workforce-as-ai-tools-shake-up-edtech-industry).
+- Anthropic, [Claude Code costs](https://code.claude.com/docs/en/costs); a developer's [published token bill](https://drewhoover.com/blog/building-a-website-with-claude-code-token-cost/).
+- OpenTofu, [Fidelity's migration](https://opentofu.org/blog/fidelity-investment-migration/); Elastic, results for [fiscal 2021](https://www.sec.gov/Archives/edgar/data/1707753/000170775321000018/estc_21q4erex991.htm) and [fiscal 2025](https://www.sec.gov/Archives/edgar/data/1707753/000170775325000015/a25q4erex991.htm); USTR, [2026 Special 301 Report](https://ustr.gov/about/policy-offices/press-office/press-releases/2026/april/ustr-releases-2026-special-301-report-intellectual-property-protection-and-enforcement); The Star, [Vietnam's first criminal case over pirated software](https://www.thestar.com.my/aseanplus/aseanplus-news/2026/06/11/vietnam-launches-first-criminal-case-over-pirated-windows-office-software).
