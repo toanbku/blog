@@ -110,6 +110,15 @@ a {
   gap: 2ch;
 }
 
+.bar-link {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.bar-link:hover {
+  text-decoration: underline;
+}
+
 .screen {
   flex: 1;
   padding: 16px 0 24px;
@@ -1501,4 +1510,11 @@ html.theme-fade *::after {
     color 350ms ease,
     border-color 350ms ease,
     fill 350ms ease !important;
+}
+
+/* very narrow phones: drop the "zsh" label so the bar stays on one line */
+@media (max-width: 360px) {
+  .bar-end > .dim:not(a) {
+    display: none;
+  }
 }

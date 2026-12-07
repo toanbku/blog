@@ -9,6 +9,7 @@ import {
   useState,
   type ReactNode
 } from 'react'
+import Link from 'next/link'
 import { Kamehameha, Matrix, Nuke, Snake, Video, greetConsole } from '@/components/Fun'
 import { Brick } from '@/components/Brick'
 import { Flap, Game2048, Mines, Stack, TypeTest } from '@/components/Games'
@@ -210,7 +211,8 @@ function readme(latest?: ArticleMeta) {
           {winner.award}
         </>
       )}
-      {'\n\n'}Start with <Cmd run='whoami' />, <Cmd run='projects' /> or <Cmd run='help' />.
+      {'\n\n'}Start with <Cmd run='whoami' />, <Cmd run='projects' />, <Cmd run='articles' /> or{' '}
+      <Cmd run='help' />.
     </>
   )
 }
@@ -1083,6 +1085,9 @@ export default function Terminal({ articles }: { articles: ArticleMeta[] }) {
         <header className='bar'>
           <span>guest@toanbku: {prettyCwd(cwd)}</span>
           <span className='bar-end'>
+            <Link href='/articles' className='bar-link' onClick={(e) => e.stopPropagation()}>
+              articles/
+            </Link>
             <span className='dim'>zsh</span>
             <ThemeToggle />
           </span>
