@@ -45,10 +45,11 @@ export type Project = {
   tagline: string
   about: string
   url: string
-  repo: string
-  ghRepo: string
+  repo?: string
+  ghRepo?: string
   platforms: string
   install?: string
+  award?: string
   press: { outlet: string; href: string }[]
 }
 
@@ -82,6 +83,17 @@ export const projects: Project[] = [
         href: 'https://kienthuc.net.vn/tac-gia-viet-hoi-sinh-messenger-tren-may-tinh-bang-ai-post1643531.html'
       }
     ]
+  },
+  {
+    name: 'LP Agent',
+    file: 'lp-agent.md',
+    tagline: 'The data edge for every LP position.',
+    about:
+      'Liquidity tooling on Solana: tracks LP positions and automates opening, rebalancing and closing them on Meteora.',
+    url: 'https://lpagent.io',
+    platforms: 'web · Solana',
+    award: '1st place, Superteam Vietnam track at Colosseum hackathon',
+    press: []
   }
 ]
 
@@ -98,4 +110,11 @@ export const music = {
     { title: 'Chỉ Một Đêm Nữa Thôi', spotify: '5ebpXrA4HRSoGd88qIs4M0' },
     { title: 'Anh Đã Ổn Hơn', spotify: '7tNOJfcsJEFArajqm5iKkm' }
   ] satisfies Track[]
+}
+
+// Places. Home first, then where I've been, then what's next.
+export const travel = {
+  home: { code: 'vn', country: 'Vietnam' },
+  visited: [{ code: 'my', country: 'Malaysia', place: 'Kuching' }],
+  next: [{ code: 'cn', country: 'China' }]
 }

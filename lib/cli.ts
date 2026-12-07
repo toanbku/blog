@@ -1,5 +1,5 @@
 import { AVATAR } from './avatar'
-import { BORN, projects, socials } from './content'
+import { BORN, projects, socials, travel } from './content'
 
 // Plain-text version of the site for `curl -L toanbku.com`, with 24-bit ANSI colours.
 
@@ -38,6 +38,18 @@ export function cliText() {
       ''
     )
   }
+  const winner = projects.find((p) => p.award)
+  if (winner)
+    lines.push(
+      `  ${pad('latest win')}${accent(winner.name)} · ${winner.award}`,
+      `  ${pad('')}${winner.url}`,
+      ''
+    )
+  lines.push(
+    `  ${pad('been to')}${[travel.home, ...travel.visited].map((c) => c.country).join(', ')}`,
+    `  ${pad('next stop')}${travel.next.map((c) => c.country).join(', ')}`,
+    ''
+  )
   for (const s of socials) lines.push(`  ${pad(s.label.toLowerCase())}${s.href}`)
   lines.push(
     '',

@@ -19,7 +19,8 @@ import {
   posts,
   projects,
   quotes,
-  socials
+  socials,
+  travel
 } from '@/lib/content'
 
 /* ------------------------------------------------------------------ */
@@ -79,6 +80,7 @@ function buildFs(): Dir {
           projects.map((p) => [p.file, { kind: 'file', read: () => projectCard(p) } as Node])
         )
       },
+      'travel.log': { kind: 'file', read: traceroute },
       'links.txt': { kind: 'file', read: linkList }
     }
   }
@@ -103,6 +105,42 @@ function Cmd({ run, children }: { run: string; children?: ReactNode }) {
 /* command output                                                     */
 /* ------------------------------------------------------------------ */
 
+const winner = projects.find((p) => p.award)
+
+function traceroute() {
+  const hops = [
+    { ...travel.home, note: 'home', ms: '0.4 ms' },
+    ...travel.visited.map((v) => ({ ...v, note: v.place, ms: '38.2 ms' })),
+    ...travel.next.map((n) => ({ ...n, note: 'next stop', ms: '* * *' }))
+  ]
+  return (
+    <>
+      <span className='dim'>traceroute to the world, {hops.length} hops so far</span>
+      {'\n'}
+      {hops.map((h, i) => (
+        <span key={h.code}>
+          <span className='dim'>{String(i + 1).padStart(2)}</span>
+          {'  '}
+          <span className='hash'>{h.code}</span>
+          {'  '}
+          {h.country.padEnd(9)} <span className='dim'>{h.note.padEnd(10)}</span>{' '}
+          {h.ms === '* * *' ? (
+            <span className='hash'>{h.ms}</span>
+          ) : (
+            <span className='dim'>{h.ms}</span>
+          )}
+          {'\n'}
+        </span>
+      ))}
+      {'\n'}
+      <span className='dim'>
+        {1 + travel.visited.length} countries so far, {travel.next.map((n) => n.country).join(', ')}{' '}
+        loading…
+      </span>
+    </>
+  )
+}
+
 function readme() {
   return (
     <>
@@ -117,6 +155,15 @@ function readme() {
           {'\n'}
           <span className='dim'>featured in:</span>{' '}
           {projects[0].press.map((x) => x.outlet).join(', ')}
+        </>
+      )}
+      {winner && (
+        <>
+          {'\n'}
+          <span className='dim'>latest win:</span>{' '}
+          <Cmd run={`cat projects/${winner.file}`}>{winner.name}</Cmd>
+          {' · '}
+          {winner.award}
         </>
       )}
       {'\n\n'}Start with <Cmd run='whoami' />, <Cmd run='projects' /> or <Cmd run='help' />.
@@ -152,6 +199,12 @@ function projectList() {
               {p.platforms}
               {p.press.length > 0 && ` · featured in ${p.press.length} outlets`}
             </span>
+            {p.award && (
+              <>
+                {'\n'}
+                <span className='hash'>{p.award}</span>
+              </>
+            )}
           </span>
         </span>
       ))}
@@ -163,7 +216,7 @@ function projectCard(p: (typeof projects)[number]) {
   return (
     <>
       <span className='b'># {p.name}</span>
-      <Stars repo={p.ghRepo} />
+      {p.ghRepo && <Stars repo={p.ghRepo} />}
       {'\n'}
       {p.tagline}
       {'\n\n'}
@@ -176,12 +229,20 @@ function projectCard(p: (typeof projects)[number]) {
             {p.url.replace(/^https?:\/\//, '')}
           </a>
         </span>
-        <span className='row'>
-          <span className='key'>code</span>
-          <a href={p.repo} target='_blank' rel='noreferrer'>
-            {p.repo.replace(/^https?:\/\//, '')}
-          </a>
-        </span>
+        {p.repo && (
+          <span className='row'>
+            <span className='key'>code</span>
+            <a href={p.repo} target='_blank' rel='noreferrer'>
+              {p.repo.replace(/^https?:\/\//, '')}
+            </a>
+          </span>
+        )}
+        {p.award && (
+          <span className='row'>
+            <span className='key'>award</span>
+            <span className='hash'>{p.award}</span>
+          </span>
+        )}
         <span className='row'>
           <span className='key'>runs on</span>
           <span>{p.platforms}</span>
@@ -283,6 +344,8 @@ function neofetch() {
     ['host', 'toanbku.com'],
     ['uptime', `since ${BORN}`],
     ['shipped', projects.map((p) => p.name).join(', ')],
+    ...(winner ? ([['won', `1st · ${winner.name}`]] as [string, ReactNode][]) : []),
+    ['countries', `${1 + travel.visited.length} (+${travel.next.length} soon)`],
     ['on repeat', `${music.tracks[0].title} · ${music.artist}`],
     ['posts', `${posts.length}`],
     ['shell', 'zsh (fake)'],
@@ -311,6 +374,7 @@ const HELP: [string, string][] = [
   ['whoami', 'who runs this'],
   ['projects', 'things I shipped'],
   ['press', 'where they got written up'],
+  ['travel', 'where I have been'],
   ['music', 'what I have on repeat'],
   ['ls [dir]', 'list files'],
   ['cd <dir>', 'change directory'],
@@ -397,7 +461,9 @@ const COMMANDS = [
   'kamehameha',
   'music',
   'play',
-  'stop'
+  'stop',
+  'travel',
+  'traceroute'
 ]
 
 const norm = (s: string) => slug(s).replace(/-/g, '')
@@ -478,17 +544,7 @@ function listing(dir: Dir) {
   )
 }
 
-const CHIPS = [
-  'whoami',
-  'projects',
-  'press',
-  'music',
-  'kamehameha',
-  'help',
-  'ls',
-  'neofetch',
-  'quote'
-]
+const CHIPS = ['whoami', 'projects', 'travel', 'music', 'kamehameha', 'press', 'help', 'neofetch']
 
 export default function Terminal() {
   const [fs] = useState(buildFs)
@@ -600,6 +656,9 @@ export default function Terminal() {
         case 'cmatrix':
           say(null)
           return setOverlay('matrix')
+        case 'travel':
+        case 'traceroute':
+          return say(traceroute())
         case 'music':
         case 'spotify':
           return say(musicList())
