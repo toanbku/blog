@@ -1518,3 +1518,87 @@ html.theme-fade *::after {
     display: none;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* extra shell commands                                               */
+/* ------------------------------------------------------------------ */
+
+/* head / tail: show N lines of what cat would print */
+.clip {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(var(--n, 10) * 1lh);
+  overflow: hidden;
+}
+
+.clip-tail {
+  justify-content: flex-end;
+}
+
+.clip > span {
+  flex: none;
+}
+
+.hit {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.figlet {
+  margin: 0;
+  font: inherit;
+  line-height: 1;
+  color: var(--accent);
+  overflow-x: auto;
+}
+
+.vim {
+  color: var(--accent);
+}
+
+/* sl: a train crosses the screen once */
+.sl {
+  display: block;
+}
+
+.sl-track {
+  display: block;
+  overflow: hidden;
+  line-height: 1.2;
+}
+
+.sl-train {
+  position: relative;
+  display: inline-block;
+  white-space: pre;
+  color: var(--accent);
+  animation: sl 4s linear both;
+}
+
+.sl-note {
+  display: block;
+  margin-top: 6px;
+  animation: sl-note 0.3s 4s both;
+}
+
+@keyframes sl {
+  from {
+    left: 100%;
+  }
+  to {
+    left: -52ch;
+  }
+}
+
+@keyframes sl-note {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-train,
+  .sl-note {
+    animation: none;
+  }
+}

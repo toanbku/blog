@@ -1,6 +1,7 @@
 import Terminal from '@/components/Terminal'
 import { articleMeta } from '@/lib/articles'
+import { recentCommits } from '@/lib/gitlog'
 
-export default function Home() {
-  return <Terminal articles={articleMeta()} />
+export default async function Home() {
+  return <Terminal articles={articleMeta()} commits={await recentCommits()} />
 }

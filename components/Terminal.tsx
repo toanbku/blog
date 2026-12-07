@@ -1,15 +1,10 @@
 'use client'
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode
-} from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import Link from 'next/link'
+import { Cmd, RunCtx } from '@/components/Cmd'
+import { EXTRA_COMMANDS, EXTRA_DOCS, runExtra } from '@/components/Shell'
+import type { Commit } from '@/lib/gitlog'
 import { Kamehameha, Matrix, Nuke, Snake, Video, greetConsole } from '@/components/Fun'
 import { Brick } from '@/components/Brick'
 import { Flap, Game2048, Mines, Stack, TypeTest } from '@/components/Games'
@@ -90,17 +85,6 @@ function buildFs(articles: ArticleMeta[]): Dir {
 /* clickable command, so the whole thing works without a keyboard    */
 /* ------------------------------------------------------------------ */
 
-const RunCtx = createContext<(cmd: string) => void>(() => {})
-
-function Cmd({ run, children }: { run: string; children?: ReactNode }) {
-  const exec = useContext(RunCtx)
-  return (
-    <button type='button' className='cmd' onClick={() => exec(run)}>
-      {children ?? run}
-    </button>
-  )
-}
-
 /* ------------------------------------------------------------------ */
 /* command output                                                     */
 /* ------------------------------------------------------------------ */
@@ -151,7 +135,7 @@ function articleCard(a: ArticleMeta) {
       <span className='dim'>
         {a.date} · {a.minutes} min read
       </span>
-      {'\n\n'}
+      {'\n'}
       {a.summary}
       {'\n\n'}
       <a href={articleUrl(a)}>read it →</a>
@@ -440,8 +424,8 @@ const FUN: [string, string][] = [
   ['video', 'two kittens dancing (ascii)'],
   ['games', 'snake, flap, stack, 2048, mines, typing test'],
   ['brick', 'the 4-button handheld from your childhood'],
-  ['theme light|dark', 'paper or night'],
-  ['sound on|off', '8-bit sound effects']
+  ['theme', 'light or dark, paper or night'],
+  ['sound', 'on or off, 8-bit sound effects']
 ]
 
 const GAMES: [string, string][] = [
@@ -473,6 +457,15 @@ function help() {
       {'\n'}
       {helpRows(FUN)}
       {'\n'}
+      <span className='dim'>more (try man &lt;cmd&gt;)</span>
+      {'\n'}
+      <span className='ls'>
+        {EXTRA_DOCS.map(([c]) => {
+          const run = c.replace(/\s*[[<].*$/, '').replace(/ -h$/, ' -h')
+          return <Cmd key={c} run={run} />
+        })}
+      </span>
+      {'\n\n'}
       <span className='dim'>
         Tab completes, ↑/↓ walks history. One more is hidden. Try breaking something.
       </span>
@@ -499,7 +492,7 @@ function quote() {
 
 type Entry = { id: number; cwd?: string; cmd?: string; out: ReactNode }
 
-const COMMANDS = [
+const COMMANDS: string[] = [
   'help',
   'projects',
   'articles',
@@ -543,7 +536,8 @@ const COMMANDS = [
   'mines',
   'minesweeper',
   'type',
-  'typing'
+  'typing',
+  ...EXTRA_COMMANDS
 ]
 
 const norm = (s: string) => slug(s).replace(/-/g, '')
@@ -639,7 +633,13 @@ const CHIPS = [
   'neofetch'
 ]
 
-export default function Terminal({ articles }: { articles: ArticleMeta[] }) {
+export default function Terminal({
+  articles,
+  commits
+}: {
+  articles: ArticleMeta[]
+  commits: Commit[]
+}) {
   const [fs] = useState(() => buildFs(articles))
   const [files] = useState(() => allFiles(fs))
   const [overlay, setOverlay] = useState<
@@ -663,6 +663,7 @@ export default function Terminal({ articles }: { articles: ArticleMeta[] }) {
   const [past, setPast] = useState<string[]>([])
   const [histIdx, setHistIdx] = useState<number | null>(null)
   const [now, setNow] = useState<string | null>(null)
+  const [vim, setVim] = useState<{ file: string; tries: number } | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const bootTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const nextId = useRef(0)
@@ -687,6 +688,30 @@ export default function Terminal({ articles }: { articles: ArticleMeta[] }) {
       const [name, ...args] = line.split(/\s+/)
       const arg = args.join(' ')
       const say = (out: ReactNode) => print(out, line, cwd)
+
+      // inside the fake vim, only the classic exits work
+      if (vim) {
+        if (/^(:q!?|:wq!?|:x|ZZ)$/.test(line)) {
+          setVim(null)
+          return say(
+            <span className='dim'>
+              {line.startsWith(':q') ? '' : `"${vim.file}" written. (not really)\n`}
+              You escaped vim. Most people never do.
+            </span>
+          )
+        }
+        setVim({ ...vim, tries: vim.tries + 1 })
+        return say(
+          <>
+            E492: Not an editor command: {line}
+            {vim.tries >= 2 && (
+              <span className='dim'>
+                {'\n'}psst: type <Cmd run=':q' />
+              </span>
+            )}
+          </>
+        )
+      }
 
       if (NUKE.test(line)) {
         say(null)
@@ -892,10 +917,58 @@ export default function Terminal({ articles }: { articles: ArticleMeta[] }) {
               <code className='copy'>curl -L toanbku.com</code>
             </>
           )
+        case 'vim':
+        case 'vi':
+        case 'nvim':
+        case 'nano':
+        case 'emacs': {
+          const file = args[0] ?? '[No Name]'
+          setVim({ file, tries: 0 })
+          return say(
+            <>
+              {name === 'nano' && (
+                <span className='dim'>nano: real ones use vim. opening vim…{'\n'}</span>
+              )}
+              {name === 'emacs' && (
+                <span className='dim'>
+                  emacs: great OS, lacks a good editor. opening vim…{'\n'}
+                </span>
+              )}
+              <span className='vim'>
+                {
+                  '~\n~\n~          VIM - Vi IMproved (well, pretend)\n~\n~   you are in vim now. every command is an editor command.\n~\n'
+                }
+              </span>
+              <span className='dim'>&quot;{file}&quot; [readonly]</span>
+            </>
+          )
+        }
         case 'exit':
         case 'logout':
           return say('There is no exit. Close the tab like everyone else.')
-        default:
+        default: {
+          const extra = runExtra({
+            name,
+            args,
+            arg,
+            cwd,
+            fs,
+            articles,
+            commits,
+            commands: COMMANDS,
+            docs: [...HELP, ...FUN, ...GAMES, ...EXTRA_DOCS],
+            read: (path) => {
+              const n = lookup(fs, resolve(cwd, path))
+              if (!n) return { err: `${path}: No such file or directory` }
+              if (n.kind === 'dir') return { err: `${path}: Is a directory` }
+              return { node: n.read() }
+            },
+            dirAt: (path) => {
+              const n = lookup(fs, resolve(cwd, path))
+              return n?.kind === 'dir' ? n : undefined
+            }
+          })
+          if (extra) return say(extra.out)
           return say(
             <>
               zsh: command not found: {name}
@@ -904,9 +977,10 @@ export default function Terminal({ articles }: { articles: ArticleMeta[] }) {
               <Cmd run='help' />
             </>
           )
+        }
       }
     },
-    [articles, cwd, fs, past, print]
+    [articles, commits, cwd, fs, past, print, vim]
   )
 
   const runRef = useRef(run)
