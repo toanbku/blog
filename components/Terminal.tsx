@@ -1,0 +1,783 @@
+'use client'
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode
+} from 'react'
+import { Kamehameha, Matrix, Nuke, greetConsole } from '@/components/Fun'
+import { AVATAR } from '@/lib/avatar'
+import {
+  ARCHIVE_URL,
+  BORN,
+  posts,
+  projects,
+  quotes,
+  socials
+} from '@/lib/content'
+
+/* ------------------------------------------------------------------ */
+/* tiny fake filesystem, built from the public content                */
+/* ------------------------------------------------------------------ */
+
+type File = { kind: 'file'; read: () => ReactNode }
+type Dir = { kind: 'dir'; children: Record<string, Node> }
+type Node = File | Dir
+
+const slug = (s: string) =>
+  s
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[đĐ]/g, 'd')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '') || 'untitled'
+
+const pick = <T,>(xs: readonly T[]) => xs[Math.floor(Math.random() * xs.length)]
+
+const LINKS: Record<string, string> = {
+  archive: ARCHIVE_URL,
+  ...Object.fromEntries(socials.map((s) => [s.label.toLowerCase(), s.href])),
+  ...Object.fromEntries(projects.map((p) => [slug(p.name), p.url]))
+}
+
+const allPress = projects.flatMap((p) => p.press.map((x) => ({ ...x, project: p.name })))
+
+function buildFs(): Dir {
+  const postDir: Record<string, Node> = {}
+  posts.forEach((p) => {
+    const d = new Date(p.date)
+    const name = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${slug(p.title)}.md`
+    postDir[name] = {
+      kind: 'file',
+      read: () => (
+        <>
+          <span className='b'># {p.title}</span>
+          {'\n'}
+          <span className='dim'>{p.date}</span>
+          {'\n\n'}The full text lives in the Notion archive.{'\n'}
+          <Cmd run='open archive' />
+        </>
+      )
+    }
+  })
+
+  return {
+    kind: 'dir',
+    children: {
+      'README': { kind: 'file', read: readme },
+      'posts': { kind: 'dir', children: postDir },
+      'projects': {
+        kind: 'dir',
+        children: Object.fromEntries(
+          projects.map((p) => [p.file, { kind: 'file', read: () => projectCard(p) } as Node])
+        )
+      },
+      'links.txt': { kind: 'file', read: linkList }
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* clickable command, so the whole thing works without a keyboard    */
+/* ------------------------------------------------------------------ */
+
+const RunCtx = createContext<(cmd: string) => void>(() => {})
+
+function Cmd({ run, children }: { run: string; children?: ReactNode }) {
+  const exec = useContext(RunCtx)
+  return (
+    <button type='button' className='cmd' onClick={() => exec(run)}>
+      {children ?? run}
+    </button>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* command output                                                     */
+/* ------------------------------------------------------------------ */
+
+function readme() {
+  return (
+    <>
+      <span className='b'>toanbku.com</span>
+      {projects.length > 0 && (
+        <>
+          {'\n\n'}
+          <span className='dim'>latest ship:</span> <Cmd run={`cat projects/${projects[0].file}`}>{projects[0].name}</Cmd>
+          {' · '}
+          {projects[0].tagline}
+          {'\n'}
+          <span className='dim'>featured in:</span> {projects[0].press.map((x) => x.outlet).join(', ')}
+        </>
+      )}
+      {'\n\n'}Start with <Cmd run='whoami' />, <Cmd run='projects' /> or <Cmd run='help' />.
+    </>
+  )
+}
+
+function Stars({ repo }: { repo: string }) {
+  const [n, setN] = useState<number | null>(null)
+  useEffect(() => {
+    let live = true
+    fetch(`https://api.github.com/repos/${repo}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => live && typeof d?.stargazers_count === 'number' && setN(d.stargazers_count))
+      .catch(() => {})
+    return () => {
+      live = false
+    }
+  }, [repo])
+  return n === null ? null : <span className='hash'> ★ {n.toLocaleString('en-US')}</span>
+}
+
+function projectList() {
+  return (
+    <span className='rows'>
+      {projects.map((p) => (
+        <span key={p.name} className='row'>
+          <Cmd run={`cat projects/${p.file}`}>{p.name}</Cmd>
+          <span>
+            {p.tagline}
+            {'\n'}
+            <span className='dim'>
+              {p.platforms}
+              {p.press.length > 0 && ` · featured in ${p.press.length} outlets`}
+            </span>
+          </span>
+        </span>
+      ))}
+    </span>
+  )
+}
+
+function projectCard(p: (typeof projects)[number]) {
+  return (
+    <>
+      <span className='b'># {p.name}</span>
+      <Stars repo={p.ghRepo} />
+      {'\n'}
+      {p.tagline}
+      {'\n\n'}
+      {p.about}
+      {'\n\n'}
+      <span className='rows'>
+        <span className='row'>
+          <span className='key'>site</span>
+          <a href={p.url} target='_blank' rel='noreferrer'>
+            {p.url.replace(/^https?:\/\//, '')}
+          </a>
+        </span>
+        <span className='row'>
+          <span className='key'>code</span>
+          <a href={p.repo} target='_blank' rel='noreferrer'>
+            {p.repo.replace(/^https?:\/\//, '')}
+          </a>
+        </span>
+        <span className='row'>
+          <span className='key'>runs on</span>
+          <span>{p.platforms}</span>
+        </span>
+        {p.install && (
+          <span className='row'>
+            <span className='key'>install</span>
+            <code className='copy'>{p.install}</code>
+          </span>
+        )}
+        {p.press.length > 0 && (
+          <span className='row'>
+            <span className='key'>press</span>
+            <span className='ls'>
+              {p.press.map((x) => (
+                <a key={x.outlet} href={x.href} target='_blank' rel='noreferrer'>
+                  {x.outlet}
+                </a>
+              ))}
+            </span>
+          </span>
+        )}
+      </span>
+    </>
+  )
+}
+
+function pressList() {
+  return (
+    <span className='rows'>
+      {allPress.map((x) => (
+        <span key={x.href} className='row'>
+          <a href={x.href} target='_blank' rel='noreferrer'>
+            {x.outlet}
+          </a>
+          <span className='dim'>wrote about {x.project}</span>
+        </span>
+      ))}
+    </span>
+  )
+}
+
+function linkList() {
+  return (
+    <>
+      {Object.entries(LINKS).map(([k, href]) => (
+        <span key={k}>
+          {k.padEnd(9)}
+          <a href={href} target='_blank' rel='noreferrer'>
+            {href.replace(/^https?:\/\//, '')}
+          </a>
+          {'\n'}
+        </span>
+      ))}
+      {'\n'}
+      <span className='dim'>tip: </span>
+      <Cmd run='open github' />
+    </>
+  )
+}
+
+function Avatar() {
+  return (
+    <span className='avatar' aria-hidden>
+      {AVATAR.map((row, i) => (
+        <span key={i}>
+          {row.map(([text, color], j) =>
+            color ? (
+              <span key={j} style={{ color }}>
+                {text}
+              </span>
+            ) : (
+              text
+            )
+          )}
+          {'\n'}
+        </span>
+      ))}
+    </span>
+  )
+}
+
+function whoami() {
+  return (
+    <span className='fetch'>
+      <Avatar />
+      <span className='about'>
+        <span className='b'>Toan Ho.</span> Born {BORN}.{'\n\n'}
+        Not sure who I am yet.{'\n'}
+        I live by feelings, and for my family and friends.{'\n\n'}
+        <span className='dim'>The rest is in </span>
+        <Cmd run='projects'>~/projects</Cmd>
+      </span>
+    </span>
+  )
+}
+
+function neofetch() {
+  const rows: [string, ReactNode][] = [
+    ['host', 'toanbku.com'],
+    ['uptime', `since ${BORN}`],
+    ['shipped', projects.map((p) => p.name).join(', ')],
+    ['posts', `${posts.length}`],
+    ['shell', 'zsh (fake)'],
+    ['font', 'Iosevka Charon Mono']
+  ]
+  return (
+    <span className='fetch'>
+      <Avatar />
+      <span className='about'>
+        <span className='b'>guest</span>@<span className='b'>toanbku</span>
+        {'\n'}
+        <span className='dim'>{'-'.repeat(13)}</span>
+        {'\n'}
+        {rows.map(([k, v]) => (
+          <span key={k}>
+            <span className='key'>{k}</span>: {v}
+            {'\n'}
+          </span>
+        ))}
+      </span>
+    </span>
+  )
+}
+
+const HELP: [string, string][] = [
+  ['whoami', 'who runs this'],
+  ['projects', 'things I shipped'],
+  ['press', 'where they got written up'],
+  ['ls [dir]', 'list files'],
+  ['cd <dir>', 'change directory'],
+  ['cat <file>', 'read a file'],
+  ['neofetch', 'system info'],
+  ['quote', 'a random famous quote'],
+  ['open <name>', 'github, x, linkedin, archive'],
+  ['clear', 'clear the screen (or Ctrl+L)'],
+  ['curl', 'try curl toanbku.com in your real terminal']
+]
+
+const FUN: [string, string][] = [
+  ['kamehameha', 'charge… and fire'],
+  ['matrix', 'wake up, guest']
+]
+
+function helpRows(rows: [string, string][]) {
+  return rows.map(([c, d]) => (
+    <span key={c}>
+      <Cmd run={c.split(' ')[0]}>{c.padEnd(12)}</Cmd>
+      <span className='dim'>{d}</span>
+      {'\n'}
+    </span>
+  ))
+}
+
+function help() {
+  return (
+    <>
+      {helpRows(HELP)}
+      {'\n'}
+      <span className='dim'>for fun</span>
+      {'\n'}
+      {helpRows(FUN)}
+      {'\n'}
+      <span className='dim'>Tab completes, ↑/↓ walks history. One more is hidden. Try breaking something.</span>
+    </>
+  )
+}
+
+function quote() {
+  const q = pick(quotes)
+  return (
+    <>
+      “{q.text.replace(/\*/g, '')}”{'\n'}
+      <span className='dim'>
+        {'  '}— {q.by}
+        {q.source ? `, ${q.source}` : ''}
+      </span>
+    </>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* shell                                                              */
+/* ------------------------------------------------------------------ */
+
+type Entry = { id: number; cwd?: string; cmd?: string; out: ReactNode }
+
+const COMMANDS = [
+  'help', 'projects', 'press', 'ls', 'cd', 'cat', 'pwd', 'neofetch', 'quote', 'fortune', 'open',
+  'clear', 'history', 'whoami', 'date', 'echo', 'sudo', 'rm', 'exit',
+  'curl', 'matrix', 'kamehameha'
+]
+
+const prettyCwd = (cwd: string) => (cwd === '/' ? '~' : `~${cwd}`)
+
+function resolve(cwd: string, arg = ''): string {
+  const parts = arg.startsWith('/') || arg.startsWith('~') ? [] : cwd.split('/').filter(Boolean)
+  for (const p of arg.replace(/^~/, '').split('/')) {
+    if (!p || p === '.') continue
+    if (p === '..') parts.pop()
+    else parts.push(p)
+  }
+  return '/' + parts.join('/')
+}
+
+function lookup(root: Dir, path: string): Node | undefined {
+  let node: Node = root
+  for (const p of path.split('/').filter(Boolean)) {
+    if (node.kind !== 'dir') return undefined
+    node = node.children[p]
+    if (!node) return undefined
+  }
+  return node
+}
+
+function allFiles(dir: Dir, base = ''): string[] {
+  return Object.entries(dir.children).flatMap(([name, n]) =>
+    n.kind === 'dir' ? allFiles(n, `${base}/${name}`) : [`${base}/${name}`]
+  )
+}
+
+const NUKE = /^(sudo\s+)?rm\s+-\w*r\w*(\s+-\w+)*\s+(\/|~|\*|\/\*|\.)(\s+--no-preserve-root)?$/
+
+function listing(dir: Dir) {
+  return (
+    <span className='ls'>
+      {Object.entries(dir.children).map(([name, n]) =>
+        n.kind === 'dir' ? (
+          <Cmd key={name} run={`ls ${name}`}>
+            {name}/
+          </Cmd>
+        ) : (
+          <Cmd key={name} run={`cat ${name}`}>
+            {name}
+          </Cmd>
+        )
+      )}
+    </span>
+  )
+}
+
+const CHIPS = ['whoami', 'projects', 'press', 'kamehameha', 'help', 'ls', 'neofetch', 'quote']
+
+export default function Terminal() {
+  const [fs] = useState(buildFs)
+  const [files] = useState(() => allFiles(fs))
+  const [overlay, setOverlay] = useState<'matrix' | 'nuke' | null>(null)
+  const [entries, setEntries] = useState<Entry[]>([])
+  const [input, setInput] = useState('')
+  const [caret, setCaret] = useState(0)
+  const [cwd, setCwd] = useState('/')
+  const [past, setPast] = useState<string[]>([])
+  const [histIdx, setHistIdx] = useState<number | null>(null)
+  const [now, setNow] = useState<string | null>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const bootTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const nextId = useRef(0)
+
+  const print = useCallback((out: ReactNode, cmd?: string, at?: string) => {
+    setEntries((es) => [...es, { id: nextId.current++, cmd, cwd: at, out }])
+  }, [])
+
+  const run = useCallback(
+    (raw: string) => {
+      const line = raw.trim()
+      if (bootTimer.current) {
+        clearTimeout(bootTimer.current)
+        bootTimer.current = null
+      }
+      setInput('')
+      setCaret(0)
+      setHistIdx(null)
+      if (!line) return print(null, '', cwd)
+      setPast((p) => (p[p.length - 1] === line ? p : [...p, line]))
+
+      const [name, ...args] = line.split(/\s+/)
+      const arg = args.join(' ')
+      const say = (out: ReactNode) => print(out, line, cwd)
+
+      if (NUKE.test(line)) {
+        say(null)
+        return setOverlay('nuke')
+      }
+
+      switch (name) {
+        case 'help':
+        case '?':
+          return say(help())
+        case 'clear':
+          return setEntries([])
+        case 'pwd':
+          return say(`/home/guest${cwd === '/' ? '' : cwd}`)
+        case 'whoami':
+          return say(whoami())
+        case 'ls': {
+          const n = lookup(fs, resolve(cwd, args[0]))
+          if (!n) return say(`ls: ${args[0]}: No such file or directory`)
+          if (n.kind === 'file') return say(args[0])
+          return say(listing(n))
+        }
+        case 'cd': {
+          const path = resolve(cwd, args[0] ?? '~')
+          const n = lookup(fs, path)
+          if (!n) return say(`cd: no such file or directory: ${args[0]}`)
+          if (n.kind !== 'dir') return say(`cd: not a directory: ${args[0]}`)
+          say(null)
+          return setCwd(path)
+        }
+        case 'cat':
+        case 'less':
+        case 'more': {
+          if (!args[0]) return say(<span className='dim'>usage: cat &lt;file&gt; · try <Cmd run='ls' /></span>)
+          const n = lookup(fs, resolve(cwd, args[0]))
+          if (!n) return say(`${name}: ${args[0]}: No such file or directory`)
+          if (n.kind === 'dir') return say(`${name}: ${args[0]}: Is a directory`)
+          return say(n.read())
+        }
+        case 'projects':
+          return say(projectList())
+        case 'press':
+          return say(pressList())
+        case 'neofetch':
+        case 'fastfetch':
+          return say(neofetch())
+        case 'quote':
+        case 'fortune':
+          return say(quote())
+        case 'open': {
+          const href = LINKS[args[0]?.toLowerCase()]
+          if (!href) return say(<>usage: open &lt;{Object.keys(LINKS).join('|')}&gt;</>)
+          window.open(href, '_blank', 'noopener,noreferrer')
+          return say(<span className='dim'>opening {href.replace(/^https?:\/\//, '')} …</span>)
+        }
+        case 'history':
+          return say([...past, line].map((h, i) => `${String(i + 1).padStart(4)}  ${h}`).join('\n'))
+        case 'date':
+          return say(new Date().toString())
+        case 'echo':
+          return say(arg)
+        case 'sudo':
+          return say('guest is not in the sudoers file. This incident will be reported.')
+        case 'rm':
+          return say(args.includes('-rf') ? 'Nice try.' : 'rm: permission denied')
+        case 'matrix':
+        case 'cmatrix':
+          say(null)
+          return setOverlay('matrix')
+        case 'kamehameha':
+          return say(<Kamehameha />)
+        case 'curl':
+        case 'wget':
+          return say(
+            <>
+              This one is better in your <span className='b'>real</span> terminal:{'\n'}
+              <code className='copy'>curl toanbku.com</code>
+            </>
+          )
+        case 'exit':
+        case 'logout':
+          return say('There is no exit. Close the tab like everyone else.')
+        default:
+          return say(
+            <>
+              zsh: command not found: {name}
+              {'\n'}
+              <span className='dim'>type </span>
+              <Cmd run='help' />
+            </>
+          )
+      }
+    },
+    [cwd, fs, past, print]
+  )
+
+  const runRef = useRef(run)
+  useEffect(() => {
+    runRef.current = run
+  }, [run])
+
+  // boot: fake login line, then auto-type the first command
+  const boot = useCallback(() => {
+    const login = setTimeout(() => {
+      const d = new Date()
+      setNow(d.toDateString().slice(0, 10) + ' ' + d.toTimeString().slice(0, 8))
+    }, 0)
+    const first = 'cat README'
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let i = 0
+    const tick = () => {
+      i++
+      setInput(first.slice(0, i))
+      setCaret(i)
+      bootTimer.current =
+        i < first.length
+          ? setTimeout(tick, 55 + Math.random() * 60)
+          : setTimeout(() => runRef.current(first), 300)
+    }
+    bootTimer.current = reduce ? setTimeout(() => runRef.current(first), 50) : setTimeout(tick, 600)
+    return () => {
+      clearTimeout(login)
+      if (bootTimer.current) clearTimeout(bootTimer.current)
+    }
+  }, [])
+
+  useEffect(() => boot(), [boot])
+
+  // say hi in devtools, and miss the visitor when they switch tabs
+  useEffect(() => {
+    greetConsole()
+    const title = document.title
+    const onVis = () => {
+      document.title = document.hidden ? 'come back ~ $' : title
+    }
+    document.addEventListener('visibilitychange', onVis)
+    return () => document.removeEventListener('visibilitychange', onVis)
+  }, [])
+
+  // overlays own the keyboard; keep keys out of the prompt while they run
+  useEffect(() => {
+    if (overlay) inputRef.current?.blur()
+  }, [overlay])
+
+  const closeOverlay = useCallback(() => {
+    setOverlay(null)
+    requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }))
+  }, [])
+
+  const reboot = useCallback(() => {
+    setOverlay(null)
+    setEntries([])
+    setCwd('/')
+    setNow(null)
+    setInput('')
+    setCaret(0)
+    boot()
+    requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }))
+  }, [boot])
+
+  // keep the prompt in view
+  useEffect(() => {
+    window.scrollTo({ top: document.documentElement.scrollHeight })
+  }, [entries])
+
+  function complete() {
+    const words = input.slice(0, caret).split(/\s+/)
+    const last = words[words.length - 1]
+    let options: string[]
+    let prefix = ''
+    if (words.length === 1) {
+      options = COMMANDS.filter((c) => c.startsWith(last))
+    } else {
+      const slash = last.lastIndexOf('/')
+      prefix = last.slice(0, slash + 1)
+      const dir = lookup(fs, resolve(cwd, prefix || '.'))
+      if (!dir || dir.kind !== 'dir') return
+      options = Object.entries(dir.children)
+        .filter(([n]) => n.startsWith(last.slice(slash + 1)))
+        .map(([n, node]) => prefix + n + (node.kind === 'dir' ? '/' : ''))
+    }
+    if (!options.length) return
+    let common = options[0]
+    for (const o of options) while (!o.startsWith(common)) common = common.slice(0, -1)
+    if (options.length > 1 && common === last) {
+      print(<span className='ls'>{options.map((o) => <span key={o}>{o.slice(prefix.length)}</span>)}</span>, input, cwd)
+      return
+    }
+    const done = options.length === 1 && !common.endsWith('/') ? common + ' ' : common
+    const head = input.slice(0, caret - last.length)
+    const next = head + done + input.slice(caret)
+    setInput(next)
+    setCaret(head.length + done.length)
+    requestAnimationFrame(() => inputRef.current?.setSelectionRange(head.length + done.length, head.length + done.length))
+  }
+
+  function onKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+    if (overlay) {
+      e.preventDefault()
+      return
+    }
+    if (bootTimer.current) {
+      clearTimeout(bootTimer.current)
+      bootTimer.current = null
+      setInput('')
+      setCaret(0)
+      if (e.key.length === 1) return
+    }
+    if (e.key === 'Enter') {
+      e.preventDefault()
+      run(input)
+    } else if (e.key === 'Tab') {
+      e.preventDefault()
+      complete()
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      e.preventDefault()
+      if (!past.length) return
+      const i =
+        e.key === 'ArrowUp'
+          ? Math.max(0, (histIdx ?? past.length) - 1)
+          : histIdx === null
+            ? null
+            : histIdx + 1 >= past.length
+              ? null
+              : histIdx + 1
+      const v = i === null ? '' : past[i]
+      setHistIdx(i)
+      setInput(v)
+      setCaret(v.length)
+      requestAnimationFrame(() => inputRef.current?.setSelectionRange(v.length, v.length))
+    } else if (e.ctrlKey && e.key === 'l') {
+      e.preventDefault()
+      setEntries([])
+    } else if (e.ctrlKey && e.key === 'c') {
+      e.preventDefault()
+      print(null, input + '^C', cwd)
+      setInput('')
+      setCaret(0)
+    }
+  }
+
+  function focusInput() {
+    if (window.getSelection()?.toString()) return
+    inputRef.current?.focus({ preventScroll: true })
+  }
+
+  const before = input.slice(0, caret)
+  const under = input[caret] ?? ' '
+  const after = input.slice(caret + 1)
+
+  return (
+    <RunCtx.Provider value={run}>
+      <main className='term' onClick={focusInput}>
+        <header className='bar'>
+          <span>guest@toanbku: {prettyCwd(cwd)}</span>
+          <span className='dim'>zsh</span>
+        </header>
+
+        <div className='screen' aria-live='polite'>
+          <p className='dim line'>{now ? `Last login: ${now} on ttys001` : ' '}</p>
+          {entries.map((e) => (
+            <div key={e.id} className='entry'>
+              {e.cmd !== undefined && (
+                <p className='line'>
+                  <Prompt cwd={e.cwd ?? '/'} /> {e.cmd}
+                </p>
+              )}
+              {e.out !== null && e.out !== undefined && <pre className='out'>{e.out}</pre>}
+            </div>
+          ))}
+
+          <label className='line input'>
+            <Prompt cwd={cwd} />{' '}
+            <span className='typed' aria-hidden>
+              {before}
+              <span className='cursor'>{under}</span>
+              {after}
+            </span>
+            <input
+              ref={inputRef}
+              aria-label='Type a command'
+              autoFocus
+              autoCapitalize='off'
+              autoComplete='off'
+              autoCorrect='off'
+              spellCheck={false}
+              value={input}
+              onChange={(e) => {
+                setInput(e.target.value)
+                setCaret(e.target.selectionStart ?? e.target.value.length)
+              }}
+              onSelect={(e) => setCaret(e.currentTarget.selectionStart ?? 0)}
+              onKeyDown={onKeyDown}
+            />
+          </label>
+        </div>
+
+        <nav className='chips' aria-label='Quick commands'>
+          {CHIPS.map((c) => (
+            <button
+              key={c}
+              type='button'
+              onClick={(e) => {
+                e.stopPropagation()
+                run(c)
+              }}
+            >
+              {c}
+            </button>
+          ))}
+        </nav>
+      </main>
+      {overlay === 'matrix' && <Matrix onExit={closeOverlay} />}
+      {overlay === 'nuke' && <Nuke files={files} onDone={reboot} />}
+    </RunCtx.Provider>
+  )
+}
+
+function Prompt({ cwd }: { cwd: string }) {
+  return (
+    <span className='prompt'>
+      guest@toanbku <span className='path'>{prettyCwd(cwd)}</span> $
+    </span>
+  )
+}

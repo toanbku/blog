@@ -1,25 +1,21 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google'
+import { Iosevka_Charon_Mono } from 'next/font/google'
 import './globals.css'
 
-const sans = Geist({ subsets: ['latin', 'latin-ext'], variable: '--font-sans' })
-const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono' })
-const serif = Instrument_Serif({
-  subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
-  variable: '--font-serif'
+const mono = Iosevka_Charon_Mono({
+  subsets: ['latin', 'latin-ext', 'vietnamese'],
+  weight: ['400', '700'],
+  variable: '--font-mono'
 })
 
-const description =
-  'Rebuilt this blog five times, wrote three posts. A physics playground of unfinished drafts — and the books I’m reading.'
+const description = 'Toan Ho. Born 1998. Maker of fMess.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.toanbku.com'),
-  title: 'Toan Ho — a blog, technically',
+  title: 'Toan Ho — ~/blog',
   description,
   openGraph: {
-    title: 'Toan Ho — a blog, technically',
+    title: 'Toan Ho — ~/blog',
     description,
     url: '/',
     siteName: 'Toan Ho',
@@ -29,13 +25,13 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#EFE9DD',
-  colorScheme: 'light'
+  themeColor: '#0e0e0d',
+  colorScheme: 'dark'
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang='en' className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
+    <html lang='en' className={mono.variable}>
       <body>{children}</body>
     </html>
   )

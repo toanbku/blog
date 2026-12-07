@@ -1,9 +1,6 @@
-// Dates & commit hashes come from `git log`, posts from the old Notion site,
-// books from my reading list.
+// Posts from the old Notion site.
 
-export const BLOG_BORN = '2022-06-25T00:00:00+07:00'
-export const LAST_POST = '2024-04-30T14:08:41+07:00'
-export const READING_SINCE = '2026-08-23T00:00:00+07:00'
+export const BORN = 1998
 
 export const ARCHIVE_URL =
   'https://toan-ho.notion.site/Toan-Ho-Blog-76e5a1b0ab35411487a6260d89ff4255'
@@ -41,215 +38,49 @@ export const quotes = [
   }
 ]
 
-export type Book = {
-  title: string
-  author?: string
-  blurb?: string
-  status: 'reading' | 'done' | 'next'
-  color: string
-  ink: string
+// Things I've shipped. Only what I've chosen to show publicly.
+export type Project = {
+  name: string
+  file: string
+  tagline: string
+  about: string
+  url: string
+  repo: string
+  ghRepo: string
+  platforms: string
+  install?: string
+  press: { outlet: string; href: string }[]
 }
 
-export const books: Book[] = [
+export const projects: Project[] = [
   {
-    title: 'Plato và Con Thú Mỏ Vịt Bước Vào Quán Bar',
-    author: 'Thomas Cathcart & Daniel Klein',
-    blurb: 'Philosophy, explained through jokes.',
-    status: 'reading',
-    color: '#2F5BFF',
-    ink: '#F2F4FF'
-  },
-  {
-    title: 'Frontend Unicorn',
-    status: 'reading',
-    color: '#FF9EC0',
-    ink: '#1B1814'
-  },
-  {
-    title: 'Cryptocurrency Investing',
-    author: 'Crypto Engineer',
-    status: 'done',
-    color: '#1B1814',
-    ink: '#F2C24A'
-  },
-  {
-    title: 'Sapiens',
-    author: 'Yuval Noah Harari',
-    blurb: 'A brief history of humankind.',
-    status: 'next',
-    color: '#F6F0E3',
-    ink: '#1B1814'
-  },
-  {
-    title: 'Remote',
-    author: 'Jason Fried & David Heinemeier Hansson',
-    blurb: 'Office not required.',
-    status: 'next',
-    color: '#FF5A1F',
-    ink: '#FFF4E8'
-  },
-  {
-    title: 'How to Live on 24 Hours a Day',
-    author: 'Arnold Bennett',
-    blurb: 'A 1908 guide to making time for what matters.',
-    status: 'next',
-    color: '#93D9B5',
-    ink: '#1B1814'
+    name: 'fMess',
+    file: 'fmess.md',
+    tagline: 'Messenger, back on your desktop.',
+    about:
+      'Meta killed the Messenger desktop app. This is a small native one: free, open source, a few MB, no server, never sees your password. Comes with Zalo, WhatsApp and Teams skins.',
+    url: 'https://fmess.app',
+    repo: 'https://github.com/toanbku/fmess',
+    ghRepo: 'toanbku/fmess',
+    platforms: 'macOS · Windows · Linux',
+    install: 'brew install --cask toanbku/tap/fmess',
+    press: [
+      {
+        outlet: 'GenK',
+        href: 'https://genk.vn/tac-gia-viet-hoi-sinh-ung-dung-messenger-tren-may-tinh-cho-phep-doi-sang-giao-dien-zalo-va-whatsapp-165261103104012115.chn'
+      },
+      {
+        outlet: 'CafeF',
+        href: 'https://cafef.vn/tac-gia-viet-hoi-sinh-ung-dung-messenger-tren-may-tinh-cho-phep-doi-sang-giao-dien-zalo-va-whatsapp-188261103134240559.chn'
+      },
+      {
+        outlet: 'CafeBiz',
+        href: 'https://cafebiz.vn/tac-gia-viet-hoi-sinh-ung-dung-messenger-tren-may-tinh-cho-phep-doi-sang-giao-dien-zalo-va-whatsapp-176261103144505241.chn'
+      },
+      {
+        outlet: 'Kiến Thức',
+        href: 'https://kienthuc.net.vn/tac-gia-viet-hoi-sinh-messenger-tren-may-tinh-bang-ai-post1643531.html'
+      }
+    ]
   }
-]
-
-export const statusLabel: Record<Book['status'], string> = {
-  reading: 'Reading',
-  done: 'Finished',
-  next: 'Up next'
-}
-
-export const drafts = [
-  'Hello World (draft #47)',
-  'Why I moved to Astro',
-  'Why I moved off Astro',
-  'Notion as a CMS: a love story',
-  '2023 goal: 52 posts',
-  '2024 goal: 1 post',
-  '2025 goal: see 2024',
-  'Mai viết.',
-  'untitled-final-v3-REAL.md',
-  'How I built my blog (×5)',
-  'TODO: think of a title',
-  'Rewrite it in Rust?',
-  'Tabs vs spaces, part 1 of 9',
-  'My setup (it changed again)',
-  'Lorem ipsum dolor sit amet',
-  'RSC, finally explained',
-  'Kubernetes for dummies (me)',
-  'Đang viết dở…',
-  'On consistency',
-  'Thoughts on Web3 (2022)',
-  'A post about posting',
-  'Ship it! (I didn’t)',
-  'Why I don’t blog',
-  'Mastering git rebase',
-  'Next.js 13 is here!',
-  'Monday. Definitely Monday.',
-  '10x engineer, 0.1x writer',
-  'Hôm nay viết gì?',
-  'Why my blog needs physics',
-  'Is it done yet?',
-  'Coming soon™',
-  'Draft',
-  'Dark mode: a 9-part saga',
-  'What I learned in 2022',
-  'What I learned in 2023',
-  'Notes to self: write more'
-]
-
-export const excuses = [
-  'Publish failed: author is rewriting the blog in a new framework.',
-  'Error 418: author is a teapot.',
-  'Scheduled for tomorrow™.',
-  'Draft saved. As always.',
-  'Mai viết. (Tomorrow. Promise.)',
-  'Waiting for Notion to sync…',
-  'Blocked on: choosing a font.',
-  'Needs one more refactor first.'
-]
-
-type Entry = {
-  date: string
-  kind: 'build' | 'chore' | 'post'
-  title: string
-  note: string
-  hash?: string
-  msg?: string
-}
-
-export const changelog: Entry[] = [
-  {
-    date: '2022-06-25',
-    kind: 'build',
-    hash: 'd1297a3',
-    msg: 'init commit',
-    title: 'v1 — Astro starter',
-    note: 'The blog is born. Ships with giscus, so readers can comment on posts that don’t exist yet.'
-  },
-  {
-    date: '2022-06-26',
-    kind: 'build',
-    hash: '758aeab',
-    msg: 'feat: integrate w Notion',
-    title: 'v2 — Astro + Notion',
-    note: 'Writing will be so much easier in Notion. That was the plan.'
-  },
-  {
-    date: '2022-07-19',
-    kind: 'chore',
-    hash: '7ff5607',
-    msg: 'feat: support tailwind',
-    title: 'Adds Tailwind',
-    note: 'The empty pages are now beautifully styled.'
-  },
-  {
-    date: '2022-08-17',
-    kind: 'chore',
-    hash: 'e147d1b',
-    msg: 'feat: upgrade astro version',
-    title: 'Upgrades Astro',
-    note: 'Zero posts to migrate. Smoothest migration in history.'
-  },
-  {
-    date: '2023-01-02',
-    kind: 'build',
-    hash: '1ac83f3',
-    msg: 'chore: change to astro',
-    title: 'v3 — switches to Astro',
-    note: 'It was already Astro.'
-  },
-  {
-    date: '2023-01-02',
-    kind: 'build',
-    hash: '0b0cb20',
-    msg: 'change tech stack',
-    title: 'v4 — Next.js + Notion',
-    note: 'v3 lived for 27 minutes.'
-  },
-  {
-    date: '2023-01-03',
-    kind: 'post',
-    title: 'Post #1 — How to use AbortController',
-    note: 'It happened. An actual post.'
-  },
-  {
-    date: '2023-01-28',
-    kind: 'post',
-    title: 'Post #2 — Closure',
-    note: 'Two posts in one month. Unstoppable.'
-  },
-  {
-    date: '2023-03-11',
-    kind: 'chore',
-    hash: '90217eb',
-    msg: 'feat: comment with utteranc',
-    title: 'Comment system #2',
-    note: 'Swaps giscus for utterances. Two posts, two comment systems.'
-  },
-  {
-    date: '2024-04-30',
-    kind: 'post',
-    title: 'Post #3 — New Journey, New …Me',
-    note: 'Same afternoon: “chore: remove sponsor”. Then, silence.'
-  },
-  {
-    date: '2026-10-05',
-    kind: 'build',
-    msg: 'feat: posts are now 3D',
-    title: 'v5 — Next.js 16 + Three.js + a physics engine',
-    note: 'Asked an AI to build it. Posts are now 3D, can be thrown around. Still 3 of them.'
-  }
-]
-
-export const stats = [
-  { value: '5', label: 'versions of this blog' },
-  { value: '3', label: 'posts published' },
-  { value: '0.6', label: 'posts per rebuild' },
-  { value: '2', label: 'comment systems installed' }
 ]
