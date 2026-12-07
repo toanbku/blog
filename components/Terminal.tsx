@@ -10,7 +10,7 @@ import {
   type ReactNode
 } from 'react'
 import { Kamehameha, Matrix, Nuke, Snake, Video, greetConsole } from '@/components/Fun'
-import { Game2048, Mines, TypeTest } from '@/components/Games'
+import { Flap, Game2048, Mines, TypeTest } from '@/components/Games'
 import { AVATAR } from '@/lib/avatar'
 import {
   type Track,
@@ -406,11 +406,12 @@ const FUN: [string, string][] = [
   ['kamehameha', 'charge… and fire'],
   ['matrix', 'wake up, guest'],
   ['video', 'two kittens dancing (ascii)'],
-  ['games', 'snake, 2048, mines, typing test']
+  ['games', 'snake, flap, 2048, mines, typing test']
 ]
 
 const GAMES: [string, string][] = [
   ['snake', "eat, grow, don't bite yourself"],
+  ['flap', 'you are the cursor. tap through the walls'],
   ['2048', 'slide and merge to 2048'],
   ['mines', 'minesweeper, 9×9, 10 mines'],
   ['type', 'how fast can you type a famous quote']
@@ -494,6 +495,7 @@ const COMMANDS = [
   'dance',
   'games',
   'snake',
+  'flap',
   '2048',
   'mines',
   'minesweeper',
@@ -596,7 +598,7 @@ export default function Terminal() {
   const [fs] = useState(buildFs)
   const [files] = useState(() => allFiles(fs))
   const [overlay, setOverlay] = useState<
-    'matrix' | 'nuke' | 'video' | 'snake' | '2048' | 'mines' | 'type' | null
+    'matrix' | 'nuke' | 'video' | 'snake' | 'flap' | '2048' | 'mines' | 'type' | null
   >(null)
   const [playing, setPlaying] = useState<Track | null>(null)
   const [entries, setEntries] = useState<Entry[]>([])
@@ -709,6 +711,7 @@ export default function Terminal() {
             </>
           )
         case 'snake':
+        case 'flap':
         case '2048':
           say(null)
           return setOverlay(name)
@@ -1055,6 +1058,7 @@ export default function Terminal() {
       {overlay === 'nuke' && <Nuke files={files} onDone={reboot} />}
       {overlay === 'video' && <Video onExit={closeOverlay} />}
       {overlay === 'snake' && <Snake onExit={closeOverlay} />}
+      {overlay === 'flap' && <Flap onExit={closeOverlay} />}
       {overlay === '2048' && <Game2048 onExit={closeOverlay} />}
       {overlay === 'mines' && <Mines onExit={closeOverlay} />}
       {overlay === 'type' && <TypeTest onExit={closeOverlay} />}

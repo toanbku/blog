@@ -635,3 +635,251 @@ export function TypeTest({ onExit }: { onExit: () => void }) {
     </Shell>
   )
 }
+
+/* ------------------------------------------------------------------ */
+/* flap: you are the terminal cursor. tap to fly through the walls    */
+/* ------------------------------------------------------------------ */
+
+const FW = 360
+const FH = 540
+const GROUND = FH - 36
+const GAP = 150
+const WALL = 54
+const SPACING = 205
+const PLAYER = { x: 90, w: 16, h: 24 }
+
+type Wall = { x: number; gapY: number; passed: boolean }
+
+export function Flap({ onExit }: { onExit: () => void }) {
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const [best, setBest] = useState(() => readNum('flap-best'))
+
+  useEffect(() => {
+    const cv = canvas.current!
+    const ctx = cv.getContext('2d')!
+    const font = getComputedStyle(document.body).fontFamily
+    let scale = 1
+    let raf = 0
+    let last = 0
+    let record = readNum('flap-best')
+
+    let state: 'ready' | 'play' | 'over' = 'ready'
+    let y = FH / 2 - 40
+    let vy = 0
+    let t = 0
+    let score = 0
+    let crashedAt = 0
+    let walls: Wall[] = []
+    let trail: number[] = []
+    let scroll = 0
+
+    const reset = () => {
+      state = 'ready'
+      y = FH / 2 - 40
+      vy = 0
+      score = 0
+      walls = []
+      trail = []
+    }
+
+    const newWall = (x: number): Wall => ({
+      x,
+      gapY: 70 + Math.random() * (GROUND - GAP - 140),
+      passed: false
+    })
+
+    const flap = () => {
+      if (state === 'over') {
+        if (performance.now() - crashedAt < 450) return
+        reset()
+      }
+      if (state === 'ready') {
+        state = 'play'
+        walls = [newWall(FW + 60), newWall(FW + 60 + SPACING)]
+      }
+      vy = -430
+    }
+
+    const crash = () => {
+      state = 'over'
+      crashedAt = performance.now()
+      if (score > record) {
+        record = score
+        saveNum('flap-best', record)
+        setBest(record)
+      }
+      cv.animate(
+        [
+          { transform: 'translate(0, 0)' },
+          { transform: 'translate(-5px, 2px)' },
+          { transform: 'translate(4px, -2px)' },
+          { transform: 'translate(0, 0)' }
+        ],
+        { duration: 260 }
+      )
+    }
+
+    const update = (dt: number) => {
+      t += dt
+      const speed = 150 + Math.min(score, 30) * 3
+      if (state === 'ready') {
+        y = FH / 2 - 40 + Math.sin(t * 4) * 8
+        scroll += speed * dt
+        return
+      }
+      if (state === 'over') {
+        if (y + PLAYER.h < GROUND) {
+          vy += 1500 * dt
+          y = Math.min(GROUND - PLAYER.h, y + vy * dt)
+        }
+        return
+      }
+      scroll += speed * dt
+      vy = Math.min(vy + 1500 * dt, 700)
+      y += vy * dt
+      if (y < 0) {
+        y = 0
+        vy = 0
+      }
+      for (const w of walls) {
+        w.x -= speed * dt
+        if (!w.passed && w.x + WALL < PLAYER.x) {
+          w.passed = true
+          score++
+        }
+        const inX = PLAYER.x + PLAYER.w > w.x + 2 && PLAYER.x < w.x + WALL - 2
+        const inGap = y > w.gapY - 2 && y + PLAYER.h < w.gapY + GAP + 2
+        if (inX && !inGap) crash()
+      }
+      if (walls[0] && walls[0].x < -WALL) {
+        walls.shift()
+        walls.push(newWall(walls[walls.length - 1].x + SPACING))
+      }
+      if (y + PLAYER.h >= GROUND) {
+        y = GROUND - PLAYER.h
+        crash()
+      }
+      trail.unshift(y)
+      trail = trail.slice(0, 7)
+    }
+
+    const draw = () => {
+      ctx.setTransform(scale * devicePixelRatio, 0, 0, scale * devicePixelRatio, 0, 0)
+      ctx.fillStyle = '#0e0e0d'
+      ctx.fillRect(0, 0, FW, FH)
+
+      // walls: a column of code with a gap
+      ctx.font = `13px ${font}`
+      ctx.textBaseline = 'top'
+      for (const w of walls) {
+        for (const [top, bottom] of [
+          [0, w.gapY],
+          [w.gapY + GAP, GROUND]
+        ]) {
+          ctx.fillStyle = '#1b1a17'
+          ctx.fillRect(w.x, top, WALL, bottom - top)
+          ctx.strokeStyle = '#4a4740'
+          ctx.strokeRect(w.x + 0.5, top + 0.5, WALL - 1, bottom - top - 1)
+          ctx.fillStyle = '#3a3832'
+          for (let row = top + 6; row < bottom - 14; row += 16) {
+            const seed = Math.abs(Math.sin(w.gapY + row)) * 1e4
+            ctx.fillText('#'.repeat(1 + (Math.floor(seed) % 5)), w.x + 7, row)
+          }
+          // the lip at the gap
+          ctx.fillStyle = '#7d786e'
+          ctx.fillRect(w.x - 3, top === 0 ? bottom - 6 : top, WALL + 6, 6)
+        }
+      }
+
+      // ground
+      ctx.fillStyle = '#262522'
+      ctx.fillRect(0, GROUND, FW, 1)
+      ctx.fillStyle = '#4a4740'
+      for (let x = -(scroll % 24); x < FW; x += 24) ctx.fillRect(x, GROUND + 10, 12, 1)
+
+      // the cursor, with a fading trail
+      trail.forEach((ty, i) => {
+        ctx.fillStyle = `rgba(242, 201, 76, ${0.18 - i * 0.025})`
+        ctx.fillRect(PLAYER.x - (i + 1) * 7, ty + 4, PLAYER.w - 4, PLAYER.h - 8)
+      })
+      const blink = state !== 'play' && Math.floor(t * 2.5) % 2 === 1
+      ctx.fillStyle = state === 'over' ? '#f2a0b2' : blink ? 'rgba(242, 201, 76, 0.45)' : '#f2c94c'
+      ctx.fillRect(PLAYER.x, y, PLAYER.w, PLAYER.h)
+
+      // text
+      ctx.textAlign = 'center'
+      ctx.fillStyle = '#e6e1d6'
+      ctx.font = `700 40px ${font}`
+      if (state !== 'ready') ctx.fillText(String(score), FW / 2, 34)
+      ctx.font = `15px ${font}`
+      ctx.fillStyle = '#7d786e'
+      if (state === 'ready') ctx.fillText('space or tap to flap', FW / 2, FH / 2 + 30)
+      if (state === 'over') {
+        ctx.fillStyle = '#e6e1d6'
+        ctx.fillText(`crashed · ${score} wall${score === 1 ? '' : 's'}`, FW / 2, FH / 2 - 20)
+        ctx.fillStyle = '#7d786e'
+        ctx.fillText('space or tap to retry', FW / 2, FH / 2 + 6)
+      }
+      ctx.textAlign = 'left'
+    }
+
+    const frame = (now: number) => {
+      raf = requestAnimationFrame(frame)
+      const dt = Math.min(1 / 30, (now - (last || now)) / 1000)
+      last = now
+      update(dt)
+      draw()
+    }
+
+    const fit = () => {
+      scale = Math.max(
+        0.5,
+        Math.min(1.4, (window.innerWidth - 32) / FW, (window.innerHeight - 130) / FH)
+      )
+      cv.width = Math.round(FW * scale * devicePixelRatio)
+      cv.height = Math.round(FH * scale * devicePixelRatio)
+      cv.style.width = `${FW * scale}px`
+      cv.style.height = `${FH * scale}px`
+    }
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') return onExit()
+      if ([' ', 'ArrowUp', 'w', 'k', 'Enter'].includes(e.key)) {
+        e.preventDefault()
+        if (!e.repeat) flap()
+      }
+    }
+    const onDown = (e: PointerEvent) => {
+      if ((e.target as Element).closest('button')) return
+      flap()
+    }
+
+    fit()
+    raf = requestAnimationFrame(frame)
+    window.addEventListener('resize', fit)
+    // wait a tick, or the Enter that launched us flaps right away
+    const arm = setTimeout(() => {
+      window.addEventListener('keydown', onKey)
+      window.addEventListener('pointerdown', onDown)
+    }, 0)
+    return () => {
+      clearTimeout(arm)
+      cancelAnimationFrame(raf)
+      window.removeEventListener('resize', fit)
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('pointerdown', onDown)
+    }
+  }, [onExit])
+
+  return (
+    <Shell
+      title='flap'
+      status={` best ${best}`}
+      hint='space / tap to flap'
+      onExit={onExit}
+      className='flap'
+    >
+      <canvas ref={canvas} aria-label='flap: a terminal cursor flying through walls' />
+    </Shell>
+  )
+}

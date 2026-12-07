@@ -548,3 +548,9 @@ a {
   height: 1px;
   pointer-events: none;
 }
+
+.flap canvas {
+  display: block;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
