@@ -1,22 +1,11 @@
+import { accent, bold, dim, runsToAnsi } from './ansi'
 import { AVATAR } from './avatar'
 import { BORN, projects, socials, travel } from './content'
 
 // Plain-text version of the site for `curl -L toanbku.com`, with 24-bit ANSI colours.
 
-const ESC = '\x1b['
-const reset = `${ESC}0m`
-const rgb = (hex: string) => {
-  const n = parseInt(hex.slice(1), 16)
-  return `${ESC}38;2;${(n >> 16) & 255};${(n >> 8) & 255};${n & 255}m`
-}
-const bold = (s: string) => `${ESC}1m${s}${reset}`
-const dim = (s: string) => `${rgb('#7d786e')}${s}${reset}`
-const accent = (s: string) => `${rgb('#f2c94c')}${s}${reset}`
-
 export function cliText() {
-  const avatar = AVATAR.map(
-    (row) => '  ' + row.map(([t, c]) => (c ? rgb(c) + t + reset : t)).join('')
-  )
+  const avatar = AVATAR.map((row) => '  ' + runsToAnsi(row))
   const ship = projects[0]
   const pad = (k: string) => dim(k.padEnd(13))
 
@@ -50,6 +39,7 @@ export function cliText() {
     `  ${pad('next stop')}${travel.next.map((c) => c.country).join(', ')}`,
     ''
   )
+  lines.push(`  ${pad('dance')}${accent('curl -L toanbku.com/dance')}`, '')
   for (const s of socials) lines.push(`  ${pad(s.label.toLowerCase())}${s.href}`)
   lines.push(
     '',

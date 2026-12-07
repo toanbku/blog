@@ -9,7 +9,7 @@ import {
   useState,
   type ReactNode
 } from 'react'
-import { Kamehameha, Matrix, Nuke, greetConsole } from '@/components/Fun'
+import { Kamehameha, Matrix, Nuke, Video, greetConsole } from '@/components/Fun'
 import { AVATAR } from '@/lib/avatar'
 import {
   type Track,
@@ -81,6 +81,20 @@ function buildFs(): Dir {
         )
       },
       'travel.log': { kind: 'file', read: traceroute },
+      videos: {
+        kind: 'dir',
+        children: {
+          'dance.ascii': {
+            kind: 'file',
+            read: () => (
+              <>
+                <span className='dim'>binary-ish file. </span>
+                <Cmd run='watch dance' />
+              </>
+            )
+          }
+        }
+      },
       'links.txt': { kind: 'file', read: linkList }
     }
   }
@@ -389,7 +403,8 @@ const HELP: [string, string][] = [
 
 const FUN: [string, string][] = [
   ['kamehameha', 'charge… and fire'],
-  ['matrix', 'wake up, guest']
+  ['matrix', 'wake up, guest'],
+  ['video', 'watch me dance (ascii)']
 ]
 
 function helpRows(rows: [string, string][]) {
@@ -464,7 +479,10 @@ const COMMANDS = [
   'play',
   'stop',
   'travel',
-  'traceroute'
+  'traceroute',
+  'video',
+  'watch',
+  'dance'
 ]
 
 const norm = (s: string) => slug(s).replace(/-/g, '')
@@ -545,12 +563,22 @@ function listing(dir: Dir) {
   )
 }
 
-const CHIPS = ['whoami', 'projects', 'travel', 'music', 'kamehameha', 'press', 'help', 'neofetch']
+const CHIPS = [
+  'whoami',
+  'projects',
+  'travel',
+  'music',
+  'video',
+  'kamehameha',
+  'press',
+  'help',
+  'neofetch'
+]
 
 export default function Terminal() {
   const [fs] = useState(buildFs)
   const [files] = useState(() => allFiles(fs))
-  const [overlay, setOverlay] = useState<'matrix' | 'nuke' | null>(null)
+  const [overlay, setOverlay] = useState<'matrix' | 'nuke' | 'video' | null>(null)
   const [playing, setPlaying] = useState<Track | null>(null)
   const [entries, setEntries] = useState<Entry[]>([])
   const [input, setInput] = useState('')
@@ -657,6 +685,32 @@ export default function Terminal() {
         case 'cmatrix':
           say(null)
           return setOverlay('matrix')
+        case 'video':
+        case 'videos':
+          if (!arg)
+            return say(
+              <>
+                <span className='dim'>~/videos</span>
+                {'\n'}
+                <Cmd run='watch dance'>dance.ascii</Cmd>
+                <span className='dim'> 0:12 · ascii · {'10'}fps · loops</span>
+                {'\n\n'}
+                <span className='dim'>in your real terminal: </span>
+                <code className='copy'>curl -L toanbku.com/dance</code>
+              </>
+            )
+          say(null)
+          return setOverlay('video')
+        case 'watch':
+        case 'dance':
+          if (name === 'watch' && arg && !/^dance/.test(arg))
+            return say(
+              <>
+                watch: no video called &quot;{arg}&quot; · try <Cmd run='video' />
+              </>
+            )
+          say(null)
+          return setOverlay('video')
         case 'travel':
         case 'traceroute':
           return say(traceroute())
@@ -733,7 +787,13 @@ export default function Terminal() {
           ? setTimeout(tick, 55 + Math.random() * 60)
           : setTimeout(() => runRef.current(first), 300)
     }
-    bootTimer.current = reduce ? setTimeout(() => runRef.current(first), 50) : setTimeout(tick, 600)
+    if (window.location.hash === '#dance') {
+      bootTimer.current = setTimeout(() => runRef.current('video dance'), 300)
+    } else {
+      bootTimer.current = reduce
+        ? setTimeout(() => runRef.current(first), 50)
+        : setTimeout(tick, 600)
+    }
     return () => {
       clearTimeout(login)
       if (bootTimer.current) clearTimeout(bootTimer.current)
@@ -954,6 +1014,7 @@ export default function Terminal() {
       </main>
       {overlay === 'matrix' && <Matrix onExit={closeOverlay} />}
       {overlay === 'nuke' && <Nuke files={files} onDone={reboot} />}
+      {overlay === 'video' && <Video onExit={closeOverlay} />}
     </RunCtx.Provider>
   )
 }

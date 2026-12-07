@@ -87,7 +87,7 @@ export const projects: Project[] = [
   {
     name: 'LP Agent',
     file: 'lp-agent.md',
-    tagline: 'The data edge for every LP position.',
+    tagline: 'The fastest LP terminal on Solana.',
     about:
       'Liquidity tooling on Solana: tracks LP positions and automates opening, rebalancing and closing them on Meteora.',
     url: 'https://lpagent.io',

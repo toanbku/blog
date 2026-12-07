@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AVATAR } from '@/lib/avatar'
 import { BORN, projects } from '@/lib/content'
+import { COLS, FPS, ROWS, danceFrames } from '@/lib/dance'
 
 const ACCENT = '#f2c94c'
 
@@ -235,5 +236,70 @@ export function greetConsole() {
     '%cHi, fellow dev.%c\nSource: https://github.com/toanbku/blog\nTry `curl -L toanbku.com` in your real terminal.',
     `color:${ACCENT};font-size:14px;font-weight:700`,
     'color:inherit'
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* the dance video, played full screen. any key / tap exits           */
+/* ------------------------------------------------------------------ */
+
+export function Video({ onExit }: { onExit: () => void }) {
+  const [frames] = useState(danceFrames)
+  const [i, setI] = useState(0)
+  const [size, setSize] = useState(12)
+
+  useEffect(() => {
+    // Iosevka is narrow: a cell is ~0.5em wide and 1.1em tall
+    const fit = () =>
+      setSize(
+        Math.max(
+          6,
+          Math.min(22, window.innerWidth / (COLS * 0.52), (window.innerHeight - 60) / (ROWS * 1.12))
+        )
+      )
+    const tick = setInterval(() => setI((n) => n + 1), 1000 / FPS)
+    const exit = (e: Event) => {
+      e.preventDefault()
+      onExit()
+    }
+    const arm = setTimeout(() => {
+      fit()
+      window.addEventListener('keydown', exit)
+      window.addEventListener('pointerdown', exit)
+    }, 0)
+    window.addEventListener('resize', fit)
+    return () => {
+      clearInterval(tick)
+      clearTimeout(arm)
+      window.removeEventListener('resize', fit)
+      window.removeEventListener('keydown', exit)
+      window.removeEventListener('pointerdown', exit)
+    }
+  }, [onExit])
+
+  const frame = frames[i % frames.length]
+  return (
+    <div className='overlay video' role='img' aria-label='ASCII avatar dancing'>
+      <pre style={{ fontSize: size }}>
+        {frame.map((row, y) => (
+          <span key={y}>
+            {row.map(([text, color], x) =>
+              color ? (
+                <span key={x} style={{ color }}>
+                  {text}
+                </span>
+              ) : (
+                text
+              )
+            )}
+            {'\n'}
+          </span>
+        ))}
+      </pre>
+      <p className='overlay-hint'>
+        dance.ascii · {String(Math.floor(i / FPS / 60)).padStart(2, '0')}:
+        {String(Math.floor(i / FPS) % 60).padStart(2, '0')} · any key to exit
+      </p>
+    </div>
   )
 }

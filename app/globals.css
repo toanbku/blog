@@ -344,3 +344,18 @@ a {
     clip-path: inset(0 0 0 0);
   }
 }
+
+/* dance video */
+.video {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.video pre {
+  margin: 0;
+  font-family: var(--mono);
+  font-weight: 700;
+  line-height: 1.12;
+  white-space: pre;
+}
