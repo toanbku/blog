@@ -361,8 +361,10 @@ function whoami() {
     <span className='fetch'>
       <Avatar />
       <span className='about'>
-        <span className='b'>Toan Ho.</span> Born {BORN}.{'\n\n'}
-        Not sure who I am yet.{'\n'}I live by feelings, and for my family and friends.{'\n\n'}
+        <span className='b'>Toan Ho.</span> Born {BORN}.{'\n\n'}I believe in DeFi. I think it can
+        make finance better.{'\n'}
+        That&apos;s what <Cmd run='cat projects/lp-agent.md'>LP Agent</Cmd> is for.{'\n\n'}I live by
+        feelings, and for my family and friends.{'\n\n'}
         <span className='dim'>The rest is in </span>
         <Cmd run='projects'>~/projects</Cmd>
       </span>
@@ -374,6 +376,7 @@ function neofetch(articles: ArticleMeta[]) {
   const rows: [string, ReactNode][] = [
     ['host', 'toanbku.com'],
     ['uptime', `since ${BORN}`],
+    ['believes in', 'DeFi'],
     ['shipped', projects.map((p) => p.name).join(', ')],
     ...(winner ? ([['won', `1st · ${winner.name}`]] as [string, ReactNode][]) : []),
     ['countries', `${1 + travel.visited.length} (+${travel.next.length} soon)`],

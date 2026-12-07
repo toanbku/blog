@@ -9,7 +9,7 @@ const mono = Iosevka_Charon_Mono({
   variable: '--font-mono'
 })
 
-const description = 'Toan Ho. Born 1998. Maker of fMess.'
+const description = 'Toan Ho. Born 1998. Believes in DeFi, builds LP Agent. Maker of fMess.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.toanbku.com'),
