@@ -30,6 +30,9 @@ Body in Markdown. Fenced blocks tagged `figure` render as ascii figures with a c
 
 It shows up on `/articles`, in the terminal (`articles`, `read <slug>`) and in `curl` right away.
 
+A Vietnamese version goes next to it as `<slug>.vi.md`, with the same front matter. It's served at
+`/articles/<slug>/vi`, and both pages get an `en | vi` switch.
+
 ## Run it
 
 ```bash

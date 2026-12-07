@@ -31,6 +31,14 @@ export default function Articles() {
             <Link href={`/articles/${a.slug}`}>{a.title}</Link>
             <span className='dim'>
               {fmt(a.date)} · {a.minutes} min read
+              {a.langs.includes('vi') && (
+                <>
+                  {' · '}
+                  <Link href={`/articles/${a.slug}/vi`} hrefLang='vi'>
+                    tiếng Việt
+                  </Link>
+                </>
+              )}
             </span>
             <span>{a.summary}</span>
           </li>

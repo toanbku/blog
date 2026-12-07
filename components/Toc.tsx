@@ -41,13 +41,17 @@ function useReading(items: TocItem[]) {
   return { active, pct }
 }
 
-function List({ items, active }: { items: TocItem[]; active: string }) {
+type Labels = { contents: string; intro: string; sections: string }
+const EN: Labels = { contents: 'contents', intro: 'intro', sections: 'sections' }
+
+function List({ items, active, intro }: { items: TocItem[]; active: string; intro: string }) {
   let n = 0
   return (
     <ol>
       <li className={active === '' ? 'on' : undefined}>
         <a href='#top'>
-          <span className='num'>00</span>intro
+          <span className='num'>00</span>
+          {intro}
         </a>
       </li>
       {items.map((it) => {
@@ -70,7 +74,7 @@ function List({ items, active }: { items: TocItem[]; active: string }) {
   )
 }
 
-export function Toc({ items }: { items: TocItem[] }) {
+export function Toc({ items, labels = EN }: { items: TocItem[]; labels?: Labels }) {
   const { active, pct } = useReading(items)
   const bar = Math.round(pct / 10)
 
@@ -78,21 +82,23 @@ export function Toc({ items }: { items: TocItem[] }) {
     <>
       <nav className='toc-side' aria-label='Contents'>
         <p className='toc-head'>
-          <span>## contents</span>
+          <span>## {labels.contents}</span>
           <span className='dim'>{pct}%</span>
         </p>
         <p className='toc-bar' aria-hidden>
           [{'#'.repeat(bar)}
           <span className='dim'>{'.'.repeat(10 - bar)}</span>]
         </p>
-        <List items={items} active={active} />
+        <List items={items} active={active} intro={labels.intro} />
       </nav>
       <details className='toc-fold'>
         <summary>
-          <span>contents</span>
-          <span className='dim'>{items.filter((i) => i.level === 2).length} sections</span>
+          <span>{labels.contents}</span>
+          <span className='dim'>
+            {items.filter((i) => i.level === 2).length} {labels.sections}
+          </span>
         </summary>
-        <List items={items} active={active} />
+        <List items={items} active={active} intro={labels.intro} />
       </details>
     </>
   )

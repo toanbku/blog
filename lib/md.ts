@@ -113,6 +113,10 @@ export function parseInline(text: string): Inline[] {
 
 const slugify = (s: string) =>
   s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '') || 'section'
@@ -132,7 +136,10 @@ export const plain = (text: string) =>
     .map((x) => x.text)
     .join('')
 
-export const readingMinutes = (blocks: Block[]) => {
+// Vietnamese is counted per syllable, so it gets its own pace
+const WPM = { en: 220, vi: 250 } as const
+
+export const readingMinutes = (blocks: Block[], lang: keyof typeof WPM = 'en') => {
   const words = blocks
     .map((b) =>
       'text' in b ? b.text : 'items' in b ? b.items.join(' ') : 'caption' in b ? b.caption : ''
@@ -140,5 +147,5 @@ export const readingMinutes = (blocks: Block[]) => {
     .join(' ')
     .split(/\s+/)
     .filter(Boolean).length
-  return Math.max(1, Math.round(words / 220))
+  return Math.max(1, Math.round(words / WPM[lang]))
 }
