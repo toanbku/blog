@@ -39,6 +39,11 @@ export function cliText() {
     )
   }
   for (const s of socials) lines.push(`  ${pad(s.label.toLowerCase())}${s.href}`)
-  lines.push('', `  ${dim('the interactive one lives at')} ${accent('https://toanbku.com')}`, '', '')
+  lines.push(
+    '',
+    `  ${dim('the interactive one lives at')} ${accent('https://toanbku.com')}`,
+    '',
+    ''
+  )
   return lines.join('\n')
 }

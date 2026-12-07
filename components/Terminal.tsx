@@ -12,8 +12,10 @@ import {
 import { Kamehameha, Matrix, Nuke, greetConsole } from '@/components/Fun'
 import { AVATAR } from '@/lib/avatar'
 import {
+  type Track,
   ARCHIVE_URL,
   BORN,
+  music,
   posts,
   projects,
   quotes,
@@ -69,9 +71,9 @@ function buildFs(): Dir {
   return {
     kind: 'dir',
     children: {
-      'README': { kind: 'file', read: readme },
-      'posts': { kind: 'dir', children: postDir },
-      'projects': {
+      README: { kind: 'file', read: readme },
+      posts: { kind: 'dir', children: postDir },
+      projects: {
         kind: 'dir',
         children: Object.fromEntries(
           projects.map((p) => [p.file, { kind: 'file', read: () => projectCard(p) } as Node])
@@ -108,11 +110,13 @@ function readme() {
       {projects.length > 0 && (
         <>
           {'\n\n'}
-          <span className='dim'>latest ship:</span> <Cmd run={`cat projects/${projects[0].file}`}>{projects[0].name}</Cmd>
+          <span className='dim'>latest ship:</span>{' '}
+          <Cmd run={`cat projects/${projects[0].file}`}>{projects[0].name}</Cmd>
           {' · '}
           {projects[0].tagline}
           {'\n'}
-          <span className='dim'>featured in:</span> {projects[0].press.map((x) => x.outlet).join(', ')}
+          <span className='dim'>featured in:</span>{' '}
+          {projects[0].press.map((x) => x.outlet).join(', ')}
         </>
       )}
       {'\n\n'}Start with <Cmd run='whoami' />, <Cmd run='projects' /> or <Cmd run='help' />.
@@ -266,8 +270,7 @@ function whoami() {
       <Avatar />
       <span className='about'>
         <span className='b'>Toan Ho.</span> Born {BORN}.{'\n\n'}
-        Not sure who I am yet.{'\n'}
-        I live by feelings, and for my family and friends.{'\n\n'}
+        Not sure who I am yet.{'\n'}I live by feelings, and for my family and friends.{'\n\n'}
         <span className='dim'>The rest is in </span>
         <Cmd run='projects'>~/projects</Cmd>
       </span>
@@ -280,6 +283,7 @@ function neofetch() {
     ['host', 'toanbku.com'],
     ['uptime', `since ${BORN}`],
     ['shipped', projects.map((p) => p.name).join(', ')],
+    ['on repeat', `${music.tracks[0].title} · ${music.artist}`],
     ['posts', `${posts.length}`],
     ['shell', 'zsh (fake)'],
     ['font', 'Iosevka Charon Mono']
@@ -307,6 +311,7 @@ const HELP: [string, string][] = [
   ['whoami', 'who runs this'],
   ['projects', 'things I shipped'],
   ['press', 'where they got written up'],
+  ['music', 'what I have on repeat'],
   ['ls [dir]', 'list files'],
   ['cd <dir>', 'change directory'],
   ['cat <file>', 'read a file'],
@@ -341,7 +346,9 @@ function help() {
       {'\n'}
       {helpRows(FUN)}
       {'\n'}
-      <span className='dim'>Tab completes, ↑/↓ walks history. One more is hidden. Try breaking something.</span>
+      <span className='dim'>
+        Tab completes, ↑/↓ walks history. One more is hidden. Try breaking something.
+      </span>
     </>
   )
 }
@@ -366,10 +373,62 @@ function quote() {
 type Entry = { id: number; cwd?: string; cmd?: string; out: ReactNode }
 
 const COMMANDS = [
-  'help', 'projects', 'press', 'ls', 'cd', 'cat', 'pwd', 'neofetch', 'quote', 'fortune', 'open',
-  'clear', 'history', 'whoami', 'date', 'echo', 'sudo', 'rm', 'exit',
-  'curl', 'matrix', 'kamehameha'
+  'help',
+  'projects',
+  'press',
+  'ls',
+  'cd',
+  'cat',
+  'pwd',
+  'neofetch',
+  'quote',
+  'fortune',
+  'open',
+  'clear',
+  'history',
+  'whoami',
+  'date',
+  'echo',
+  'sudo',
+  'rm',
+  'exit',
+  'curl',
+  'matrix',
+  'kamehameha',
+  'music',
+  'play',
+  'stop'
 ]
+
+const norm = (s: string) => slug(s).replace(/-/g, '')
+
+function findTrack(q: string): Track | undefined {
+  if (!q) return music.tracks[0]
+  const n = Number(q)
+  if (Number.isInteger(n) && n >= 1) return music.tracks[n - 1]
+  return music.tracks.find((t) => norm(t.title).startsWith(norm(q)))
+}
+
+function musicList() {
+  return (
+    <>
+      <span className='dim'>on repeat · {music.artist}</span>
+      {'\n'}
+      {music.tracks.map((t, i) => (
+        <span key={t.spotify}>
+          <span className='dim'>{String(i + 1).padStart(2)} </span>
+          <Cmd run={`play ${i + 1}`}>{t.title}</Cmd>
+          {i === 0 && <span className='hash'> ★ favourite</span>}
+          {'\n'}
+        </span>
+      ))}
+      {'\n'}
+      <span className='dim'>play a number or a name, e.g. </span>
+      <Cmd run='play idk' />
+      <span className='dim'> · stop to close the player</span>
+    </>
+  )
+}
 
 const prettyCwd = (cwd: string) => (cwd === '/' ? '~' : `~${cwd}`)
 
@@ -419,12 +478,23 @@ function listing(dir: Dir) {
   )
 }
 
-const CHIPS = ['whoami', 'projects', 'press', 'kamehameha', 'help', 'ls', 'neofetch', 'quote']
+const CHIPS = [
+  'whoami',
+  'projects',
+  'press',
+  'music',
+  'kamehameha',
+  'help',
+  'ls',
+  'neofetch',
+  'quote'
+]
 
 export default function Terminal() {
   const [fs] = useState(buildFs)
   const [files] = useState(() => allFiles(fs))
   const [overlay, setOverlay] = useState<'matrix' | 'nuke' | null>(null)
+  const [playing, setPlaying] = useState<Track | null>(null)
   const [entries, setEntries] = useState<Entry[]>([])
   const [input, setInput] = useState('')
   const [caret, setCaret] = useState(0)
@@ -489,7 +559,12 @@ export default function Terminal() {
         case 'cat':
         case 'less':
         case 'more': {
-          if (!args[0]) return say(<span className='dim'>usage: cat &lt;file&gt; · try <Cmd run='ls' /></span>)
+          if (!args[0])
+            return say(
+              <span className='dim'>
+                usage: cat &lt;file&gt; · try <Cmd run='ls' />
+              </span>
+            )
           const n = lookup(fs, resolve(cwd, args[0]))
           if (!n) return say(`${name}: ${args[0]}: No such file or directory`)
           if (n.kind === 'dir') return say(`${name}: ${args[0]}: Is a directory`)
@@ -525,6 +600,29 @@ export default function Terminal() {
         case 'cmatrix':
           say(null)
           return setOverlay('matrix')
+        case 'music':
+        case 'spotify':
+          return say(musicList())
+        case 'play': {
+          const t = findTrack(arg)
+          if (!t)
+            return say(
+              <>
+                play: no track called &quot;{arg}&quot; · try <Cmd run='music' />
+              </>
+            )
+          setPlaying(t)
+          return say(
+            <>
+              <span className='hash'>▶</span> now playing: <span className='b'>{t.title}</span>
+              <span className='dim'> · {music.artist}</span>
+            </>
+          )
+        }
+        case 'stop':
+        case 'pause':
+          setPlaying(null)
+          return say(<span className='dim'>player closed</span>)
         case 'kamehameha':
           return say(<Kamehameha />)
         case 'curl':
@@ -641,7 +739,15 @@ export default function Terminal() {
     let common = options[0]
     for (const o of options) while (!o.startsWith(common)) common = common.slice(0, -1)
     if (options.length > 1 && common === last) {
-      print(<span className='ls'>{options.map((o) => <span key={o}>{o.slice(prefix.length)}</span>)}</span>, input, cwd)
+      print(
+        <span className='ls'>
+          {options.map((o) => (
+            <span key={o}>{o.slice(prefix.length)}</span>
+          ))}
+        </span>,
+        input,
+        cwd
+      )
       return
     }
     const done = options.length === 1 && !common.endsWith('/') ? common + ' ' : common
@@ -649,7 +755,9 @@ export default function Terminal() {
     const next = head + done + input.slice(caret)
     setInput(next)
     setCaret(head.length + done.length)
-    requestAnimationFrame(() => inputRef.current?.setSelectionRange(head.length + done.length, head.length + done.length))
+    requestAnimationFrame(() =>
+      inputRef.current?.setSelectionRange(head.length + done.length, head.length + done.length)
+    )
   }
 
   function onKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
@@ -753,20 +861,36 @@ export default function Terminal() {
           </label>
         </div>
 
-        <nav className='chips' aria-label='Quick commands'>
-          {CHIPS.map((c) => (
-            <button
-              key={c}
-              type='button'
-              onClick={(e) => {
-                e.stopPropagation()
-                run(c)
-              }}
-            >
-              {c}
-            </button>
-          ))}
-        </nav>
+        <div className='dock'>
+          {playing && (
+            <div className='player'>
+              <iframe
+                key={playing.spotify}
+                title={`${playing.title} by ${music.artist} on Spotify`}
+                src={`https://open.spotify.com/embed/track/${playing.spotify}?utm_source=generator&theme=0`}
+                allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture'
+                loading='lazy'
+              />
+              <button type='button' aria-label='Close player' onClick={() => setPlaying(null)}>
+                ×
+              </button>
+            </div>
+          )}
+          <nav className='chips' aria-label='Quick commands'>
+            {CHIPS.map((c) => (
+              <button
+                key={c}
+                type='button'
+                onClick={(e) => {
+                  e.stopPropagation()
+                  run(c)
+                }}
+              >
+                {c}
+              </button>
+            ))}
+          </nav>
+        </div>
       </main>
       {overlay === 'matrix' && <Matrix onExit={closeOverlay} />}
       {overlay === 'nuke' && <Nuke files={files} onDone={reboot} />}

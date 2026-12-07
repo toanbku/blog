@@ -84,3 +84,18 @@ export const projects: Project[] = [
     ]
   }
 ]
+
+// What's on repeat. Official Spotify tracks only (ids checked via Spotify oEmbed).
+export type Track = { title: string; spotify: string }
+
+export const music = {
+  artist: 'RPT MCK',
+  tracks: [
+    { title: 'IDK', spotify: '4oZqNyQWRIYB4hzrLNong1' },
+    { title: 'Chìm Sâu', spotify: '4YMM05vannAm37Mp1dHK1V' },
+    { title: 'Tại Vì Sao', spotify: '3MH9SzXnX4ZPz2jkDim6Sg' },
+    { title: 'Thôi Em Đừng Đi', spotify: '7uFrpllPKxR1CNgaGCI0RH' },
+    { title: 'Chỉ Một Đêm Nữa Thôi', spotify: '5ebpXrA4HRSoGd88qIs4M0' },
+    { title: 'Anh Đã Ổn Hơn', spotify: '7tNOJfcsJEFArajqm5iKkm' }
+  ] satisfies Track[]
+}

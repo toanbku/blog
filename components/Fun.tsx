@@ -109,9 +109,15 @@ export function Nuke({ files, onDone }: { files: string[]; onDone: () => void })
     const at = (delay: number, fn: () => void) => script.push([(t += delay), fn])
     const add = (l: Line) => setLines((ls) => [...ls, l])
 
-    for (let i = 0; i < 46; i++) at(28, () => add({ text: `removed '${paths[i % paths.length]}'`, tone: 'dim' }))
+    for (let i = 0; i < 46; i++)
+      at(28, () => add({ text: `removed '${paths[i % paths.length]}'`, tone: 'dim' }))
     at(300, () => add({ text: "rm: it's gone. all of it." }))
-    at(500, () => add({ text: 'Kernel panic - not syncing: VFS: unable to mount root fs on unknown-block(0,0)', tone: 'panic' }))
+    at(500, () =>
+      add({
+        text: 'Kernel panic - not syncing: VFS: unable to mount root fs on unknown-block(0,0)',
+        tone: 'panic'
+      })
+    )
     at(1400, () => {
       setDark(true)
       setLines([])
@@ -122,7 +128,10 @@ export function Nuke({ files, onDone }: { files: string[]; onDone: () => void })
     })
     at(350, () => add({ text: 'booting from /dev/heart …', tone: 'dim' }))
     at(300, () => add({ text: 'Mounted /home/guest.', tone: 'ok' }))
-    for (const p of projects) at(180, () => add({ text: `Started ${p.name.toLowerCase()}.service: ${p.tagline}`, tone: 'ok' }))
+    for (const p of projects)
+      at(180, () =>
+        add({ text: `Started ${p.name.toLowerCase()}.service: ${p.tagline}`, tone: 'ok' })
+      )
     at(180, () => add({ text: 'Started feelings.service.', tone: 'ok' }))
     at(180, () => add({ text: 'Reached target toanbku.com.', tone: 'ok' }))
     at(700, onDone)
@@ -149,7 +158,7 @@ export function Nuke({ files, onDone }: { files: string[]; onDone: () => void })
       <pre>
         {lines.map((l, i) => (
           <span key={i} className={l.tone}>
-            {l.tone === 'ok' && <span className='okbadge'>[  OK  ] </span>}
+            {l.tone === 'ok' && <span className='okbadge'>[ OK ] </span>}
             {l.text}
             {'\n'}
           </span>
@@ -173,16 +182,18 @@ export function Kamehameha() {
     const id = setTimeout(() => {
       setStep((s) => s + 1)
       if (step === CHARGE.length - 1) {
-        document.querySelector('.term')?.animate(
-          [
-            { transform: 'translate(0, 0)' },
-            { transform: 'translate(-4px, 2px)' },
-            { transform: 'translate(4px, -2px)' },
-            { transform: 'translate(-3px, -1px)' },
-            { transform: 'translate(0, 0)' }
-          ],
-          { duration: 380, iterations: 2 }
-        )
+        document
+          .querySelector('.term')
+          ?.animate(
+            [
+              { transform: 'translate(0, 0)' },
+              { transform: 'translate(-4px, 2px)' },
+              { transform: 'translate(4px, -2px)' },
+              { transform: 'translate(-3px, -1px)' },
+              { transform: 'translate(0, 0)' }
+            ],
+            { duration: 380, iterations: 2 }
+          )
       }
     }, 420)
     return () => clearTimeout(id)
@@ -213,7 +224,9 @@ export function greetConsole() {
   for (const row of AVATAR) {
     for (const [text, color] of row) {
       fmt.push('%c' + text.replace(/%/g, '%%'))
-      styles.push(`color:${color || 'transparent'};font-family:monospace;font-weight:700;line-height:1.1`)
+      styles.push(
+        `color:${color || 'transparent'};font-family:monospace;font-weight:700;line-height:1.1`
+      )
     }
     fmt.push('\n')
   }
