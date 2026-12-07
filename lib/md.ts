@@ -3,7 +3,8 @@
 // It returns plain data so the same article can render on its own page and in the terminal.
 
 export type Block =
-  | { t: 'h2' | 'h3' | 'p' | 'quote'; text: string }
+  | { t: 'h2' | 'h3'; text: string; id: string }
+  | { t: 'p' | 'quote'; text: string }
   | { t: 'ul' | 'ol'; items: string[] }
   | { t: 'figure'; art: string; caption: string }
   | { t: 'code'; code: string }
@@ -12,6 +13,7 @@ export type Block =
 export function parseMd(src: string): Block[] {
   const lines = src.replace(/\r\n/g, '\n').split('\n')
   const blocks: Block[] = []
+  const ids = new Set<string>()
   let i = 0
 
   while (i < lines.length) {
@@ -44,7 +46,11 @@ export function parseMd(src: string): Block[] {
 
     const heading = /^(#{2,3})\s+(.*)$/.exec(line)
     if (heading) {
-      blocks.push({ t: heading[1].length === 2 ? 'h2' : 'h3', text: heading[2].trim() })
+      const text = heading[2].trim()
+      let id = slugify(plain(text))
+      for (let n = 2; ids.has(id); n++) id = `${slugify(plain(text))}-${n}`
+      ids.add(id)
+      blocks.push({ t: heading[1].length === 2 ? 'h2' : 'h3', text, id })
       i++
       continue
     }
@@ -104,6 +110,22 @@ export function parseInline(text: string): Inline[] {
   if (last < text.length) out.push({ t: 'text', text: text.slice(last) })
   return out
 }
+
+const slugify = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '') || 'section'
+
+export type TocItem = { id: string; text: string; level: 2 | 3 }
+
+// headings, for the article's table of contents
+export const toc = (blocks: Block[]): TocItem[] =>
+  blocks.flatMap((b) =>
+    b.t === 'h2' || b.t === 'h3'
+      ? [{ id: b.id, text: plain(b.text), level: b.t === 'h2' ? 2 : 3 } as TocItem]
+      : []
+  )
 
 export const plain = (text: string) =>
   parseInline(text)

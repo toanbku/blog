@@ -36,7 +36,7 @@ export function Prose({ blocks }: { blocks: Block[] }) {
         switch (b.t) {
           case 'h2':
             return (
-              <h2 key={i}>
+              <h2 key={i} id={b.id}>
                 <span className='hash' aria-hidden>
                   ##{' '}
                 </span>
@@ -45,7 +45,7 @@ export function Prose({ blocks }: { blocks: Block[] }) {
             )
           case 'h3':
             return (
-              <h3 key={i}>
+              <h3 key={i} id={b.id}>
                 <Inline text={b.text} />
               </h3>
             )

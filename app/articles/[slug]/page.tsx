@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Prose } from '@/components/Prose'
+import { Toc } from '@/components/Toc'
 import { getArticle, getArticles } from '@/lib/articles'
+import { toc } from '@/lib/md'
 
 export const dynamicParams = false
 
@@ -47,12 +49,15 @@ export default async function ArticlePage({ params }: PageProps<'/articles/[slug
           articles/
         </Link>
       </nav>
-      <article>
+      <article id='top' className='article'>
         <p className='dim crumb'>$ cat articles/{a.slug}.md</p>
         <h1 className='page-title'>{a.title}</h1>
         <p className='dim meta'>
           Toan Ho · <time dateTime={a.date}>{fmt(a.date)}</time> · {a.minutes} min read
         </p>
+        <div className='toc-wrap'>
+          <Toc items={toc(a.blocks)} />
+        </div>
         <Prose blocks={a.blocks} />
       </article>
       <footer className='page-foot dim'>

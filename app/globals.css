@@ -1041,3 +1041,151 @@ a {
     font-size: 11px;
   }
 }
+
+/* article agenda: a sticky column in the left gutter on wide screens, a fold-out on phones */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.article {
+  position: relative;
+}
+
+.prose h2,
+.prose h3,
+.article {
+  scroll-margin-top: 64px;
+}
+
+.toc-side ol,
+.toc-fold ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.toc-side li,
+.toc-fold li {
+  margin: 0;
+}
+
+.toc-side a,
+.toc-fold a {
+  display: flex;
+  gap: 1ch;
+  padding: 5px 0 5px 10px;
+  border-left: 2px solid var(--line);
+  color: var(--dim);
+  text-decoration: none;
+}
+
+.toc-side a:hover,
+.toc-fold a:hover {
+  color: var(--fg);
+}
+
+.toc-side .num,
+.toc-fold .num {
+  flex: none;
+  color: #4f4b44;
+}
+
+.toc-side li.sub a,
+.toc-fold li.sub a {
+  padding-left: 22px;
+}
+
+.toc-side li.on a,
+.toc-fold li.on a {
+  border-left-color: var(--accent);
+  color: var(--fg);
+}
+
+.toc-side li.on .num,
+.toc-fold li.on .num {
+  color: var(--accent);
+}
+
+.toc-side {
+  display: none;
+}
+
+.toc-head {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--fg);
+}
+
+.toc-bar {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--accent);
+  letter-spacing: 1px;
+}
+
+.toc-fold {
+  margin: 0 0 36px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.toc-fold summary {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.toc-fold summary::-webkit-details-marker {
+  display: none;
+}
+
+.toc-fold summary::before {
+  content: '+\00a0';
+  color: var(--accent);
+}
+
+.toc-fold[open] summary::before {
+  content: '-\00a0';
+}
+
+.toc-fold summary span:first-child {
+  margin-right: auto;
+}
+
+.toc-fold ol {
+  padding: 0 14px 12px;
+}
+
+@media (min-width: 1180px) {
+  .toc-wrap {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: calc(100% + 56px);
+    width: 250px;
+  }
+  .toc-side {
+    display: block;
+    position: sticky;
+    top: 72px;
+    max-height: calc(100dvh - 104px);
+    overflow-y: auto;
+  }
+  .toc-fold {
+    display: none;
+  }
+}
