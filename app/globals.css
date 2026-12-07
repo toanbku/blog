@@ -856,3 +856,188 @@ a {
     display: none;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* articles                                                           */
+/* ------------------------------------------------------------------ */
+
+.page {
+  max-width: 76ch;
+  margin: 0 auto;
+  padding: 0 16px 64px;
+}
+
+.page .bar a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page .bar a:hover {
+  color: var(--accent);
+}
+
+.crumb {
+  margin: 32px 0 8px;
+  font-size: 13px;
+}
+
+.page-title {
+  margin: 0 0 8px;
+  font-size: clamp(26px, 5vw, 36px);
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--fg);
+  text-wrap: balance;
+}
+
+.meta {
+  margin: 0 0 36px;
+  font-size: 13px;
+}
+
+.article-list {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 28px;
+}
+
+.article-list li {
+  display: grid;
+  gap: 4px;
+}
+
+.article-list a {
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.article-list a:hover {
+  text-decoration: underline;
+}
+
+.article-list .dim {
+  font-size: 13px;
+}
+
+.prose {
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 0 0 20px;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 2.2ch;
+}
+
+.prose li {
+  margin: 0 0 10px;
+  padding-left: 0.5ch;
+}
+
+.prose li::marker {
+  color: var(--accent);
+}
+
+.prose h2 {
+  margin: 48px 0 16px;
+  font-size: 21px;
+  line-height: 1.3;
+  color: var(--fg);
+}
+
+.prose h2 .hash {
+  color: var(--accent);
+}
+
+.prose h3 {
+  margin: 32px 0 12px;
+  font-size: 17px;
+}
+
+.prose strong {
+  color: var(--fg);
+}
+
+.prose em {
+  font-style: italic;
+}
+
+.prose code {
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 0.92em;
+}
+
+.prose blockquote {
+  margin: 0 0 24px;
+  padding: 4px 0 4px 18px;
+  border-left: 2px solid var(--accent);
+  color: var(--fg);
+  font-size: 18px;
+}
+
+.prose hr {
+  margin: 40px 0;
+  border: 0;
+  border-top: 1px dashed var(--line);
+}
+
+.prose figure {
+  margin: 32px 0 36px;
+}
+
+.prose figure pre,
+.prose pre.code {
+  margin: 0;
+  padding: 18px 20px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #141412;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--fg);
+}
+
+.prose figure pre {
+  color: var(--accent);
+}
+
+.prose figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--dim);
+  text-align: center;
+}
+
+.page-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 56px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+@media (max-width: 520px) {
+  .prose {
+    font-size: 15px;
+  }
+  .prose figure pre {
+    padding: 14px;
+    font-size: 11px;
+  }
+}

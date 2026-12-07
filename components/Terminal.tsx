@@ -13,6 +13,7 @@ import { Kamehameha, Matrix, Nuke, Snake, Video, greetConsole } from '@/componen
 import { Brick } from '@/components/Brick'
 import { Flap, Game2048, Mines, Stack, TypeTest } from '@/components/Games'
 import { setSound, sfx, soundOn } from '@/lib/sfx'
+import type { ArticleMeta } from '@/lib/articles'
 import { AVATAR } from '@/lib/avatar'
 import {
   type Track,
@@ -53,7 +54,7 @@ const LINKS: Record<string, string> = {
 
 const allPress = projects.flatMap((p) => p.press.map((x) => ({ ...x, project: p.name })))
 
-function buildFs(): Dir {
+function buildFs(articles: ArticleMeta[]): Dir {
   const postDir: Record<string, Node> = {}
   posts.forEach((p) => {
     const d = new Date(p.date)
@@ -75,7 +76,16 @@ function buildFs(): Dir {
   return {
     kind: 'dir',
     children: {
-      README: { kind: 'file', read: readme },
+      README: { kind: 'file', read: () => readme(articles[0]) },
+      articles: {
+        kind: 'dir',
+        children: Object.fromEntries(
+          articles.map((a) => [
+            `${a.slug}.md`,
+            { kind: 'file', read: () => articleCard(a) } as Node
+          ])
+        )
+      },
       posts: { kind: 'dir', children: postDir },
       projects: {
         kind: 'dir',
@@ -158,10 +168,55 @@ function traceroute() {
   )
 }
 
-function readme() {
+const articleUrl = (a: ArticleMeta) => `/articles/${a.slug}`
+
+function articleCard(a: ArticleMeta) {
+  return (
+    <>
+      <span className='b'># {a.title}</span>
+      {'\n'}
+      <span className='dim'>
+        {a.date} · {a.minutes} min read
+      </span>
+      {'\n\n'}
+      {a.summary}
+      {'\n\n'}
+      <a href={articleUrl(a)}>read it →</a>
+    </>
+  )
+}
+
+function articleList(articles: ArticleMeta[]) {
+  if (!articles.length) return <span className='dim'>no articles yet.</span>
+  return (
+    <>
+      {articles.map((a) => (
+        <span key={a.slug}>
+          <span className='dim'>{a.date}</span> <a href={articleUrl(a)}>{a.title}</a>
+          {'\n'}
+          <span className='dim'>
+            {'           '}
+            {a.minutes} min ·{' '}
+          </span>
+          <Cmd run={`read ${a.slug}`}>read {a.slug}</Cmd>
+          {'\n'}
+        </span>
+      ))}
+    </>
+  )
+}
+
+function readme(latest?: ArticleMeta) {
   return (
     <>
       <span className='b'>toanbku.com</span>
+      {latest && (
+        <>
+          {'\n\n'}
+          <span className='dim'>latest article:</span>{' '}
+          <a href={articleUrl(latest)}>{latest.title}</a>
+        </>
+      )}
       {projects.length > 0 && (
         <>
           {'\n\n'}
@@ -391,6 +446,7 @@ function neofetch() {
 const HELP: [string, string][] = [
   ['whoami', 'who runs this'],
   ['projects', 'things I shipped'],
+  ['articles', 'long-form thinking'],
   ['press', 'where they got written up'],
   ['travel', 'where I have been'],
   ['music', 'what I have on repeat'],
@@ -471,6 +527,8 @@ type Entry = { id: number; cwd?: string; cmd?: string; out: ReactNode }
 const COMMANDS = [
   'help',
   'projects',
+  'articles',
+  'read',
   'press',
   'ls',
   'cd',
@@ -593,6 +651,7 @@ function listing(dir: Dir) {
 const CHIPS = [
   'whoami',
   'projects',
+  'articles',
   'travel',
   'music',
   'video',
@@ -604,8 +663,8 @@ const CHIPS = [
   'neofetch'
 ]
 
-export default function Terminal() {
-  const [fs] = useState(buildFs)
+export default function Terminal({ articles }: { articles: ArticleMeta[] }) {
+  const [fs] = useState(() => buildFs(articles))
   const [files] = useState(() => allFiles(fs))
   const [overlay, setOverlay] = useState<
     | 'matrix'
@@ -722,6 +781,23 @@ export default function Terminal() {
           return say('guest is not in the sudoers file. This incident will be reported.')
         case 'rm':
           return say(args.includes('-rf') ? 'Nice try.' : 'rm: permission denied')
+        case 'articles':
+        case 'blog':
+          return say(articleList(articles))
+        case 'read': {
+          const a =
+            articles.find((x) => x.slug === args[0]?.replace(/\.md$/, '')) ??
+            (args[0] ? undefined : articles[0])
+          if (!a)
+            return say(
+              <>
+                read: {args[0]}: no such article · try <Cmd run='articles' />
+              </>
+            )
+          say(<span className='dim'>opening {articleUrl(a)} …</span>)
+          window.location.assign(articleUrl(a))
+          return
+        }
         case 'games':
           return say(
             <>
@@ -842,7 +918,7 @@ export default function Terminal() {
           )
       }
     },
-    [cwd, fs, past, print]
+    [articles, cwd, fs, past, print]
   )
 
   const runRef = useRef(run)

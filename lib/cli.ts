@@ -1,4 +1,5 @@
 import { accent, bold, dim, runsToAnsi } from './ansi'
+import { getArticles } from './articles'
 import { AVATAR } from './avatar'
 import { BORN, projects, socials, travel } from './content'
 
@@ -39,6 +40,13 @@ export function cliText() {
     `  ${pad('next stop')}${travel.next.map((c) => c.country).join(', ')}`,
     ''
   )
+  const latest = getArticles()[0]
+  if (latest)
+    lines.push(
+      `  ${pad('latest post')}${accent(latest.title)}`,
+      `  ${pad('')}https://toanbku.com/articles/${latest.slug}`,
+      ''
+    )
   lines.push(`  ${pad('dance')}${accent('curl -L toanbku.com/dance')}`, '')
   for (const s of socials) lines.push(`  ${pad(s.label.toLowerCase())}${s.href}`)
   lines.push(
