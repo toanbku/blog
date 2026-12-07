@@ -38,8 +38,11 @@
   }
 }
 
-/* full-screen toys (games, matrix, the dance video) are a dark screen in both themes */
-:root[data-theme='light'] .overlay {
+/* full-screen toys (games, matrix, the dance video) are drawn for a dark screen. In light
+   theme their content is drawn dark, then flipped: invert + hue-rotate turns night into
+   paper but keeps the hues (yellow stays yellow, pink stays pink). The handheld is a
+   physical object, so it just sits on paper as it is. */
+:root[data-theme='light'] .overlay:not(.brick) > * {
   --bg: #0e0e0d;
   --fg: #e6e1d6;
   --dim: #7d786e;
@@ -48,7 +51,8 @@
   --panel: #141412;
   --faint: #4f4b44;
   --shadow: rgb(0 0 0 / 45%);
-  color-scheme: dark;
+  color: var(--fg);
+  filter: invert(1) hue-rotate(180deg);
 }
 
 *,
@@ -1603,7 +1607,7 @@ html.theme-fade *::after {
   }
 }
 
-/* curl output: drawn for a dark terminal, so it gets one in both themes */
+/* curl output: drawn for a dark terminal; flipped to paper in light theme, like the toys */
 .ansi {
   display: block;
   width: fit-content;
@@ -1633,4 +1637,9 @@ html.theme-fade *::after {
 .chips.suggest button b {
   font-weight: 400;
   color: var(--fg);
+}
+
+:root[data-theme='light'] .ansi {
+  background: #100e09;
+  filter: invert(1) hue-rotate(180deg);
 }

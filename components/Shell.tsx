@@ -835,14 +835,7 @@ export function Curl({ name, args }: { name: string; args: string[] }) {
       </>
     )
   const m = url.match(SITE)
-  if (!m)
-    return (
-      <>
-        {name}: your browser won&apos;t let this page fetch {url.replace(/^https?:\/\//, '')}{' '}
-        (CORS), but it can fetch this site:{'\n'}
-        <Cmd run='curl -L toanbku.com' />
-      </>
-    )
+  if (!m) return <CurlRemote name={name} url={url} />
   const path = m[3] ?? '/'
   if (path !== '/')
     return (
@@ -861,4 +854,77 @@ export function Curl({ name, args }: { name: string; args: string[] }) {
       </>
     )
   return <CurlFetch />
+}
+
+// Any other site: really fetch it from the reader's browser. It works when that site
+// allows cross-origin requests (CORS), like ip.me or most JSON APIs.
+const MAX_LINES = 60
+
+function CurlRemote({ name, url }: { name: string; url: string }) {
+  const full = /^https?:\/\//.test(url) ? url.replace(/^http:/, 'https:') : `https://${url}`
+  const [res, setRes] = useState<{ status?: number; body?: string; err?: string } | null>(null)
+
+  useEffect(() => {
+    const ctl = new AbortController()
+    const timer = setTimeout(() => ctl.abort(), 8000)
+    fetch(full, { signal: ctl.signal })
+      .then(async (r) => {
+        const type = r.headers.get('content-type') ?? ''
+        if (type && !/text|json|xml|javascript/.test(type))
+          return setRes({
+            status: r.status,
+            err: 'Warning: Binary output can mess up your terminal. Skipped.'
+          })
+        setRes({ status: r.status, body: await r.text() })
+      })
+      .catch(() => {
+        const host = full.replace(/^https?:\/\//, '').split('/')[0]
+        setRes({
+          err: ctl.signal.aborted
+            ? `${name}: (28) ${host} took longer than 8 seconds`
+            : `${name}: (7) couldn't reach ${host} from this tab. It is down, or it doesn't allow other sites to read it (CORS).`
+        })
+      })
+      .finally(() => clearTimeout(timer))
+    return () => {
+      clearTimeout(timer)
+      ctl.abort()
+    }
+  }, [full, name])
+
+  if (!res) return <span className='dim'> % Total % Received …</span>
+  if (res.err)
+    return (
+      <>
+        {res.err}
+        {res.status === undefined && (
+          <>
+            {'\n'}
+            <span className='dim'>these allow it: </span>
+            <Cmd run='curl -L toanbku.com' />
+            <span className='dim'> · </span>
+            <Cmd run='curl icanhazip.com' />
+            <span className='dim'> · </span>
+            <Cmd run='curl api.github.com/zen' />
+          </>
+        )}
+      </>
+    )
+  const lines = (res.body ?? '').replace(/\n+$/, '').split('\n')
+  return (
+    <>
+      {res.status && res.status >= 400 && (
+        <span className='dim'>
+          HTTP {res.status}
+          {'\n'}
+        </span>
+      )}
+      {lines.slice(0, MAX_LINES).join('\n')}
+      {lines.length > MAX_LINES && (
+        <span className='dim'>
+          {'\n'}… {lines.length - MAX_LINES} more lines
+        </span>
+      )}
+    </>
+  )
 }

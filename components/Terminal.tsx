@@ -649,7 +649,13 @@ const ARG_HINTS: Record<string, string[] | 'files' | 'dirs' | 'cmds'> = {
   dig: ['toanbku.com'],
   whois: ['toanbku'],
   make: ['coffee'],
-  curl: ['-L toanbku.com', 'toanbku.com', 'toanbku.com/dance'],
+  curl: [
+    '-L toanbku.com',
+    'toanbku.com',
+    'toanbku.com/dance',
+    'icanhazip.com',
+    'api.github.com/zen'
+  ],
   wget: ['toanbku.com', 'toanbku.com/dance'],
   watch: ['dance'],
   uname: ['-a'],
@@ -726,7 +732,8 @@ export default function Terminal({
     | 'type'
     | null
   >(null)
-  const [playing, setPlaying] = useState<Track | null>(null)
+  // the Spotify player takes the theme of the moment you press play, so a switch doesn't cut the song
+  const [playing, setPlaying] = useState<(Track & { dark: boolean }) | null>(null)
   const [entries, setEntries] = useState<Entry[]>([])
   const [input, setInput] = useState('')
   const [caret, setCaret] = useState(0)
@@ -966,7 +973,7 @@ export default function Terminal({
                 play: no track called &quot;{arg}&quot; · try <Cmd run='music' />
               </>
             )
-          setPlaying(t)
+          setPlaying({ ...t, dark: getTheme() === 'dark' })
           return say(
             <>
               <span className='hash'>▶</span> now playing: <span className='b'>{t.title}</span>
@@ -1312,7 +1319,7 @@ export default function Terminal({
               <iframe
                 key={playing.spotify}
                 title={`${playing.title} by ${music.artist} on Spotify`}
-                src={`https://open.spotify.com/embed/track/${playing.spotify}?utm_source=generator&theme=0`}
+                src={`https://open.spotify.com/embed/track/${playing.spotify}?utm_source=generator${playing.dark ? '&theme=0' : ''}`}
                 allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture'
                 loading='lazy'
               />
