@@ -44,7 +44,7 @@ Nói cách khác, họ xem đây là hướng đi lâu dài, không phải khuy�
 
 Hai team, cùng một ngày, cùng một mô hình: free cho người ngồi trước bàn phím, và một gói trả phí cho ai cần nhiều hơn.
 
-Hai team cùng nghĩ ra một ý tưởng cũng chẳng lạ. Họ đọc cùng tin về agent, dùng những bộ công cụ tương tự, và giờ có thể biến ý tưởng thành app trong vài tuần. Khi làm lại một sản phẩm không còn tốn nhiều thời gian, ý tưởng khó giữ riêng lâu.
+Hai team cùng nghĩ ra một ý tưởng thì cũng chẳng có gì mới. Chỉ là giờ có AI phụ một tay, nên từ lúc nảy ra ý tưởng đến khi làm thành app nhanh hơn trước nhiều. Có khi hai team chẳng biết gì về nhau, mà sản phẩm gần giống nhau đã ra mắt sát ngày.
 
 Mình đọc chuyện này trong một group chat. Điều đầu tiên mình nghĩ là: cách bán phần mềm đã khác, không chỉ với VMPal mà với bất kỳ ai đang làm sản phẩm.
 
@@ -56,7 +56,7 @@ Mình chủ yếu mua và làm tool cho dev, nên phần lớn góc nhìn ở đ
 
 Suốt mấy chục năm, công thức gần như không đổi.
 
-Một team bỏ ra cả năm để build một sản phẩm. Đóng hộp, sau này thì đưa lên website, rồi bán. Có bản mới lớn thì thu thêm tiền upgrade. Photoshop, Office, Windows, hầu hết phần mềm mình dùng hồi nhỏ đều chạy kiểu này.
+Một team bỏ ra cả năm để build một sản phẩm, đóng gói vào đĩa CD để bán, sau này thì cho tải trên website. Mỗi lần ra major version mới (v2, v3...) thì thu thêm tiền upgrade. Photoshop, Office, Windows, hầu hết phần mềm mình dùng hồi nhỏ đều chạy kiểu này.
 
 Mọi chuyện thay đổi khoảng năm 2013, khi cả ngành chuyển sang subscription. Tháng 5/2013, [Adobe tuyên bố](https://www.macrumors.com/2013/05/06/adobe-announces-new-creative-cloud-apps-abandons-creative-suite) khai tử Creative Suite, Photoshop và các app khác từ đó chỉ có bản mới qua subscription Creative Cloud. Năm 2015 tới lượt JetBrains chuyển IDE sang subscription. Bị cộng đồng dev phản đối dữ dội, hãng phải [bổ sung license "perpetual fallback"](https://blog.jetbrains.com/blog/2015/09/18/final-update-on-the-jetbrains-toolbox-announcement/): trả đủ một năm thì được giữ dùng vĩnh viễn bản ở thời điểm đầu năm đó, kể cả khi ngừng trả. Năm 2016, Sketch [chuyển sang license 99 USD kèm một năm update](https://www.sketch.com/blog/versioning-licensing-and-sketch-4-0/), đúng mô hình mà TablePlus và VMPal dùng lúc đầu.
 
