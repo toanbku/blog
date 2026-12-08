@@ -182,8 +182,8 @@ Khi có một lựa chọn miễn phí và open source, mình vẫn chọn VMPal
    │    + một repo GitHub                               │
    ├────────────────────────────────────────────────────┤
    │  thứ phải mất nhiều năm                            │
-   │    · track record không hay hư                     │
-   │    · có người trả lời khi nó hư                    │
+   │    · track record chạy ổn định, ít lỗi             │
+   │    · có người fix khi nó lỗi                       │
    │    · lý do để tin năm sau nó vẫn còn               │
    │    · một cái tên người ta đã biết                  │
    └────────────────────────────────────────────────────┘
