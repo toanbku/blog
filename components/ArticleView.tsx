@@ -19,6 +19,7 @@ const T = {
     read: 'min read',
     all: '← all articles',
     curl: 'or try',
+    switch: 'Language',
     toc: { contents: 'contents', intro: 'intro', sections: 'sections' }
   },
   vi: {
@@ -26,9 +27,35 @@ const T = {
     read: 'phút đọc',
     all: '← tất cả bài viết',
     curl: 'hoặc thử',
+    switch: 'Ngôn ngữ',
     toc: { contents: 'mục lục', intro: 'mở đầu', sections: 'phần' }
   }
 } as const
+
+const NAME: Record<Lang, string> = { en: 'English', vi: 'Tiếng Việt' }
+
+// small hand-drawn flags, so they look the same on every OS (emoji flags don't on Windows)
+function Flag({ lang }: { lang: Lang }) {
+  if (lang === 'vi')
+    return (
+      <svg className='flag' viewBox='0 0 30 20' aria-hidden>
+        <rect width='30' height='20' fill='#da251d' />
+        <polygon
+          fill='#ffcd00'
+          points='15,4 16.76,9.57 22.6,9.53 17.85,12.93 19.7,18.47 15,15 10.3,18.47 12.15,12.93 7.4,9.53 13.24,9.57'
+        />
+      </svg>
+    )
+  return (
+    <svg className='flag' viewBox='0 0 30 20' aria-hidden>
+      <rect width='30' height='20' fill='#fff' />
+      {[0, 2, 4, 6, 8, 10, 12].map((i) => (
+        <rect key={i} y={(i * 20) / 13} width='30' height={20 / 13} fill='#b22234' />
+      ))}
+      <rect width='13' height={(20 / 13) * 7} fill='#3c3b6e' />
+    </svg>
+  )
+}
 
 export function articleMetadata(a: Article): Metadata {
   const url = articlePath(a.slug, a.lang)
@@ -78,22 +105,28 @@ export function ArticleView({ a }: { a: Article }) {
         <h1 className='page-title'>{a.title}</h1>
         <p className='dim meta'>
           Toan Ho · <time dateTime={a.date}>{date}</time> · {a.minutes} {t.read}
-          {a.langs.length > 1 && (
-            <span className='langs'>
-              {a.langs.map((l) =>
-                l === a.lang ? (
-                  <span key={l} className='on' aria-current='page'>
-                    {l}
-                  </span>
-                ) : (
-                  <Link key={l} href={articlePath(a.slug, l)} hrefLang={l}>
-                    {l}
-                  </Link>
-                )
-              )}
-            </span>
-          )}
         </p>
+        {a.langs.length > 1 && (
+          <nav className='langs' aria-label={t.switch}>
+            {a.langs.map((l) => {
+              const inner = (
+                <>
+                  <Flag lang={l} />
+                  <span>{NAME[l]}</span>
+                </>
+              )
+              return l === a.lang ? (
+                <span key={l} className='on' aria-current='page' lang={l}>
+                  {inner}
+                </span>
+              ) : (
+                <Link key={l} href={articlePath(a.slug, l)} hrefLang={l} lang={l}>
+                  {inner}
+                </Link>
+              )
+            })}
+          </nav>
+        )}
         <div className='toc-wrap'>
           <Toc items={toc(a.blocks)} labels={t.toc} />
         </div>
