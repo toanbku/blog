@@ -1,22 +1,30 @@
 ---
 title: The old way of selling software is done
 date: 2026-12-07
-summary: A paid app went free two months after launch. I don't think it's a one-off. I think it's where all of software pricing is heading.
+summary: When AI agents can clone almost any app in a few weeks, the license stops being what earns developers their money. The money is moving somewhere else.
 ---
 
-On December 6, VMPal went free.
+**A new virtual machine app made over $100,000, then two months later announced it was free for individuals. What's behind that change?**
 
-If you haven't heard of it: VMPal is a virtual machine app from the team behind TablePlus. You run macOS, Windows and Linux machines on your computer, and it has the pieces AI agents need, like sandboxes and MCP. It launched about two months earlier with the same model TablePlus has used for years: buy a license once, pay again if you want another year of updates.
+On December 6, VMPal officially went free.
 
-By the team's own account, it worked. They say revenue passed $100,000 in the first two months. And then they made it free anyway.
+VMPal is a virtual machine app from the team behind TablePlus, the database client a lot of Mac developers use. It runs macOS, Windows and Linux right on your machine, and it comes with the things AI agents need, like sandboxes and MCP. When it launched about two months earlier, VMPal used the same pricing model as TablePlus: sell a license.
 
-The post explaining why is honest. Their costs are around $30,000 a month, for servers, tools and developers. Individuals, students, teachers and non-profits now pay nothing, even for commercial work. Companies pay $6 per device per month for a plan called Fleet, which manages every machine and its VMs from the cloud. People who already bought a license get five years of Fleet for as many computers as their license covers. They say they are seriously thinking about open source. One line stuck with me:
+That model worked. According to the TablePlus team, revenue passed $100,000 in the first two months.
+
+But in the end, they decided to make it free.
+
+In their post explaining why, the team said their costs are about $30,000 a month, for servers, tools and developers. Individuals, students, teachers and non-profits now pay nothing, even for paid work. Companies pay $6 per device per month for a plan called Fleet, which manages every machine and its VMs from the cloud. People who already bought a license get five years of Fleet for as many devices as their license covers. The team also said they're seriously considering open source, and in the post they wrote:
 
 > "This is a long-term commitment, not a promotion."
 
-Their post doesn't mention it, but around the same time another app with a very similar pitch was growing: virtual machines on your Mac, built for people and their AI agents. I'll leave its name out. This post isn't about either team. What matters is what happened to its pricing: it opened an invite-only beta in late October, went open source in early December, and on December 6, the same day VMPal went free, it changed its free plan to cover work use too, while still selling paid plans. Its own notes on that change say it plainly: free VM apps for the Mac now include work.
+In other words, they see this as the long-term direction, not a short-term deal.
 
-Two teams landing on the same idea at the same time isn't strange anymore. Everyone reads the same news about agents, everyone has the same tools, and the time from idea to working app is now weeks. When an idea is good and building is cheap, nobody gets it to themselves for long. That's what this post is really about. VMPal is just the clearest example I've seen up close.
+## Not just VMPal
+
+Around the same time, another VM app for the Mac was doing almost the same thing: running VMs for both people and their AI agents. I'll leave its name out, because this post isn't about which one is better.
+
+What's interesting is how it charges. In late October it opened an invite-only beta. In early December its source code went public. And on December 6, the same day VMPal went free, it let people use its free plan at work, while keeping its paid plans.
 
 ```figure Two VM apps for AI agents, fall 2026. Public dates only.
  early Oct   VMPal launches
@@ -27,28 +35,26 @@ Two teams landing on the same idea at the same time isn't strange anymore. Every
      │
  early Dec   the other app goes open source
      │
- Dec 6       VMPal: free for people,
+   Dec 6     VMPal: free for individuals,
              paid for teams
 
-             the other app: free plan now
-             covers work use too
+             the other app: free plan
+             now covers work use too
 ```
 
-Look where both ended up. Same day, same shape: free for the person at the keyboard, and a paid tier for whoever wants more.
+Two teams, same day, same model: free for individual users, and a paid plan for teams and companies that need more.
 
-I read all of this in a group chat, and my first feeling was simple: things aren't like they used to be. Not for VMPal, not for anyone selling software. The traditional way of selling it just doesn't work the way it used to.
+Two teams having the same idea isn't new. It's just that with AI helping, going from idea to working app is much faster than before. Two teams can know nothing about each other and still ship nearly the same product days apart.
 
-This post is me trying to say why.
+I don't think this is just VMPal's story anymore. The way software is sold is changing, and anyone building a product should pay attention.
 
-One thing up front: I mostly buy and build tools for developers, so that's the world this post knows best. The more I thought about it, the more holes I found in my own argument: apps for people who don't code, companies that dodge licenses, agents that skip the screen, and whether trust still works when people ask an AI what to use. I dug into each one. They're near the end.
+## Back then, you bought software outright
 
-## How we used to sell software
+For decades, the formula barely changed.
 
-For most of my life, selling software meant selling copies.
+A team spent a year building a product, put it on a CD to sell, and later let people download it from a website. Every new major version (v2, v3...) meant paying again to upgrade. Photoshop, Office, Windows, most of the software I used growing up worked like this.
 
-You spent a year building something. You put it in a box, or later on a website, and you charged for it. When you had a big new version, you charged again for the upgrade. Photoshop, Office, Windows, most of the apps I grew up with: they all worked like this.
-
-Then, around 2013, the industry moved to subscriptions. In May 2013 [Adobe announced](https://www.macrumors.com/2013/05/06/adobe-announces-new-creative-cloud-apps-abandons-creative-suite) there would be no new Creative Suite, and new versions of Photoshop and the rest would only come through a Creative Cloud subscription. In 2015 JetBrains moved its IDEs to subscriptions too, and after a lot of anger from users it [added a "perpetual fallback" license](https://blog.jetbrains.com/blog/2015/09/18/final-update-on-the-jetbrains-toolbox-announcement/): pay for a full year, and you can keep using the version from when that year started, even if you stop paying. In 2016 Sketch [switched to a $99 license that includes one year of updates](https://www.sketch.com/blog/versioning-licensing-and-sketch-4-0/), the same shape TablePlus and VMPal started with.
+That changed around 2013, when the industry moved to subscriptions. In May 2013, [Adobe announced](https://www.macrumors.com/2013/05/06/adobe-announces-new-creative-cloud-apps-abandons-creative-suite) there would be no new Creative Suite, and new versions of Photoshop and the other apps would only come through a Creative Cloud subscription. In 2015 JetBrains moved its IDEs to subscriptions too. After strong pushback from developers, it [added a "perpetual fallback" license](https://blog.jetbrains.com/blog/2015/09/18/final-update-on-the-jetbrains-toolbox-announcement/): pay for a full year, and you can keep using the version from the start of that year forever, even if you stop paying. In 2016, Sketch [switched to a $99 license with one year of updates](https://www.sketch.com/blog/versioning-licensing-and-sketch-4-0/), the same model TablePlus and VMPal started with.
 
 ```figure Three ways of charging for the same app.
    1995 ─────────────── 2013 ─────────────── 2026 ──────>
@@ -64,19 +70,19 @@ Then, around 2013, the industry moved to subscriptions. In May 2013 [Adobe annou
       "a product"       "a service"        "a relationship"
 ```
 
-All of these models have one thing in common. They charge for **the code**. The code was hard to write, so the code was worth money. If you wanted the thing, you couldn't easily make it yourself, and you couldn't easily find someone who would give it to you for free.
+All of these models have one thing in common: they charge for **the code**. Code was hard to write, so code was worth money. If you wanted the product, you couldn't easily build it yourself, and you couldn't easily find someone to give it to you for free.
 
 That second part is what changed.
 
-## Building got cheap
+## AI made building apps dirt cheap
 
-Building software used to be the expensive part. A small, polished Mac app was a year of work for two or three good people. Even if someone liked your idea, cloning it meant spending the same year. By the time they shipped, you were already on version 2.
+Building software used to be the most expensive part. A small, polished Mac app took a lot of work from experienced developers. Even if someone liked your idea, cloning it meant spending the same amount of time. By the time they shipped, you already had a better version.
 
-That year was your moat. Not your patents, not your brand. Just the plain fact that doing the work takes time.
+That was the product's moat: not patents or brand, but the time it took to build.
 
-That time is shrinking fast, and this part isn't a feeling. There's data.
+That time is shrinking fast. METR has a concrete way to measure it.
 
-METR, a research group that tests AI models, measures how long a task an AI agent can finish on its own, counted in how long the same task takes a skilled human. In their [November 2026 update](https://metr.org/blog/2026-11-20-q4-2026-capability-update/), that length is doubling roughly every 3.6 months. The latest point on their chart is past a full workday.
+METR, a group that evaluates what AI models can do, measures how long a task an AI agent can finish on its own, counted in how long the same task takes a skilled human. In their [November 2026 update](https://metr.org/blog/2026-11-20-q4-2026-capability-update/), that length is doubling roughly every 3.6 months. The latest point on their chart is past a full workday.
 
 ```figure How long a task (in human time) AI agents can finish alone, half of the time. Each ━ is one doubling from 3 seconds (GPT-2, 2019). Data: METR. *METR says results above 16 hours aren't reliable on its current tasks.
  2023  GPT-4                   ━━━━━━         4 min
@@ -87,54 +93,54 @@ METR, a research group that tests AI models, measures how long a task an AI agen
  2026  Claude Mythos Preview   ━━━━━━━━━━━━━━ ~17 hours*
 ```
 
-And it's not only developers building now. Lovable, a tool that builds apps from a chat, [says its users start one million new projects a week](https://techcrunch.com/2026/06/09/lovable-says-it-has-hit-500m-in-annualized-revenue-with-1-million-new-projects-a-week/). In the first half of 2026, the App Store got [about 560,000 new apps](https://9to5mac.com/2026/07/20/report-app-store-added-nearly-as-many-new-apps-in-h1-2026-as-in-all-of-2025), double the year before, while downloads grew 2%, according to Sensor Tower.
+And it's not only developers building apps now. Lovable, a tool that builds apps from a chat, [says its users start one million new projects a week](https://techcrunch.com/2026/06/09/lovable-says-it-has-hit-500m-in-annualized-revenue-with-1-million-new-projects-a-week/). According to Sensor Tower, the App Store got [about 560,000 new apps](https://9to5mac.com/2026/07/20/report-app-store-added-nearly-as-many-new-apps-in-h1-2026-as-in-all-of-2025) in the first half of 2026, double the year before, while downloads grew only 2%.
 
-Put together, a solo developer with a couple of AI agents can now get a working version of most apps in weeks. Not a perfect version. But a working one, good enough to post on GitHub and Product Hunt, good enough for a lot of people to say "why would I pay for the other one?"
+With a few AI agents, a solo developer can now build a working version of many kinds of apps in a few weeks. The first version might not be perfect, but it's good enough to put on GitHub or Product Hunt, and to make people ask: "why would I pay for the other one?"
 
-When making something gets cheaper than what you charge for it, the price doesn't hold. Somebody will give it away, because giving it away is now cheap for them too. They want the stars, the followers, the portfolio piece, the job offer. Their reasons don't need to make sense to you. They only need to exist.
+When making something costs less than its price, someone will release it for free. They might want stars, followers, a portfolio piece, or a recruiter's attention. Whatever the reason, one free version is enough to put pressure on the price.
 
-So a $99 license isn't competing with another $99 license anymore. It's competing with free, and free arrives in weeks, not years.
+So a $99 license isn't competing with another $99 license anymore. It's competing with free, and free shows up in weeks, not years.
 
 ## Squeezed from three sides
 
-It isn't only free alternatives. When I look at the whole market, a paid app gets squeezed from three directions at once.
+The pressure isn't only from free apps. Looking at the whole market, a paid app is squeezed from three directions at once.
 
 ```figure The paid app in the middle, and what's pushing on it.
                      ┌─────────────────────┐
                      │  the platform adds  │
                      │  your feature for   │
                      │  free (Apple, MS,   │
-                     │  Google, Notion...) │
+                     │  Google...)         │
                      └──────────┬──────────┘
                                 v
    ┌───────────────┐    ┌───────────────┐    ┌───────────────┐
-   │ AI agents do  │    │               │    │ free and open │
-   │ the work, so  │───>│   YOUR PAID   │<───│ source apps   │
+   │ agents do the │    │               │    │ free and open │
+   │ work, so      │───>│   YOUR PAID   │<───│ source apps   │
    │ "per seat"    │    │      APP      │    │ show up in    │
    │ stops making  │    │               │    │ weeks         │
    │ sense         │    └───────────────┘    └───────────────┘
    └───────────────┘
 ```
 
-**From one side: free alternatives.** They're everywhere now. A good terminal, a good screenshot tool, a good menu bar app, a good note app: for nearly every paid one there is now a free one that's "basically the same". Users are not stupid. They notice.
+**On one side: free apps.** They're everywhere now. Terminals, screenshot tools, menu bar apps, note apps: for almost every paid app there's a free one that's "basically the same". Users aren't stupid. They notice.
 
-**From above: the platform.** Mac developers have a word for when Apple builds your app into macOS: being "sherlocked". It's an old problem, but it got faster. The big companies have the same AI tools everyone else has, plus all the users. If your app is one feature, it's one keynote away from being a checkbox in Settings.
+**From above: the platform.** Mac developers have a word for when Apple builds your app into macOS: getting "sherlocked". It's an old problem, but it happens much faster now. The big companies have the same AI tools as everyone else, plus a huge user base. If your app is one feature, it's one keynote away from being a checkbox in Settings.
 
-**From the other side: the agents.** A lot of software is sold per seat: one person, one license. But more and more of the work is done by agents, not people. If one person with five agents does the work of a team, do you charge for one seat or six? You can already see companies giving up on seats. Intercom charges for its AI support agent, Fin, per outcome, like a resolved conversation, not per seat. Only the humans on the team still need a seat. Charging for the person in the chair only works while there's a person in the chair.
+**On the other side: agents.** A lot of software charges per seat, meaning every user needs a license. But when one person can hand work to five agents, do you charge for one seat or six? Some companies are already trying something else. Intercom charges for Fin, its AI customer support agent, per outcome, like a conversation that gets resolved. Charging per person is starting to fit badly with how software is actually used.
 
-## Everyone is tired of subscriptions
+## People are tired of subscriptions
 
-The obvious answer to "people won't pay once" was "make them pay every month". That worked for a decade. It's working less now.
+When people wouldn't pay once, a lot of companies switched to charging every month. That worked for years, but now people have to think twice about every new one.
 
-Look at your own bank statement. A music app, a video app or three, cloud storage, a password manager, an AI chatbot, maybe two. Each one is "only" $5 or $10 or $20. Together they're real money, and every new app that asks for a subscription has to fight all the others for a spot on that list.
+Look at your own bank statement. A music app, a few video apps, cloud storage, a password manager, an AI chatbot, maybe two. Each is "only" $5, $10 or $20. Together they add up, and every new app that asks for a subscription has to fight all the others for a spot.
 
-The ones that survive have a clear reason to charge every month: they cost money every month. Servers, storage, AI models. Cursor learned that the hard way. In June 2025 it switched its $20 Pro plan from 500 requests a month to $20 of included usage, because newer models can burn far more tokens on a single request. Users were hit with charges they didn't expect, and in July the company apologized and offered refunds for the surprise charges. People will pay for what something costs to run. They just hate not knowing what they'll pay.
+The ones that survive have a clear reason to charge every month: they cost money every month. Servers, storage, AI models. Cursor learned this the hard way. In June 2025, it switched its $20 Pro plan from 500 requests a month to $20 of usage, because newer models can burn far more tokens on a single request. Users got charges they didn't expect, and in July the company apologized and refunded them. People will pay for what something costs to run. What they hate is not knowing what they'll pay.
 
-A local app that runs entirely on my laptop is a harder sell. It doesn't cost you anything when I open it, so why is it costing me something every month? People ask that out loud now.
+A local app that runs entirely on your laptop is a much harder sell. Opening it costs the developer nothing, so why should the user pay every month?
 
-## So where did the money go?
+## The money didn't vanish, it moved
 
-The value didn't disappear. It moved. Almost every pricing model that still works charges for something other than the code itself:
+The value is still there, but the money is collected somewhere else. The models that still work usually charge for what comes with the software, not just the code:
 
 ```figure Real pricing models that don't charge for the code.
  WHAT YOU PAY FOR     EXAMPLE
@@ -153,22 +159,22 @@ The value didn't disappear. It moved. Almost every pricing model that still work
  the team             no price tag (see next section)
 ```
 
-- **The running service.** Obsidian is a free app, and you pay for Sync and Publish, the parts that need their servers. The app is the door, the service is the room.
-- **The company, not the person.** Docker Desktop started charging in 2021, but only companies with 250 or more employees or $10M or more in revenue. Everyone else still uses it free. The research firm [Sacra estimates](https://sacra.com/research/docker-plg-pivot/) Docker's annual recurring revenue grew from about $11M in late 2020 to about $135M at the end of 2022, as it started charging businesses for Docker Desktop and Docker Hub. VMPal's Fleet is the same idea. A person might not pay for a VM app, but a company with 200 laptops will happily pay to manage them, with audit logs, security checks and recovery keys.
-- **The result.** Pay per thing done, not per person who logs in. This is where agents are pushing everything.
-- **The team.** This one doesn't show up on any pricing page, but I think it's the most important.
+- **The running service.** Obsidian is a free app, and you pay for Sync and Publish, the parts that need their servers. The app is just where people start. The money is in the service.
+- **The company, not the person.** Docker Desktop started charging in 2021, but only companies with 250 or more employees or $10M or more in revenue. Everyone else still uses it free. [Sacra estimates](https://sacra.com/research/docker-plg-pivot/) Docker's ARR grew from about $11M in late 2020 to about $135M at the end of 2022, as it started charging businesses for Docker Desktop and Docker Hub. VMPal's Fleet follows the same idea. A person might not pay for a VM app, but a company with 200 laptops will happily pay to manage them, with audit logs, security checks and recovery keys.
+- **The result.** Pay per thing done, not per person who logs in. Agents are pushing everything this way.
+- **The team.** This one isn't on any pricing page, but I think it's the most important.
 
-The clearest sign of this shift landed the same week VMPal went free, from the company that taught a lot of developers to subscribe in the first place. On November 30, 2026, JetBrains [announced that subscription prices go up](https://blog.jetbrains.com/blog/2026/11/30/jetbrains-subscription-prices-will-increase-on-february-1-2027/) on February 1, 2027, for its IDEs, .NET tools and the All Products Pack. Its reason, in its own words: "Our costs keep going up." Right after, it [announced a voluntary departure program](https://blog.jetbrains.com/blog/2026/12/01/jetbrains-at-26-our-priorities/) and a smaller team, saying AI is changing what customers need from them.
+The clearest sign came the same week VMPal went free, from the company that taught a whole generation of developers to subscribe. On November 30, 2026, JetBrains [announced that subscription prices go up](https://blog.jetbrains.com/blog/2026/11/30/jetbrains-subscription-prices-will-increase-on-february-1-2027/) on February 1, 2027, for its IDEs, .NET tools and the All Products Pack. Its reason, in its own words: "Our costs keep going up." Right after, it [announced a voluntary departure program](https://blog.jetbrains.com/blog/2026/12/01/jetbrains-at-26-our-priorities/) and a smaller team, saying AI is changing what customers need from them.
 
-Then look at what it's building next. [JetBrains Air](https://www.jetbrains.com/air/) works with other companies' agents, like Claude Agent and Codex. You can bring your own AI subscription or API keys, or buy JetBrains AI credits billed at public API rates. What JetBrains sells is everything around the agents: shared cloud environments where a team's agents run (Air Teams, still in early access), and for companies, one place to decide who can use which models and agents, set spending limits, and see what it all costs (Air Governance, with a free basic plan and a [$20 per seat per month Business plan](https://www.jetbrains.com/help/air/plans-and-pricing.html)). The company that sold the editor is now selling the room the agents work in.
+What JetBrains is building next is the interesting part. [JetBrains Air](https://www.jetbrains.com/air/) works with other companies' agents, like Claude Agent and Codex. You can bring your own AI subscription or API keys, or buy JetBrains AI credits billed at public API rates. What JetBrains sells is everything around the agents: shared cloud environments where a team's agents run (Air Teams, still in early access), and for companies, one place to decide who can use which models and agents, set spending limits, and track what it all costs (Air Governance, with a free basic plan and a [$20 per seat per month Business plan](https://www.jetbrains.com/help/air/plans-and-pricing.html)). The company that sold the editor now sells the environment the agents work in.
 
-## Why I'd still pick VMPal
+## Why I'd still pick VMPal, even with a free option
 
-When a free, open source option showed up, my honest reaction was: I'd still use VMPal. Not because it's better on some feature list. Because the TablePlus team has a reputation. They've shipped a database client for years, it's fast, it doesn't break, they answer emails. I trust them more.
+With a free, open source option out there, I'd still pick VMPal. Not because its feature list is longer, but because I trust the TablePlus team. They've built a database client for years; the app is fast and stable, and when you email them, someone answers.
 
-That's not a small thing. A virtual machine app touches everything on my computer. It holds whole operating systems, my files, the keys my agents use. When I pick one, I'm not picking code. I'm picking the people who will still be fixing it in three years, when macOS changes something and everything breaks the week before a deadline.
+That's not a small thing. A VM app touches everything on my machine: it holds whole operating systems, my files, even the keys my agents use. When I pick one, I'm not picking code. I'm picking the people who will still be fixing it in three years, when macOS changes something and everything breaks the week before a deadline.
 
-```figure Any new app can ship its features in weeks. Most of this can't be shipped.
+```figure Any new app can ship its features in weeks. Most of this can't be shipped fast.
    ┌────────────────────────────────────────────────────┐
    │  what a new app has on day one                     │
    │    + the features                                  │
@@ -176,74 +182,82 @@ That's not a small thing. A virtual machine app touches everything on my compute
    │    + a GitHub repo                                 │
    ├────────────────────────────────────────────────────┤
    │  what takes years                                  │
-   │    · a track record of not breaking                │
-   │    · people who answer when it does                │
+   │    · a track record of running stable              │
+   │    · people who fix it when it breaks              │
    │    · a reason to believe it'll exist next year     │
    │    · a name people already know                    │
    └────────────────────────────────────────────────────┘
 ```
 
-I should be honest about my bias here. I know this team. Most people don't know any team. They ask an AI. In a [March 2026 G2 survey](https://learn.g2.com/g2-2026-ai-search-insight-report) of software buyers, half said they now start their research with an AI chatbot more often than with Google.
+I also have an advantage most users don't: I know this team. A lot of people will ask an AI to pick an app instead. In a [March 2026 G2 survey](https://learn.g2.com/g2-2026-ai-search-insight-report) of software buyers, half said they now start their research with an AI chatbot more often than with Google.
 
-But the AI doesn't pick out of thin air. It reads what people wrote: reviews, docs, forum threads, news. [Ahrefs looked at 75,000 brands](https://ahrefs.com/blog/ai-overview-brand-correlation/) and found that how often a brand gets mentioned across the web lined up with showing up in Google's AI Overviews far better than links did. A [study of coding AIs](https://arxiv.org/abs/2503.17181) found they "prioritise familiarity and popularity over suitability." So reputation still matters. It just has a new reader. Years of not breaking things turn into the reviews and posts the AI reads before it answers. A weekend clone doesn't have those yet.
+But the AI doesn't pick at random. It reads what people wrote: reviews, docs, forum threads, news. [Ahrefs looked at 75,000 brands](https://ahrefs.com/blog/ai-overview-brand-correlation/) and found that how often a brand is mentioned across the web lines up with showing up in Google's AI Overviews far more than backlinks do. A [study of coding AIs](https://arxiv.org/abs/2503.17181) also found they "prioritise familiarity and popularity over suitability."
 
-AI made writing code cheap. It didn't make keeping a promise cheap. Showing up every week for years, fixing the boring bugs, keeping a product alive after the launch tweet: that's still slow and still expensive, and that's what people end up paying for, even when the download is free.
+Reputation still matters, but now AI helps judge it too. Years of running a stable product leave behind the reviews and posts an AI can rely on. A clone built over a weekend doesn't have that history yet.
 
-So when VMPal went free, I don't read it as them losing. I read it as a team that understood, very early, that their license was the weakest thing they owned, and their name was the strongest.
+AI made code cheaper, but looking after a product still takes work. Fixing bugs, answering users, keeping the app alive for years, long after the launch buzz is gone. People can pay for that work even when the app itself is a free download.
 
-## When the user is an agent
+So I don't see VMPal going free as a failure. Maybe the team realized their license would hold its value less well than the reputation they've built.
 
-There's another kind of user now. Some people say the screen doesn't matter anymore, because agents will use apps through MCP instead. MCP is a standard way for an AI to plug into an app, and it's big: by the time it moved to a neutral foundation under the Linux Foundation in December 2025, it was [used by ChatGPT, Gemini, Copilot, Claude and others](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation), with more than 10,000 published servers. Salesforce now sells a version of its platform for agents that, in its words, ["don't go to a browser or click through UIs"](https://www.salesforce.com/news/stories/salesforce-headless-360-announcement/), and it [charges $0.10 per agent action](https://www.salesforce.com/news/press-releases/2025/05/15/agentforce-flexible-pricing-news/).
+## When users aren't only people
 
-But I don't think the screen is dead. It's just not the only door anymore. Even MCP [added a way for apps to show a UI](https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/) inside the chat, because with text alone "every interaction requires another prompt." And people still want the last word: in an [Accenture survey of 25,590 people](https://www.accenture.com/us-en/insights/consulting/talk-my-ai-agent), only 9% would let an agent buy things on its own.
+There's a new kind of user now. Some people say UI doesn't matter anymore, because agents will use apps through MCP. MCP is a standard way for an AI to plug into an app, and it's big: by the time it moved to a neutral foundation under the Linux Foundation in December 2025, MCP was [used by ChatGPT, Gemini, Copilot, Claude and others](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation), with more than 10,000 published servers. Salesforce now sells a version of its platform for agents that, in its words, ["don't go to a browser or click through UIs"](https://www.salesforce.com/news/stories/salesforce-headless-360-announcement/), and it [charges $0.10 per agent action](https://www.salesforce.com/news/press-releases/2025/05/15/agentforce-flexible-pricing-news/).
 
-So build two doors: one for the agent doing the work, and one for the person checking it.
+But I don't think UI is dead. It's just not the only way to use an app anymore. Even MCP [added a way for apps to show a UI](https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/) inside the chat, because with text alone "every interaction requires another prompt." And people still want the last word: in an [Accenture survey of 25,590 people](https://www.accenture.com/us-en/insights/consulting/talk-my-ai-agent), only 9% would let an agent buy things on its own.
+
+The lesson: an app should have both, an API or MCP server for agents to do the work, and a UI for people to check it.
 
 ## Where I might be wrong
 
-I don't want to pretend this is all solved. Here's what still bugs me.
+I still have a few doubts.
 
-Free plus a team plan is a bet. VMPal says its costs are about $30,000 a month. That's a lot of $6 devices. If companies don't show up, someone has to pay, and the usual fallback is ads, data, or shutting down. To their credit, the VMPal post says plainly how they plan to pay for it, instead of leaving people to guess. Most free things never say.
+Free plus a team plan is a bet. VMPal says its costs are about $30,000 a month, which means a lot of devices paying $6. If not enough companies pay for Fleet, the money has to come from somewhere else, and the usual options are ads, selling user data, or shutting down. To their credit, the VMPal post says plainly how they plan to make money, instead of leaving users to guess. Most free apps never talk about it.
 
-It's also harder for the small guy. A team with a known name can go free and live off trust. A solo developer with a great new app and no name yet? The old license model was actually kind to them: make a good thing, sell copies, done. And if AI recommends what's already familiar, starting from zero just got harder. I'm not sure what replaces that for someone new.
+It's also harder for indie developers. A team with a known name can go free and live off trust. But what about an indie developer with a great new app and no name yet? The old license model was actually kind to them: make a good thing, sell licenses, done. And if AI keeps recommending names people already know, starting from zero just got harder. I don't know yet what replaces that for indie developers.
 
-### Apps for people who don't code
+### Apps for people who don't code: code still sells, just not for newcomers
 
-Most people can't vibe-code a budget app. But they don't have to: someone else already did. [RevenueCat counted](https://www.revenuecat.com/state-of-subscription-apps-2026/) about 2,000 new subscription apps a month in January 2022, and more than 14,700 by January 2026.
+Most people can't vibe-code a budget app. But they don't need to, because someone already did. [According to RevenueCat](https://www.revenuecat.com/state-of-subscription-apps-2026/), about 2,000 new subscription apps launched per month in January 2022. By January 2026, it was more than 14,700.
 
-Here's the twist. The new apps aren't getting the money. Apps launched in 2025 or later make 3% of subscription revenue. Apps from before 2020 still make 69%. And people are still paying: [Sensor Tower says](https://sensortower.com/press/press-release-boosted-by-gen-ai-services-consumers-spent-more-money-in-apps-than-games-for-first-time) they spent $167 billion inside apps in 2025, up 10%. So for these apps the code still sells, as long as it comes with a name people already know. The bigger threat isn't a clone. It's the chat box. In May 2025, Chegg, a homework help app, said its subscribers [fell 31%, to 3.2 million](https://www.thestar.com.my/tech/tech-news/2025/05/12/chegg-to-lay-off-22-of-workforce-as-ai-tools-shake-up-edtech-industry), as students moved to AI tools like ChatGPT.
+Here's the twist: the new apps barely make money. Apps launched in 2025 or later make 3% of subscription revenue, while apps from before 2020 still make 69%. And people are still paying: [according to Sensor Tower](https://sensortower.com/press/press-release-boosted-by-gen-ai-services-consumers-spent-more-money-in-apps-than-games-for-first-time), they spent $167 billion inside apps in 2025, up 10%. So in this market, code still sells, as long as it comes with a name people already know.
 
-### "Just price it at half the token cost"
+The bigger threat isn't a clone, it's the chat box. In May 2025, Chegg, a homework help app, said its subscribers [fell 31%, to 3.2 million](https://www.thestar.com.my/tech/tech-news/2025/05/12/chegg-to-lay-off-22-of-workforce-as-ai-tools-shake-up-edtech-industry), as students moved to AI tools like ChatGPT.
 
-Then it hit me: what if you priced an app at about half of what the AI tokens to clone it would cost? Developers could copy it anyway, so buying would just be the cheaper choice. I ran the numbers. Anthropic says Claude Code costs [about $13 per developer per active day](https://code.claude.com/docs/en/costs). One developer [published their bill](https://drewhoover.com/blog/building-a-website-with-claude-code-token-cost/) for eleven days of building a website: $986 at API rates. So the tokens for a clone might cost a few hundred dollars, maybe a couple of thousand.
+### Pricing at half the token cost: does it work?
 
-That's a fair ceiling for a simple tool sold to developers, and it keeps falling. But tokens are the cheap part. The weeks of someone's own time cost more, and the app still needs fixing for years after. The token bill is the most anyone should charge for the code, which is my point: charge for something else.
+Then it hit me: what if you priced an app at about half its token cost, meaning what someone else would pay in AI tokens to clone it? Developers could copy it anyway, so buying would just be the cheaper choice.
 
-### Companies that dodge the license
+I ran the numbers. Anthropic says Claude Code costs [about $13 per developer per active day](https://code.claude.com/docs/en/costs). One developer [published their bill](https://drewhoover.com/blog/building-a-website-with-claude-code-token-cost/) for 11 days of building a website: $986 at API rates. So the tokens to clone an app come to a few hundred dollars, maybe a couple of thousand.
 
-Two things nag at me here. Companies can switch to a free fork. And outside the US and Europe, licenses are often not enforced at all.
+For a simple tool sold to developers, that's a fair price, but token prices keep falling, so this number falls too. And the token cost is only a small part of what an app costs to make. Most of it is weeks of someone's time, plus years of fixes after launch. So the token cost is the most anyone should charge for the code alone. Which is my point: charge for something other than the code.
 
-Some companies do switch. After Terraform changed its license, Fidelity moved to the open source fork OpenTofu, across [over 2,000 applications](https://opentofu.org/blog/fidelity-investment-migration/). But the money didn't vanish. Elastic changed its license in early 2021. It made [$608.5 million that fiscal year](https://www.sec.gov/Archives/edgar/data/1707753/000170775321000018/estc_21q4erex991.htm) and [$1.483 billion](https://www.sec.gov/Archives/edgar/data/1707753/000170775325000015/a25q4erex991.htm) four years later.
+### Companies that dodge the license: who sues?
 
-Enforcement is changing too. In 2026 the US named Vietnam a ["Priority Foreign Country"](https://ustr.gov/about/policy-offices/press-office/press-releases/2026/april/ustr-releases-2026-special-301-report-intellectual-property-protection-and-enforcement) for intellectual property, and Vietnam [opened its first criminal case](https://www.thestar.com.my/aseanplus/aseanplus-news/2026/06/11/vietnam-launches-first-criminal-case-over-pirated-windows-office-software) over pirated Windows and Office. Still, a small app maker won't sue anyone. So the fix isn't a stronger license. It's selling something that can't be cracked. A license key can be copied. A cloud dashboard can't.
+Two things bother me here. First, companies can switch to a free fork. Second, outside the US and Europe, licenses often aren't enforced at all.
 
-## What I'd do if I were selling software now
+Some companies do switch. After Terraform changed its license, Fidelity moved to the open source fork OpenTofu across [over 2,000 applications](https://opentofu.org/blog/fidelity-investment-migration/). But changing the license doesn't necessarily cost a company its revenue. For example, Elastic changed its license in early 2021 and made [$608.5 million that fiscal year](https://www.sec.gov/Archives/edgar/data/1707753/000170775321000018/estc_21q4erex991.htm). Four years later it made [$1.483 billion](https://www.sec.gov/Archives/edgar/data/1707753/000170775325000015/a25q4erex991.htm).
 
-I make things too, so I've been thinking about what this means in practice. This is where I've landed for now:
+Enforcement is changing too. In 2026 the US named Vietnam a ["Priority Foreign Country"](https://ustr.gov/about/policy-offices/press-office/press-releases/2026/april/ustr-releases-2026-special-301-report-intellectual-property-protection-and-enforcement) for intellectual property, and Vietnam [opened its first criminal case](https://www.thestar.com.my/aseanplus/aseanplus-news/2026/06/11/vietnam-launches-first-criminal-case-over-pirated-windows-office-software) over pirated Windows and Office. Still, a small app maker isn't going to sue anyone. So the answer isn't a stricter license. It's selling something that can't be cracked. A license key can be copied. A cloud dashboard can't.
 
-1. **Assume you'll be copied in weeks.** Not years. Plan the business for the day after the clone shows up, not for the world where it doesn't.
-2. **Give away what spreads.** The part a single person uses, on their own machine, for their own work, should probably be free. That's your marketing now. Every free user is a person who might bring it to work.
-3. **Charge for what's expensive to copy.** Running servers, syncing data, managing a fleet, compliance, support with real humans. Things that cost you money every month are things you can charge for every month without feeling like a scam.
+## If I were selling software now, I'd do these 7 things
+
+I build products too, so I keep thinking about what this means in practice. For now, here's what I've taken away:
+
+1. **Assume you'll be copied in weeks.** Not years. Plan the business for the day after the clone shows up, not for a world where it doesn't.
+2. **Give away what spreads.** The part one person uses, on their own machine, for their own work, should probably be free. That's your marketing now. Every free user is someone who might bring it to work.
+3. **Charge for what's hard to copy.** Running servers, syncing data, managing a fleet of machines, compliance, support from real people. If something costs you money every month, you can charge for it every month without feeling like a scam.
 4. **Charge companies for a service, not a license.** People are tired of subscriptions. Companies are used to paying for tools, and they pay for control: admin panels, audit logs, SSO, invoices. Make it something that runs on your side. A license key can be cracked. A cloud dashboard can't.
-5. **Build a name, for people and for their AI.** Ship in public, answer every email, don't break things, write good docs. Reputation is the one moat a weekend clone can't fork, and it's what the AI reads before it recommends you.
-6. **Build two doors.** One for the agent, like an API or an MCP server, and one for the person checking its work.
-7. **Move fast anyway.** Speed doesn't protect you forever, but being first and being good still buys you a few months. Use them to build the things above.
+5. **Build a name, for people and for their AI.** Build in public, answer every email, don't break things, write good docs. Reputation is the one moat a weekend clone can't fork, and it's what the AI reads before it recommends you.
+6. **Build both an API and a UI.** An API or MCP server for agents to do the work, and a UI for people to check what the agents did.
+7. **Move fast anyway.** Speed doesn't protect you forever, but if you launch first and do it well, you can still stay a few months ahead before a clone shows up. Use those months to build the things above.
 
-Zoom out, and maybe software is just going the way of music. Songs used to be things you bought. Now a stream is worth almost nothing, and artists make their money on tours, merch, and fans who care about them as people. Code becomes the song. The team becomes the band. You pay for the band.
+## Wrapping up
 
-I'm not sure that's bad. It might even be more honest. For a long time we pretended software was a thing you could own, like a book. It never really was. It was always a group of people, behind a website, promising to keep something working.
+Zoom out, and maybe software is going the way of music. Songs used to be things you bought. Now a stream is worth almost nothing, and artists make their money from tours, merch, and fans who care about them as people. Code becomes the song. The team becomes the band. And you pay for the band.
 
-The license just made it easy to forget that. Now it's gone, and the people are all that's left to pay for.
+I don't think that's bad. Maybe that's what software really was all along. We used to think buying software meant owning it, like buying a book. But it was never really like that. Behind every piece of software there was always a group of people, promising to keep it running.
+
+The license just made it easy to forget that. Now the license is gone, and the people are all that's left to pay for.
 
 ---
 
