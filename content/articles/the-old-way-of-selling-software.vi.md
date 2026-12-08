@@ -140,7 +140,7 @@ Thử mở sao kê ngân hàng của bạn ra. Một app nghe nhạc, vài app x
 
 Những cái trụ lại đều có lý do rõ ràng để thu tiền hàng tháng: chúng tốn tiền hàng tháng. Server, storage, model AI. Cursor đã học bài này theo cách đau đớn. Tháng 6/2025, hãng đổi gói Pro 20 USD từ 500 request mỗi tháng sang 20 USD usage, vì model mới có thể đốt nhiều token hơn hẳn trong một request. User bị charge những khoản không lường trước, và tới tháng 7 công ty phải xin lỗi, refund các khoản phát sinh đó. Người ta sẵn sàng trả cho chi phí vận hành. Cái họ ghét là không biết trước mình sẽ trả bao nhiêu.
 
-Một app local chạy hoàn toàn trên laptop thì khó bán hơn nhiều. Mở nó lên đâu có làm dev tốn đồng nào, vậy tại sao user phải trả tiền mỗi tháng? Câu hỏi đó giờ được đặt ra công khai.
+Một app local chạy hoàn toàn trên laptop thì khó bán hơn nhiều. Mở nó lên đâu có làm dev tốn đồng nào, vậy tại sao user phải trả tiền mỗi tháng?
 
 ## Tiền không mất đi, nó chỉ chuyển chỗ
 
