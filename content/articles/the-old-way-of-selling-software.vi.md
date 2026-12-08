@@ -40,11 +40,11 @@ Cũng thời gian đó, có một app máy ảo khác trên Mac làm gần như 
              dùng cho công việc luôn
 ```
 
-Hai team, cùng một ngày, cùng một mô hình: free cho user cá nhân, và gói trả phí cho team hay công ty cần nhiều hơn.
+Vậy là cùng một ngày, cả hai app chọn cách gần giống nhau: cho dùng free, ai cần nhiều hơn thì trả tiền.
 
-Hai team cùng nghĩ ra một ý tưởng thì cũng chẳng có gì mới. Chỉ là giờ có AI phụ một tay, nên từ lúc nảy ra ý tưởng đến khi làm thành app nhanh hơn trước nhiều. Có khi hai team chẳng biết gì về nhau, mà sản phẩm gần giống nhau đã ra mắt sát ngày.
+Hai team nghĩ ra cùng một ý thì không lạ. Cái khác là giờ có AI, từ lúc có ý tưởng tới lúc ra được app nhanh hơn trước nhiều. Hai team có thể chẳng biết gì về nhau mà vẫn ra mắt hai app gần giống nhau, chỉ cách nhau vài tuần.
 
-Mình nghĩ đây không còn là chuyện riêng của VMPal. Cách bán phần mềm đang đổi, và ai làm sản phẩm cũng nên để ý.
+Nên mình nghĩ đây không phải chuyện riêng của VMPal. App nào đang sống nhờ bán license cũng sẽ gặp chuyện này, sớm hay muộn thôi.
 
 ## Hồi xưa, mua phần mềm là mua đứt
 

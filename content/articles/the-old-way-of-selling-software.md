@@ -40,11 +40,11 @@ Around the same time, another VM app for the Mac was doing almost the same thing
              now covers work use too
 ```
 
-Two teams, same day, same model: free for individual users, and a paid plan for teams and companies that need more.
+So on the same day, both apps landed on almost the same approach: free to use, and pay if you need more.
 
-Two teams having the same idea isn't new. It's just that with AI helping, going from idea to working app is much faster than before. Two teams can know nothing about each other and still ship nearly the same product days apart.
+Two teams having the same idea isn't strange. What's different is that with AI, going from idea to a working app is much faster than before. Two teams can know nothing about each other and still ship nearly the same app a few weeks apart.
 
-I don't think this is just VMPal's story anymore. The way software is sold is changing, and anyone building a product should pay attention.
+So I don't think this is just VMPal's story. Any app that lives off selling licenses will run into this, sooner or later.
 
 ## Back then, you bought software outright
 
