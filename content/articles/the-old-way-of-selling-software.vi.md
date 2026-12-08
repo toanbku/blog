@@ -251,6 +251,8 @@ Mình cũng làm sản phẩm, nên hay nghĩ xem chuyện này nghĩa là gì n
 6. **Làm cả API lẫn UI.** API hay MCP server để agent làm việc, và UI để con người kiểm tra lại việc agent làm.
 7. **Vẫn phải nhanh.** Tốc độ không bảo vệ bạn mãi, nhưng ra mắt trước và làm tốt thì bạn vẫn dẫn trước được vài tháng, trước khi bản clone xuất hiện. Dùng mấy tháng đó để xây những thứ ở trên.
 
+## Kết luận
+
 Nhìn rộng ra, có lẽ phần mềm đang đi theo con đường của âm nhạc. Bài hát từng là thứ để mua. Giờ một lượt stream gần như không đáng gì, và nghệ sĩ kiếm tiền từ tour, merch, từ những fan quý họ như một con người. Code trở thành bài hát. Team trở thành ban nhạc. Và bạn trả tiền cho ban nhạc.
 
 Mình không nghĩ vậy là xấu. Có khi đó mới đúng là bản chất của phần mềm. Lâu nay tụi mình cứ nghĩ mua phần mềm là sở hữu luôn, như mua một cuốn sách. Nhưng thật ra chưa bao giờ như vậy. Đằng sau mỗi phần mềm luôn là một nhóm người, hứa sẽ giữ cho nó còn chạy.
