@@ -42,7 +42,7 @@ Cũng thời gian đó, có một app máy ảo khác trên Mac làm gần như 
 
 Vậy là cùng một ngày, cả hai app chọn cách gần giống nhau: cho dùng free, ai cần nhiều hơn thì trả tiền.
 
-Hai team nghĩ ra cùng một ý thì không lạ. Cái khác là giờ có AI, từ lúc có ý tưởng tới lúc ra được app nhanh hơn trước nhiều. Hai team có thể chẳng biết gì về nhau mà vẫn ra mắt hai app gần giống nhau, chỉ cách nhau vài tuần.
+Hai team trùng ý tưởng thì không lạ. Cái khác là giờ có AI, từ lúc có ý tưởng tới lúc ra được app nhanh hơn trước nhiều. Hai team có thể chẳng biết gì về nhau mà vẫn ra mắt hai app gần giống nhau, chỉ cách nhau vài tuần.
 
 Nên mình nghĩ đây không phải chuyện riêng của VMPal. App nào đang sống nhờ bán license cũng sẽ gặp chuyện này, sớm hay muộn thôi.
 
