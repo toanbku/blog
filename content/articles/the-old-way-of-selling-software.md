@@ -22,9 +22,7 @@ In other words, they see this as the long-term direction, not a short-term deal.
 
 ## Not just VMPal
 
-Around the same time, another VM app for the Mac was doing almost the same thing: running VMs for both people and their AI agents.
-
-What's interesting is how it charges. In late October it opened an invite-only beta. In early December its source code went public. And on December 6, the same day VMPal went free, it let people use its free plan at work, while keeping its paid plans.
+Around the same time, another VM app for the Mac was doing almost the same thing: running VMs for both people and their AI agents. It opened an invite-only beta in late October, then went open source in early December. On December 6, the same day VMPal went free, it also let people use its free plan at work, while keeping its paid plans.
 
 ```figure Two VM apps for AI agents, fall 2026. Public dates only.
  early Oct   VMPal launches
