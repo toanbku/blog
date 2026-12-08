@@ -249,7 +249,7 @@ Mình cũng làm sản phẩm, nên hay nghĩ xem chuyện này nghĩa là gì n
 4. **Thu tiền doanh nghiệp cho service, không phải license.** User đã ngán subscription. Doanh nghiệp thì quen trả tiền cho tool, và họ trả để được kiểm soát: admin panel, audit log, SSO, hoá đơn. Hãy biến nó thành thứ chạy ở phía bạn. License key thì crack được. Cloud dashboard thì không.
 5. **Xây tên tuổi, cho cả người lẫn AI của họ.** Build in public, trả lời mọi email, đừng làm hỏng gì, viết docs cho tử tế. Uy tín là moat duy nhất mà bản clone cuối tuần không fork được, và cũng là thứ AI đọc trước khi gợi ý bạn.
 6. **Làm cả API lẫn UI.** API hay MCP server để agent làm việc, và UI để con người kiểm tra lại việc agent làm.
-7. **Vẫn phải nhanh.** Tốc độ không bảo vệ bạn mãi, nhưng đi trước và làm tốt vẫn mua được vài tháng. Dùng mấy tháng đó để xây những thứ ở trên.
+7. **Vẫn phải nhanh.** Tốc độ không bảo vệ bạn mãi, nhưng ra mắt trước và làm tốt thì bạn vẫn dẫn trước được vài tháng, trước khi bản clone xuất hiện. Dùng mấy tháng đó để xây những thứ ở trên.
 
 Nhìn rộng ra, có lẽ phần mềm đang đi theo con đường của âm nhạc. Bài hát từng là thứ để mua. Giờ một lượt stream gần như không đáng gì, và nghệ sĩ kiếm tiền từ tour, merch, từ những fan quý họ như một con người. Code trở thành bài hát. Team trở thành ban nhạc. Và bạn trả tiền cho ban nhạc.
 
