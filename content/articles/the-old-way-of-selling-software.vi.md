@@ -22,7 +22,7 @@ Nói cách khác, họ xem đây là hướng đi lâu dài, không phải khuy�
 
 ## Không chỉ một mình VMPal
 
-Đáng chú ý, cùng thời điểm đó có một app khác với lời chào hàng gần như y hệt đang lên: chạy máy ảo trên Mac, làm cho cả người dùng lẫn AI agent của họ. Mình không nêu tên app này, vì bài viết không nhắm vào team nào.
+Cũng trong thời gian đó, có một app máy ảo khác trên Mac làm gần như y chang: chạy VM cho cả người dùng lẫn AI agent. Mình xin không nêu tên, vì bài này không phải để so ai hơn ai.
 
 Điều đáng chú ý là cách app này thu tiền. Cuối tháng 10, app mở beta theo dạng invite-only. Đầu tháng 12, mã nguồn được công khai. Đến ngày 6/12, cũng là ngày VMPal chuyển sang miễn phí, app cho phép dùng gói free trong công ty nhưng vẫn giữ các gói trả phí.
 
