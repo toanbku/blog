@@ -253,11 +253,11 @@ I build products too, so I keep thinking about what this means in practice. For 
 
 ## Wrapping up
 
-Zoom out, and maybe software is going the way of music. Songs used to be things you bought. Now a stream is worth almost nothing, and artists make their money from tours, merch, and fans who care about them as people. Code becomes the song. The team becomes the band. And you pay for the band.
+Overall, I think software is going the way of music. People used to buy albums and single songs. Now everyone listens on Spotify, a stream pays almost nothing, and artists live off tours and merch. Fans pay because they like the people making the music, not for each song.
 
-I don't think that's bad. Maybe that's what software really was all along. We used to think buying software meant owning it, like buying a book. But it was never really like that. Behind every piece of software there was always a group of people, promising to keep it running.
+Software is probably heading the same way. Anyone can clone the code, so what people pay for is the team behind it: someone who fixes bugs, ships updates, and answers when the app breaks.
 
-The license just made it easy to forget that. Now the license is gone, and the people are all that's left to pay for.
+Honestly, buying software was never really buying it outright. Every app needs someone maintaining it to keep running. Back when we sold licenses, few people noticed. Now that code is cheap, it's easy to see.
 
 ---
 

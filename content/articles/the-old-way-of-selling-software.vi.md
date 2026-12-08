@@ -253,11 +253,11 @@ Mình cũng làm sản phẩm, nên hay nghĩ xem chuyện này nghĩa là gì n
 
 ## Kết luận
 
-Nhìn rộng ra, có lẽ phần mềm đang đi theo con đường của âm nhạc. Bài hát từng là thứ để mua. Giờ một lượt stream gần như không đáng gì, và nghệ sĩ kiếm tiền từ tour, merch, từ những fan quý họ như một con người. Code trở thành bài hát. Team trở thành ban nhạc. Và bạn trả tiền cho ban nhạc.
+Nhìn chung, mình thấy phần mềm đang đi giống âm nhạc. Hồi trước người ta mua đĩa, mua từng bài. Giờ ai cũng nghe qua Spotify, một lượt stream chẳng được bao nhiêu tiền, nên nghệ sĩ sống bằng tour với merch. Fan trả tiền vì thích người làm nhạc, chứ không phải vì từng bài hát.
 
-Mình không nghĩ vậy là xấu. Có khi đó mới đúng là bản chất của phần mềm. Lâu nay tụi mình cứ nghĩ mua phần mềm là sở hữu luôn, như mua một cuốn sách. Nhưng thật ra chưa bao giờ như vậy. Đằng sau mỗi phần mềm luôn là một nhóm người, hứa sẽ giữ cho nó còn chạy.
+Phần mềm chắc cũng vậy. Code thì ai cũng clone được, nên thứ người ta trả tiền là team đứng sau: có người fix bug, ra bản update, trả lời khi app lỗi.
 
-License chỉ khiến tụi mình dễ quên điều đó. Giờ license không còn, thứ còn lại để trả tiền chỉ là con người.
+Thật ra từ trước tới giờ, mua phần mềm cũng chưa bao giờ là mua đứt. App nào cũng cần có người bảo trì thì mới chạy tiếp được. Hồi còn bán license thì ít ai để ý chuyện này. Giờ code rẻ rồi nên mới thấy rõ.
 
 ---
 
