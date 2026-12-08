@@ -199,7 +199,7 @@ AI làm code rẻ hơn, nhưng chăm sóc một sản phẩm thì vẫn tốn c�
 
 Vì thế, mình không xem việc VMPal chuyển sang free là thất bại. Có lẽ team nhận ra license khó giữ giá trị hơn uy tín mà họ đã gây dựng.
 
-## Khi user không còn là con người
+## Khi user không chỉ là con người
 
 Giờ xuất hiện thêm một kiểu user mới. Có ý kiến cho rằng UI hết quan trọng, vì agent sẽ dùng app qua MCP. MCP là chuẩn để AI kết nối vào app, và quy mô của nó không nhỏ: tới thời điểm được chuyển về một foundation trung lập dưới Linux Foundation vào tháng 12/2025, MCP đã [được ChatGPT, Gemini, Copilot, Claude và nhiều bên khác áp dụng](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation), với hơn 10.000 server được public. Salesforce giờ bán hẳn một phiên bản platform dành cho agent, thứ mà theo lời hãng ["don't go to a browser or click through UIs"](https://www.salesforce.com/news/stories/salesforce-headless-360-announcement/), và [tính phí 0,1 USD cho mỗi action của agent](https://www.salesforce.com/news/press-releases/2025/05/15/agentforce-flexible-pricing-news/).
 
