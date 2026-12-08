@@ -50,7 +50,7 @@ Mình đọc chuyện này trong một group chat. Điều đầu tiên mình ng
 
 Mình muốn thử tìm hiểu vì sao.
 
-Mình chủ yếu mua và làm tool cho dev, nên phần lớn góc nhìn ở đây cũng từ mảng đó. Nhưng càng nghĩ, mình càng thấy còn nhiều câu hỏi khó: người không biết code thì sao, công ty có thể né license không, agent có cần giao diện không, và uy tín còn quan trọng không nếu người ta hỏi AI nên dùng gì? Mình sẽ quay lại những chuyện này ở gần cuối bài.
+Mình chủ yếu mua và làm tool cho dev, nên phần lớn góc nhìn ở đây cũng từ mảng đó. Nhưng càng nghĩ, mình càng thấy còn nhiều câu hỏi khó: người không biết code thì sao, công ty có thể né license không, agent có cần giao diện không, và uy tín còn quan trọng không nếu người ta hỏi AI nên dùng gì? Mình sẽ trả lời từng câu ở nửa sau của bài.
 
 ## Hồi xưa, bán phần mềm là bán bản copy
 
