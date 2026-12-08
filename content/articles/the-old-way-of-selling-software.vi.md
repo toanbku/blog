@@ -42,7 +42,7 @@ Nói cách khác, họ xem đây là hướng đi lâu dài, không phải khuy�
              dùng cho công việc luôn
 ```
 
-Hai team, cùng một ngày, cùng một mô hình: free cho người ngồi trước bàn phím, và một gói trả phí cho ai cần nhiều hơn.
+Hai team, cùng một ngày, cùng một mô hình: free cho user cá nhân, và gói trả phí cho team hay công ty cần nhiều hơn.
 
 Hai team cùng nghĩ ra một ý tưởng thì cũng chẳng có gì mới. Chỉ là giờ có AI phụ một tay, nên từ lúc nảy ra ý tưởng đến khi làm thành app nhanh hơn trước nhiều. Có khi hai team chẳng biết gì về nhau, mà sản phẩm gần giống nhau đã ra mắt sát ngày.
 
