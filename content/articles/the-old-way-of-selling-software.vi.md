@@ -1,5 +1,5 @@
 ---
-title: Ra mắt 2 tháng thu hơn 100.000 USD, app này vẫn bất ngờ cho dùng free. Thời bán phần mềm kiểu cũ đã hết
+title: Cách bán phần mềm kiểu cũ đã lỗi thời
 date: 2026-12-07
 summary: Khi AI agent có thể clone gần như mọi app trong vài tuần, license không còn là thứ giữ tiền cho dev. Tiền đang chạy sang chỗ khác.
 ---

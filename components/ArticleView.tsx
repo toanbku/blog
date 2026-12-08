@@ -32,8 +32,6 @@ const T = {
   }
 } as const
 
-const NAME: Record<Lang, string> = { en: 'English', vi: 'Tiếng Việt' }
-
 // small hand-drawn flags, so they look the same on every OS (emoji flags don't on Windows)
 function Flag({ lang }: { lang: Lang }) {
   if (lang === 'vi')
@@ -105,28 +103,28 @@ export function ArticleView({ a }: { a: Article }) {
         <h1 className='page-title'>{a.title}</h1>
         <p className='dim meta'>
           Toan Ho · <time dateTime={a.date}>{date}</time> · {a.minutes} {t.read}
+          {a.langs.length > 1 && (
+            <span className='langs' role='group' aria-label={t.switch}>
+              {a.langs.map((l) => {
+                const inner = (
+                  <>
+                    <Flag lang={l} />
+                    <span>{l.toUpperCase()}</span>
+                  </>
+                )
+                return l === a.lang ? (
+                  <span key={l} className='on' aria-current='page' lang={l}>
+                    {inner}
+                  </span>
+                ) : (
+                  <Link key={l} href={articlePath(a.slug, l)} hrefLang={l} lang={l}>
+                    {inner}
+                  </Link>
+                )
+              })}
+            </span>
+          )}
         </p>
-        {a.langs.length > 1 && (
-          <nav className='langs' aria-label={t.switch}>
-            {a.langs.map((l) => {
-              const inner = (
-                <>
-                  <Flag lang={l} />
-                  <span>{NAME[l]}</span>
-                </>
-              )
-              return l === a.lang ? (
-                <span key={l} className='on' aria-current='page' lang={l}>
-                  {inner}
-                </span>
-              ) : (
-                <Link key={l} href={articlePath(a.slug, l)} hrefLang={l} lang={l}>
-                  {inner}
-                </Link>
-              )
-            })}
-          </nav>
-        )}
         <div className='toc-wrap'>
           <Toc items={toc(a.blocks)} labels={t.toc} />
         </div>
