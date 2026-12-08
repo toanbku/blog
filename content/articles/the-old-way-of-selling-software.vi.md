@@ -35,7 +35,7 @@ Cũng trong thời gian đó, có một app máy ảo khác trên Mac làm gần
      │
  đầu T12     app kia open source
      │
- 6/12        VMPal: free cho cá nhân,
+   6/12      VMPal: free cho cá nhân,
              trả phí cho team
 
              app kia: gói free
