@@ -10,7 +10,7 @@ Ngày 6/12, VMPal chính thức chuyển sang miễn phí.
 
 VMPal là app chạy máy ảo của team đứng sau TablePlus, app database client mà khá nhiều dev Mac đang xài. App cho chạy macOS, Windows, Linux ngay trên máy, và có sẵn mấy thứ AI agent cần như sandbox và MCP. Lúc ra mắt khoảng hai tháng trước, VMPal có pricing model tương tự TablePlus: bán license.
 
-Công thức này chạy tốt. Theo team TablePlus, doanh thu vượt 100.000 USD chỉ trong hai tháng đầu.
+Bán kiểu đó vẫn ra tiền: theo team TablePlus, chỉ hai tháng đầu VMPal đã thu hơn 100.000 USD.
 
 Nhưng sau cùng thì họ lại quyết định cho free.
 

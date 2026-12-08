@@ -10,7 +10,7 @@ On December 6, VMPal officially went free.
 
 VMPal is a virtual machine app from the team behind TablePlus, the database client a lot of Mac developers use. It runs macOS, Windows and Linux right on your machine, and it comes with the things AI agents need, like sandboxes and MCP. When it launched about two months earlier, VMPal used the same pricing model as TablePlus: sell a license.
 
-That model worked. According to the TablePlus team, revenue passed $100,000 in the first two months.
+And it sold: according to the TablePlus team, VMPal made over $100,000 in its first two months.
 
 But in the end, they decided to make it free.
 
