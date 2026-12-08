@@ -213,7 +213,7 @@ Mình vẫn còn vài băn khoăn.
 
 Free kèm gói team là một canh bạc. VMPal cho biết chi phí khoảng 30.000 USD mỗi tháng, tức là cần rất nhiều máy trả 6 USD. Nếu không đủ công ty chịu trả tiền cho gói Fleet, tiền phải đến từ chỗ khác, và mấy cách quen thuộc là chạy quảng cáo, bán data của user, hoặc đóng cửa. Điểm cộng là bài viết của VMPal nói rõ họ định kiếm tiền từ đâu, chứ không để user tự đoán. Phần lớn app free không bao giờ nói chuyện này.
 
-Người nhỏ cũng khó hơn. Team có tên tuổi có thể cho free rồi sống nhờ lòng tin. Còn một dev solo có app mới rất hay nhưng chưa ai biết tên thì sao? Mô hình license cũ thực ra khá tử tế với họ: làm ra thứ tốt, bán license, xong. Và nếu AI chỉ toàn gợi ý những cái tên quen thuộc, đi lên từ con số 0 giờ còn khó hơn. Mình chưa biết điều gì sẽ thay thế chỗ đó cho người mới.
+Indie dev cũng khó hơn. Team có tên tuổi có thể cho free rồi sống nhờ lòng tin. Còn một indie dev có app mới rất hay nhưng chưa ai biết tên thì sao? Mô hình license cũ thực ra khá tử tế với họ: làm ra thứ tốt, bán license, xong. Và nếu AI chỉ toàn gợi ý những cái tên quen thuộc, đi lên từ con số 0 giờ còn khó hơn. Mình chưa biết điều gì sẽ thay thế chỗ đó cho indie dev.
 
 ### App cho người không biết code: code vẫn bán được, nhưng không phải cho người mới
 
