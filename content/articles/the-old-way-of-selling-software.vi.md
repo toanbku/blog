@@ -46,11 +46,7 @@ Hai team, cùng một ngày, cùng một mô hình: free cho user cá nhân, và
 
 Hai team cùng nghĩ ra một ý tưởng thì cũng chẳng có gì mới. Chỉ là giờ có AI phụ một tay, nên từ lúc nảy ra ý tưởng đến khi làm thành app nhanh hơn trước nhiều. Có khi hai team chẳng biết gì về nhau, mà sản phẩm gần giống nhau đã ra mắt sát ngày.
 
-Mình đọc chuyện này trong một group chat. Điều đầu tiên mình nghĩ là: cách bán phần mềm đã khác, không chỉ với VMPal mà với bất kỳ ai đang làm sản phẩm.
-
-Mình muốn thử tìm hiểu vì sao.
-
-Mình chủ yếu mua và làm tool cho dev, nên phần lớn góc nhìn ở đây cũng từ mảng đó. Nhưng càng nghĩ, mình càng thấy còn nhiều câu hỏi khó: người không biết code thì sao, công ty có thể né license không, agent có cần giao diện không, và uy tín còn quan trọng không nếu người ta hỏi AI nên dùng gì? Mình sẽ trả lời từng câu ở nửa sau của bài.
+Mình đọc được chuyện này trong một group chat, và nghĩ ngay: cách bán phần mềm đổi thật rồi, không riêng gì VMPal mà ai đang làm sản phẩm cũng phải nghĩ lại. Bài này là mình thử gỡ xem vì sao. Vì mình chủ yếu mua và làm tool cho dev nên sẽ nhìn từ góc đó, nhưng càng viết thì càng vấp thêm mấy câu hỏi khó: người không biết code thì sao, công ty né license được không, agent có cần UI không, và uy tín còn quan trọng không khi ai cũng hỏi AI nên dùng gì. Mấy câu này mình trả lời ở nửa sau của bài.
 
 ## Hồi xưa, bán phần mềm là bán bản copy
 
