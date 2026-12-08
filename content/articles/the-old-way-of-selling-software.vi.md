@@ -163,14 +163,14 @@ Giá trị vẫn ở đó, nhưng tiền được thu ở chỗ khác. Những m
  team                 không có giá (xem phần sau)
 ```
 
-- **Service đang chạy.** Obsidian là app free, bạn trả tiền cho Sync và Publish, những phần cần server của họ. App là cánh cửa, service mới là căn phòng.
+- **Service đang chạy.** Obsidian là app free, bạn trả tiền cho Sync và Publish, những phần cần server của họ. App chỉ là chỗ để user bắt đầu, tiền nằm ở service.
 - **Công ty, không phải cá nhân.** Docker Desktop bắt đầu thu phí từ năm 2021, nhưng chỉ với công ty từ 250 nhân viên hoặc từ 10 triệu USD doanh thu trở lên. Còn lại vẫn dùng free. Theo [ước tính của Sacra](https://sacra.com/research/docker-plg-pivot/), ARR của Docker tăng từ khoảng 11 triệu USD cuối 2020 lên khoảng 135 triệu USD cuối 2022, khi hãng bắt đầu thu tiền doanh nghiệp cho Docker Desktop và Docker Hub. Fleet của VMPal cũng đi theo hướng này. Một cá nhân có thể không trả tiền cho app VM, nhưng một công ty có 200 laptop sẽ sẵn sàng trả để quản lý chúng, kèm audit log, security check và recovery key.
 - **Kết quả.** Trả theo việc làm xong, không theo số người login. Agent đang đẩy mọi thứ về hướng này.
 - **Team.** Thứ này không xuất hiện trên trang pricing nào, nhưng theo mình là quan trọng nhất.
 
 Tín hiệu rõ nhất lại đến đúng tuần VMPal free, và đến từ chính công ty từng dạy cả thế hệ dev làm quen với subscription. Ngày 30/11/2026, JetBrains [thông báo tăng giá subscription](https://blog.jetbrains.com/blog/2026/11/30/jetbrains-subscription-prices-will-increase-on-february-1-2027/) từ 1/2/2027 cho các IDE, tool .NET và All Products Pack. Lý do được hãng nêu thẳng: "Our costs keep going up." Ngay sau đó, JetBrains [công bố chương trình nghỉ việc tự nguyện](https://blog.jetbrains.com/blog/2026/12/01/jetbrains-at-26-our-priorities/) và thu gọn đội ngũ, cho biết AI đang thay đổi thứ khách hàng cần ở họ.
 
-Thứ JetBrains build tiếp theo mới đáng chú ý. [JetBrains Air](https://www.jetbrains.com/air/) chạy với agent của hãng khác như Claude Agent và Codex. User có thể dùng subscription AI hay API key của mình, hoặc mua AI credit của JetBrains tính theo giá API public. Thứ JetBrains bán là mọi thứ xung quanh agent: môi trường cloud chung cho agent của cả team (Air Teams, đang early access), và với doanh nghiệp là một nơi để quyết định ai được dùng model, agent nào, đặt giới hạn chi tiêu và theo dõi tổng chi phí (Air Governance, có gói basic free và [gói Business 20 USD mỗi seat mỗi tháng](https://www.jetbrains.com/help/air/plans-and-pricing.html)). Công ty từng bán editor giờ chuyển sang bán căn phòng cho agent làm việc.
+Thứ JetBrains build tiếp theo mới đáng chú ý. [JetBrains Air](https://www.jetbrains.com/air/) chạy với agent của hãng khác như Claude Agent và Codex. User có thể dùng subscription AI hay API key của mình, hoặc mua AI credit của JetBrains tính theo giá API public. Thứ JetBrains bán là mọi thứ xung quanh agent: môi trường cloud chung cho agent của cả team (Air Teams, đang early access), và với doanh nghiệp là một nơi để quyết định ai được dùng model, agent nào, đặt giới hạn chi tiêu và theo dõi tổng chi phí (Air Governance, có gói basic free và [gói Business 20 USD mỗi seat mỗi tháng](https://www.jetbrains.com/help/air/plans-and-pricing.html)). Công ty từng bán editor giờ chuyển sang bán môi trường cho agent làm việc.
 
 ## Vì sao mình vẫn chọn VMPal, dù có bản free
 
@@ -207,15 +207,15 @@ Vì thế, mình không xem việc VMPal chuyển sang free là thất bại. C�
 
 Giờ xuất hiện thêm một kiểu user mới. Có ý kiến cho rằng UI hết quan trọng, vì agent sẽ dùng app qua MCP. MCP là chuẩn để AI kết nối vào app, và quy mô của nó không nhỏ: tới thời điểm được chuyển về một foundation trung lập dưới Linux Foundation vào tháng 12/2025, MCP đã [được ChatGPT, Gemini, Copilot, Claude và nhiều bên khác áp dụng](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation), với hơn 10.000 server được public. Salesforce giờ bán hẳn một phiên bản platform dành cho agent, thứ mà theo lời hãng ["don't go to a browser or click through UIs"](https://www.salesforce.com/news/stories/salesforce-headless-360-announcement/), và [tính phí 0,1 USD cho mỗi action của agent](https://www.salesforce.com/news/press-releases/2025/05/15/agentforce-flexible-pricing-news/).
 
-Thế nhưng mình không nghĩ UI đã chết. Nó chỉ không còn là cánh cửa duy nhất. Ngay cả MCP cũng phải [bổ sung cách để app hiển thị UI](https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/) ngay trong khung chat, vì nếu chỉ có text thì "every interaction requires another prompt". Và con người vẫn muốn là người chốt cuối: trong một [survey của Accenture với 25.590 người](https://www.accenture.com/us-en/insights/consulting/talk-my-ai-agent), chỉ 9% chấp nhận để agent tự mua hàng.
+Thế nhưng mình không nghĩ UI đã chết. Nó chỉ không còn là cách duy nhất để dùng app. Ngay cả MCP cũng phải [bổ sung cách để app hiển thị UI](https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/) ngay trong khung chat, vì nếu chỉ có text thì "every interaction requires another prompt". Và con người vẫn muốn là người chốt cuối: trong một [survey của Accenture với 25.590 người](https://www.accenture.com/us-en/insights/consulting/talk-my-ai-agent), chỉ 9% chấp nhận để agent tự mua hàng.
 
-Bài học ở đây: hãy làm hai cánh cửa, một cho agent làm việc, một cho con người kiểm tra lại.
+Bài học ở đây: app nên có cả hai, API hoặc MCP server để agent làm việc, và UI để con người vào kiểm tra lại.
 
 ## Những chỗ mình có thể sai
 
 Mình vẫn còn vài băn khoăn.
 
-Free kèm gói team là một canh bạc. VMPal cho biết chi phí khoảng 30.000 USD mỗi tháng, tức là cần rất nhiều máy trả 6 USD. Nếu doanh nghiệp không tới, phải có ai đó trả tiền, và lối thoát quen thuộc là quảng cáo, bán data hoặc đóng cửa. Phải công nhận bài viết của VMPal nói rõ họ định kiếm tiền từ đâu, thay vì để cộng đồng tự đoán. Phần lớn sản phẩm free không bao giờ làm vậy.
+Free kèm gói team là một canh bạc. VMPal cho biết chi phí khoảng 30.000 USD mỗi tháng, tức là cần rất nhiều máy trả 6 USD. Nếu không đủ công ty chịu trả tiền cho gói Fleet, tiền phải đến từ chỗ khác, và mấy cách quen thuộc là chạy quảng cáo, bán data của user, hoặc đóng cửa. Điểm cộng là bài viết của VMPal nói rõ họ định kiếm tiền từ đâu, chứ không để user tự đoán. Phần lớn app free không bao giờ nói chuyện này.
 
 Người nhỏ cũng khó hơn. Team có tên tuổi có thể cho free rồi sống nhờ lòng tin. Còn một dev solo có app mới rất hay nhưng chưa ai biết tên thì sao? Mô hình license cũ thực ra khá tử tế với họ: làm ra thứ tốt, bán bản copy, xong. Và nếu AI chỉ toàn gợi ý những cái tên quen thuộc, đi lên từ con số 0 giờ còn khó hơn. Mình chưa biết điều gì sẽ thay thế chỗ đó cho người mới.
 
@@ -227,19 +227,19 @@ Phần lớn mọi người không tự vibe-code được một app quản lý 
 
 Mối đe doạ lớn hơn không phải bản clone, mà là khung chat. Tháng 5/2025, Chegg, app hỗ trợ làm bài tập, cho biết số subscriber [giảm 31%, còn 3,2 triệu](https://www.thestar.com.my/tech/tech-news/2025/05/12/chegg-to-lay-off-22-of-workforce-as-ai-tools-shake-up-edtech-industry), khi học sinh chuyển sang dùng AI tool như ChatGPT.
 
-### Bán bằng nửa tiền token, liệu có được?
+### Bán bằng nửa token cost, có khả thi không?
 
-Rồi mình chợt nghĩ: sẽ ra sao nếu bán app bằng khoảng một nửa số tiền token AI cần để clone nó? Đằng nào dev cũng copy được, nên mua sẽ chỉ là lựa chọn rẻ hơn.
+Rồi mình chợt nghĩ: sẽ ra sao nếu bán app với giá bằng khoảng một nửa token cost, tức số tiền token AI mà người khác phải trả để clone nó? Đằng nào dev cũng copy được, nên mua sẽ chỉ là lựa chọn rẻ hơn.
 
 Mình thử làm phép tính. Theo Anthropic, Claude Code tốn [khoảng 13 USD mỗi dev mỗi ngày làm việc](https://code.claude.com/docs/en/costs). Một dev từng [public bill của họ](https://drewhoover.com/blog/building-a-website-with-claude-code-token-cost/) cho 11 ngày làm một website: 986 USD theo giá API. Vậy tiền token để clone một app rơi vào khoảng vài trăm USD, cùng lắm vài nghìn.
 
-Đó là mức trần hợp lý cho một tool đơn giản bán cho dev, và nó vẫn đang giảm. Nhưng token là phần rẻ. Vài tuần công của người làm còn đắt hơn, chưa kể app phải được fix thêm nhiều năm sau. Bill token là mức cao nhất mà ai đó nên thu cho phần code. Và đó chính là luận điểm của mình: hãy thu tiền cho thứ khác.
+Với một tool đơn giản bán cho dev, đó là mức giá hợp lý, nhưng giá token còn đang giảm nên mức này cũng giảm theo. Mà token cost chỉ là một phần nhỏ trong chi phí làm app. Phần lớn là vài tuần công của người làm, chưa kể app còn phải fix thêm nhiều năm sau. Nên token cost chỉ là mức giá cao nhất mà ai đó nên thu cho riêng phần code. Và đó chính là luận điểm của mình: hãy thu tiền cho thứ khác ngoài code.
 
 ### Công ty né license, ai kiện?
 
 Có hai chuyện khiến mình cấn ở đây. Thứ nhất, công ty có thể chuyển sang bản fork free. Thứ hai, ngoài Mỹ và châu Âu, license nhiều khi gần như không được thực thi.
 
-Có công ty chuyển thật. Sau khi Terraform đổi license, Fidelity chuyển sang bản fork open source OpenTofu trên [hơn 2.000 ứng dụng](https://opentofu.org/blog/fidelity-investment-migration/). Nhưng tiền không biến mất. Elastic đổi license đầu năm 2021, năm tài chính đó thu về [608,5 triệu USD](https://www.sec.gov/Archives/edgar/data/1707753/000170775321000018/estc_21q4erex991.htm). Bốn năm sau, con số là [1,483 tỷ USD](https://www.sec.gov/Archives/edgar/data/1707753/000170775325000015/a25q4erex991.htm).
+Có công ty chuyển thật. Sau khi Terraform đổi license, Fidelity chuyển sang bản fork open source OpenTofu trên [hơn 2.000 ứng dụng](https://opentofu.org/blog/fidelity-investment-migration/). Nhưng đổi license chưa chắc làm công ty mất doanh thu. Ví dụ Elastic đổi license đầu năm 2021, năm tài chính đó thu về [608,5 triệu USD](https://www.sec.gov/Archives/edgar/data/1707753/000170775321000018/estc_21q4erex991.htm). Bốn năm sau, con số là [1,483 tỷ USD](https://www.sec.gov/Archives/edgar/data/1707753/000170775325000015/a25q4erex991.htm).
 
 Chuyện thực thi cũng đang thay đổi. Năm 2026, Mỹ xếp Việt Nam vào diện ["Priority Foreign Country"](https://ustr.gov/about/policy-offices/press-office/press-releases/2026/april/ustr-releases-2026-special-301-report-intellectual-property-protection-and-enforcement) về sở hữu trí tuệ, và Việt Nam [khởi tố vụ án hình sự đầu tiên](https://www.thestar.com.my/aseanplus/aseanplus-news/2026/06/11/vietnam-launches-first-criminal-case-over-pirated-windows-office-software) liên quan tới Windows và Office lậu. Dù vậy, một dev làm app nhỏ cũng chẳng đi kiện ai. Vì vậy lời giải không nằm ở một license chặt hơn, mà ở việc bán thứ không crack được. License key thì copy được. Cloud dashboard thì không.
 
@@ -252,7 +252,7 @@ Mình cũng làm sản phẩm, nên hay nghĩ xem chuyện này nghĩa là gì n
 3. **Thu tiền phần khó copy.** Vận hành server, sync data, quản lý fleet máy, compliance, support bằng người thật. Thứ gì khiến bạn tốn tiền hàng tháng thì có thể thu tiền hàng tháng mà không thấy như đang lừa ai.
 4. **Thu tiền doanh nghiệp cho service, không phải license.** User đã ngán subscription. Doanh nghiệp thì quen trả tiền cho tool, và họ trả để được kiểm soát: admin panel, audit log, SSO, hoá đơn. Hãy biến nó thành thứ chạy ở phía bạn. License key thì crack được. Cloud dashboard thì không.
 5. **Xây tên tuổi, cho cả người lẫn AI của họ.** Build in public, trả lời mọi email, đừng làm hỏng gì, viết docs cho tử tế. Uy tín là moat duy nhất mà bản clone cuối tuần không fork được, và cũng là thứ AI đọc trước khi gợi ý bạn.
-6. **Làm hai cánh cửa.** Một cho agent, như API hay MCP server, và một cho con người kiểm tra việc nó làm.
+6. **Làm cả API lẫn UI.** API hay MCP server để agent làm việc, và UI để con người kiểm tra lại việc agent làm.
 7. **Vẫn phải nhanh.** Tốc độ không bảo vệ bạn mãi, nhưng đi trước và làm tốt vẫn mua được vài tháng. Dùng mấy tháng đó để xây những thứ ở trên.
 
 Nhìn rộng ra, có lẽ phần mềm đang đi theo con đường của âm nhạc. Bài hát từng là thứ để mua. Giờ một lượt stream gần như không đáng gì, và nghệ sĩ kiếm tiền từ tour, merch, từ những fan quý họ như một con người. Code trở thành bài hát. Team trở thành ban nhạc. Và bạn trả tiền cho ban nhạc.
