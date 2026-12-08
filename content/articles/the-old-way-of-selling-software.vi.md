@@ -76,7 +76,7 @@ Và chính vế thứ hai đã thay đổi.
 
 ## Khi AI khiến build app rẻ như cho
 
-Trước đây, build phần mềm là khâu đắt đỏ nhất. Một app Mac nhỏ mà chỉn chu ngốn khoảng một năm công của 2-3 dev giàu kinh nghiệm. Kể cả khi có ai đó thích ý tưởng của bạn, muốn clone cũng phải bỏ ra đúng một năm đó. Tới lúc họ ship được, bạn đã có version xịn hơn.
+Trước đây, build phần mềm là khâu đắt đỏ nhất. Một app Mac nhỏ mà chỉn chu ngốn kha khá công sức của dev giàu kinh nghiệm. Kể cả khi có ai đó thích ý tưởng của bạn, muốn clone cũng phải bỏ ra chừng đó thời gian. Tới lúc họ ship được, bạn đã có version xịn hơn.
 
 Đó là moat của sản phẩm: không phải bằng sáng chế hay thương hiệu, mà là thời gian cần để làm ra nó.
 
